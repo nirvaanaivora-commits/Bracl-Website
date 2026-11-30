@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ & Community Q&A — Bracl</title>
+  <meta name="description" content="Frequently asked questions and community Q&A for Bracl Minimal Focus Launcher." />
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #111114;
+      --surface-hover: #17171c;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .header {
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 620px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 40px 0 16px;
+      letter-spacing: -0.3px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      transition: background 0.2s ease;
+    }
+
+    details:hover {
+      background: var(--surface-hover);
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    details[open] summary::after {
+      content: "−";
+      color: var(--accent);
+    }
+
+    details p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Community Q&A Box */
+    .qa-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-top: 16px;
+    }
+
+    .qa-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="brand">
+        <span class="brand-dot"></span>
+        Bracl
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/faq" class="active">FAQ</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+    </nav>
+
+    <div class="header">
+      <h1>Frequently Asked Questions</h1>
+      <p>Answers to common questions about Bracl's focus tools, permissions, and installation—plus an open Q&amp;A where anyone can ask or help others.</p>
+    </div>
+
+    <h2 class="section-title">Common Questions</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>What is Bracl and how does it reduce screen time?</summary>
+        <p>Bracl is a minimal, text-first Android home launcher built to eliminate visual clutter, colorful app icons, and endless feeds. By pairing a calm home screen with active blockers (No Scroll, Website Blocker, Notification Filter, and App Limits) and self-discipline tracking, it breaks impulsive phone-checking habits.</p>
+      </details>
+
+      <details>
+        <summary>How does the "No Scroll" feature stop Reels and Shorts?</summary>
+        <p>When enabled, No Scroll detects when you enter short-form video feeds—including Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight—and automatically exits or blocks the feed so you can still use normal messaging or search features without getting trapped in infinite scrolling.</p>
+      </details>
+
+      <details>
+        <summary>How does "Block Websites" work?</summary>
+        <p>Block Websites prevents explicit (18+) adult domains and any custom distracting websites you add from loading in supported Android browsers. Once turned on, blocked URLs are immediately stopped before they open.</p>
+      </details>
+
+      <details>
+        <summary>What does "Filter Notification" do?</summary>
+        <p>Filter Notification intercepts non-essential alerts from distracting apps so your lock screen and notification shade stay quiet, letting only important real-life messages and calls reach you.</p>
+      </details>
+
+      <details>
+        <summary>How do Voice Reminders &amp; App Limits work?</summary>
+        <p>You can set daily time limits on distracting apps and record your own personal voice reminder. When you hit your limit, Bracl displays an intervention prompt and plays your voice note to remind you of your goal.</p>
+      </details>
+
+      <details>
+        <summary>How does the Celibacy &amp; Daily Routine tracker work?</summary>
+        <p>Bracl includes built-in streak tracking, daily routines, workouts, affirmations, and private check-ins to help you stay consistent and accountable. All streak logs and personal check-ins stay private on your device.</p>
+      </details>
+
+      <details>
+        <summary>Why does Bracl ask for Accessibility, Notification, and Usage permissions—is my data safe?</summary>
+        <p>Android requires Accessibility permission for No Scroll and Website Blocking, Notification Access for filtering alerts, and Usage Access for App Limits. All screen, URL, notification, and voice data is processed 100% locally on your phone and is never uploaded or sold. Read full details in our <a href="/privacy" style="color: #fff;">Privacy Policy</a>.</p>
+      </details>
+
+      <details>
+        <summary>How do I install the APK and set Bracl as my default launcher?</summary>
+        <p>Download the APK from the <a href="/" style="color: #fff;">Home page</a>, tap the downloaded file, and allow "Install unknown apps" if prompted. After opening Bracl, press your phone's Home button (or go to <em>Android Settings → Apps → Default apps → Home app</em>) and select <strong>Bracl</strong>.</p>
+      </details>
+
+      <details>
+        <summary>When will Bracl be available on the Google Play Store?</summary>
+        <p>Bracl is currently in pre-release testing. Once testing is complete, the official Google Play Store link will go live on <a href="/" style="color: #fff;">bracl.in</a>.</p>
+      </details>
+    </div>
+
+    <h2 class="section-title">Community Q&amp;A — Ask or Answer a Question</h2>
+    <div class="qa-box">
+      <p class="qa-note">
+        Have a question not listed above, or want to help another user? Sign in with GitHub below to ask a question or reply to any answer.
+      </p>
+
+      <div class="giscus"></div>
+      <script src="https://giscus.app/client.js"
+              data-repo="nirvaanaivora-commits/Bracl-Website"
+              data-repo-id="R_kgDOWBOsNw"
+              data-category="Q&A"
+              data-category-id="DIC_kwDOWBOsN84DMU9F"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="bottom"
+              data-theme="noborder_dark"
+              data-lang="en"
+              crossorigin="anonymous"
+              async>
+      </script>
+    </div>
+
+    <footer>
+      <span>© 2026 Bracl</span>
+      <span><a href="/">Home</a> · <a href="/privacy">Privacy Policy</a> · <a href="mailto:support@bracl.in">support@bracl.in</a></span>
+    </footer>
+  </div>
+</body>
+</html>

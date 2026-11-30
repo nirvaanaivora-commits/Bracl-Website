@@ -4,40 +4,269 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Bracl</title>
+  <meta name="description" content="Privacy Policy for Bracl Minimal Focus Launcher & Self-Discipline App." />
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0d0d0d;
-      color: #e5e5e5;
-      max-width: 680px;
-      margin: 48px auto;
-      padding: 0 24px;
-      line-height: 1.7;
+    :root {
+      --bg: #070708;
+      --surface: #111114;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
     }
-    h1 { font-size: 2rem; margin-bottom: 8px; }
-    h2 { font-size: 1.2rem; margin-top: 28px; margin-bottom: 8px; color: #ffffff; }
-    p { color: #a3a3a3; margin-bottom: 16px; }
-    a { color: #ffffff; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    nav a.back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    nav a.back-link:hover { color: var(--text); }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 36px;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    ul {
+      margin: 0 0 18px 20px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .highlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .highlight-box h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p>Last updated: November 2026</p>
+  <div class="container">
+    <nav>
+      <a href="/" class="brand">
+        <span class="brand-dot"></span>
+        Bracl
+      </a>
+      <a href="/" class="back-link">← Back to Home</a>
+    </nav>
 
-  <p>Bracl ("we", "our", or "the app") is a minimal Android launcher designed with your privacy in mind.</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective Date: November 30, 2026</p>
 
-  <h2>1. Data Collection</h2>
-  <p>Bracl does not collect, store, track, or share any personal data, usage analytics, or device information. All app settings and preferences remain strictly on your device.</p>
+    <p>
+      Bracl ("we," "our," or "us") operates the <strong>Bracl</strong> Android mobile application and the website <strong>https://bracl.in</strong>. Bracl is a minimal focus launcher and self-discipline companion designed to help you reduce screen time, block short-form video feeds and explicit websites, filter distracting notifications, and track personal focus and celibacy goals.
+    </p>
+    <p>
+      Your privacy is foundational to our design. We do not sell, rent, or trade your personal data, browsing activity, or habit records to advertisers or third parties.
+    </p>
 
-  <h2>2. Permissions</h2>
-  <p>Bracl only requests standard Android permissions required to display and launch your installed applications. This information never leaves your device.</p>
+    <h2>1. Information We Collect & How It Is Used</h2>
+    <ul>
+      <li>
+        <strong>Account & Profile Information (Optional):</strong> If you create an account or sign in to Bracl, we collect basic profile details (such as your name, email address, and subscription/upgrade status) solely to authenticate your account and sync your access across sessions.
+      </li>
+      <li>
+        <strong>Focus, Celibacy & Routine Logs:</strong> Streaks, celibacy progress, daily tasks, workout logs, affirmations, focus session timers, and daily selfie check-ins are stored locally on your device for your personal tracking. Your daily check-in photos and streak logs are never shared publicly or sold.
+      </li>
+      <li>
+        <strong>Custom Voice Reminders:</strong> Audio clips you record for app-limit voice reminders are saved strictly in your device's local app storage and are never uploaded to our servers.
+      </li>
+    </ul>
 
-  <h2>3. Third-Party Services</h2>
-  <p>Bracl does not use third-party advertising networks or tracking SDKs.</p>
+    <h2>2. Prominent Disclosure: Sensitive Android Permissions</h2>
+    <p>
+      To function as an Android home launcher and digital self-control tool, Bracl requests specific system permissions. All real-time screen, notification, and usage analysis happens <strong>100% locally on your device</strong>:
+    </p>
 
-  <h2>4. Contact Us</h2>
-  <p>If you have any questions about this Privacy Policy, contact us at <a href="mailto:support@bracl.in">support@bracl.in</a>.</p>
+    <div class="highlight-box">
+      <h3>Accessibility Service API (BRACL No-Scroll & Website Blocker)</h3>
+      <p>
+        Bracl uses the Android <strong>AccessibilityService API</strong> exclusively to power two user-enabled features:
+      </p>
+      <ul style="margin-top: 10px;">
+        <li>
+          <strong>No Scroll:</strong> Detects when you enter addictive short-form video feeds (such as Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight) and automatically exits or blocks the feed to prevent mindless scrolling.
+        </li>
+        <li>
+          <strong>Block Websites:</strong> Reads the URL bar in supported web browsers to block access to adult/explicit (18+) websites and custom domains you choose to restrict.
+        </li>
+      </ul>
+      <p>
+        <strong>Strict Data Guarantee:</strong> Bracl's Accessibility Service does <strong>not</strong> record keystrokes, passwords, messages, financial details, or browsing history, and never transmits screen content off your device. You can disable this permission at any time in your Android System Settings.
+      </p>
+    </div>
 
-  <p style="margin-top: 40px;"><a href="/">← Back to Bracl</a></p>
+    <ul>
+      <li>
+        <strong>Notification Listener Service (Filter Notification):</strong> Used to inspect incoming notifications on your device so Bracl can silence, hide, or filter non-essential alerts according to your rules. Notification contents remain strictly on your device and are never collected or uploaded.
+      </li>
+      <li>
+        <strong>Usage Access (PACKAGE_USAGE_STATS):</strong> Used to measure app screen time and trigger your configured <strong>App Limits</strong> and <strong>Voice Reminders</strong> when a time threshold is reached. Usage statistics stay on your device.
+      </li>
+      <li>
+        <strong>Installed Applications List (QUERY_ALL_PACKAGES):</strong> Because Bracl acts as your primary Android Home Launcher, it queries your installed apps so you can view, search, launch, filter notifications for, apply time limits to, or uninstall apps (via <code>REQUEST_DELETE_PACKAGES</code>) directly from the launcher. We do not upload your installed app list to external servers.
+      </li>
+      <li>
+        <strong>Microphone (RECORD_AUDIO):</strong> Used solely when you explicitly tap to record custom personal voice reminders inside the <em>Voice Reminder &amp; Limit</em> feature. Bracl never accesses your microphone in the background.
+      </li>
+      <li>
+        <strong>Notifications &amp; Boot/Unlock Receivers (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED):</strong> Used to deliver your scheduled task reminders, focus session alerts, and ensure your active website blocks and app limits stay running after your device restarts or unlocks.
+      </li>
+      <li>
+        <strong>Internet &amp; Network State (INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE):</strong> Used only for account sign-in, profile updates, and verifying premium upgrade status.
+      </li>
+    </ul>
+
+    <h2>3. Data Storage, Security & Retention</h2>
+    <p>
+      Most app preferences, blocklists, voice recordings, and habit/celibacy logs reside locally in sandboxed storage on your Android device. Where account authentication or subscription verification is used, data is transmitted securely over encrypted HTTPS connections.
+    </p>
+
+    <h2>4. Your Rights & Data Deletion</h2>
+    <ul>
+      <li>
+        <strong>Revoking Permissions:</strong> You may revoke Accessibility, Notification Access, Usage Access, or Microphone permissions at any time via <em>Android Settings → Apps → Bracl</em>.
+      </li>
+      <li>
+        <strong>Deleting Local Data:</strong> Clearing Bracl's app storage or uninstalling the app permanently removes all locally stored streaks, voice lines, blocklists, and daily check-in photos from your device.
+      </li>
+      <li>
+        <strong>Account Deletion:</strong> If you created an account and wish to delete your profile and associated account data, email us at <a href="mailto:support@bracl.in">support@bracl.in</a> with the subject line <em>"Account Deletion Request"</em>, and we will permanently delete your records within 7 business days.
+      </li>
+    </ul>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      Bracl is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy as we add new focus tools or comply with updated platform requirements. Any changes will be posted on this page with a revised effective date.
+    </p>
+
+    <h2>7. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy or how Bracl handles permissions, contact us at:<br />
+      <strong>Email:</strong> <a href="mailto:support@bracl.in">support@bracl.in</a><br />
+      <strong>Website:</strong> <a href="https://bracl.in">https://bracl.in</a>
+    </p>
+
+    <footer>
+      <span>© 2026 Bracl. All rights reserved.</span>
+      <span><a href="/">Home</a> · <a href="mailto:support@bracl.in">support@bracl.in</a></span>
+    </footer>
+  </div>
 </body>
 </html>

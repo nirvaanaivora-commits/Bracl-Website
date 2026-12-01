@@ -7,14 +7,14 @@
   <meta name="description" content="Request deletion of your Bracl account and associated personal data." />
   <style>
     :root {
-      --bg: #070708;
-      --surface: #111114;
-      --surface-input: #0b0b0e;
+      --bg: #000000;
+      --surface: #0a0a0c;
+      --surface-input: #050507;
       --border: rgba(255, 255, 255, 0.09);
       --text: #f4f4f6;
-      --muted: #a1a1aa;
+      --muted: #9898a3;
       --accent: #ffffff;
-      --danger: #f87171;
+      --amber: #FF6B00;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,25 +37,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 0;
+      padding: 24px 0;
       border-bottom: 1px solid var(--border);
       margin-bottom: 40px;
     }
 
     .brand {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.25rem;
+      font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--text);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent);
     }
@@ -63,6 +63,7 @@
     .nav-links {
       display: flex;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -76,7 +77,7 @@
 
     h1 {
       font-size: clamp(2rem, 4vw, 2.5rem);
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -1px;
       margin-bottom: 10px;
     }
@@ -89,7 +90,7 @@
 
     h2 {
       font-size: 1.2rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
       margin-top: 36px;
       margin-bottom: 12px;
@@ -119,8 +120,8 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
+      border-radius: 18px;
+      padding: 28px;
       margin: 24px 0;
     }
 
@@ -150,7 +151,7 @@
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 107, 0, 0.5);
     }
 
     textarea {
@@ -167,7 +168,7 @@
       border: none;
       border-radius: 12px;
       background: var(--accent);
-      color: #070708;
+      color: #000000;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
@@ -177,15 +178,58 @@
     .btn-submit:hover { opacity: 0.9; }
     .btn-submit:active { transform: scale(0.99); }
 
-    .status-msg {
+    .action-panel {
       display: none;
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: rgba(74, 222, 128, 0.08);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      color: #bbf7d0;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.06);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+    }
+
+    .action-panel p {
+      color: var(--text);
       font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-gmail, .btn-copy {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-gmail {
+      background: var(--amber);
+      color: #000000;
+      border: none;
+    }
+
+    .btn-gmail:hover { opacity: 0.9; }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     a {
@@ -253,10 +297,16 @@
           <textarea id="notes" placeholder="Include any optional notes or feedback..."></textarea>
         </div>
 
-        <button type="submit" class="btn-submit">Submit Deletion Request via Email</button>
+        <button type="submit" class="btn-submit">Submit Deletion Request</button>
 
-        <div id="statusMsg" class="status-msg">
-          Your email app should open with a pre-filled deletion request to <strong>support@bracl.in</strong>. If your email app did not open automatically, please send an email directly to <a href="mailto:support@bracl.in?subject=Account%20Deletion%20Request">support@bracl.in</a> from your registered email address.
+        <div id="actionPanel" class="action-panel">
+          <p>
+            <strong>On a laptop or browser without a default mail app?</strong> Open Gmail directly in your browser or copy the message below and send it to <strong>support@bracl.in</strong> from your registered email:
+          </p>
+          <div class="action-buttons">
+            <a id="gmailWebBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gmail">Open in Gmail (Web)</a>
+            <button type="button" id="copyBtn" class="btn-copy">Copy Email &amp; Message</button>
+          </div>
         </div>
       </form>
     </div>
@@ -277,7 +327,7 @@
         <strong>Account &amp; Cloud Data Deleted:</strong> Upon verification, we permanently delete your Bracl user profile, registered email address, authentication credentials, and any server-stored account preferences.
       </li>
       <li>
-        <strong>Local Device Data:</strong> Habit and celibacy streaks, daily routines, custom voice reminders, app limits, and check-in photos are stored locally on your Android device. You can erase all local data immediately at any time by going to <em>Android Settings → Apps → Bracl → Storage → Clear data</em> or by uninstalling the Bracl app.
+        <strong>Local Device Data:</strong> Habit and celibacy streaks, daily routines, custom voice reminders, app limits, and check-in photos are stored locally on your Android device. You can erase all local data immediately at any time by going to <em>Android Settings - Apps - Bracl - Storage - Clear data</em> or by uninstalling the Bracl app.
       </li>
       <li>
         <strong>Data Retained &amp; Retention Period:</strong> We process and complete verified deletion requests within <strong>7 business days</strong> (and no later than <strong>30 days</strong>). Minimal records may be retained only where strictly required by applicable law—such as Google Play purchase/billing transaction records or fraud-prevention logs—after which they are permanently purged.
@@ -291,14 +341,13 @@
   </div>
 
   <script>
-    document.getElementById("deletionForm").addEventListener("submit", function (e) {
-      e.preventDefault();
+    function getRequestData() {
       const email = document.getElementById("userEmail").value.trim();
       const type = document.getElementById("deletionType").value;
       const notes = document.getElementById("notes").value.trim();
 
-      const subject = encodeURIComponent("Account Deletion Request — Bracl (" + email + ")");
-      const bodyText =
+      const subject = "Account Deletion Request — Bracl (" + email + ")";
+      const body =
         "Hello Bracl Support,\n\n" +
         "Please process the following data deletion request for my Bracl account:\n\n" +
         "Registered Email: " + email + "\n" +
@@ -306,8 +355,38 @@
         (notes ? "Additional Notes: " + notes + "\n" : "") +
         "\nI understand this action is permanent once processed.\n";
 
-      document.getElementById("statusMsg").style.display = "block";
-      window.location.href = "mailto:support@bracl.in?subject=" + subject + "&body=" + encodeURIComponent(bodyText);
+      return { subject, body };
+    }
+
+    document.getElementById("deletionForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const { subject, body } = getRequestData();
+
+      const gmailUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=support@bracl.in" +
+        "&su=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      document.getElementById("gmailWebBtn").href = gmailUrl;
+      document.getElementById("actionPanel").style.display = "block";
+
+      window.location.href =
+        "mailto:support@bracl.in?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      const { subject, body } = getRequestData();
+      const fullText = "To: support@bracl.in\nSubject: " + subject + "\n\n" + body;
+      navigator.clipboard.writeText(fullText).then(function () {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied! Paste into your email";
+        setTimeout(function () {
+          btn.textContent = "Copy Email & Message";
+        }, 3000);
+      });
     });
   </script>
 </body>

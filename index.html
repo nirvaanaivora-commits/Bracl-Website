@@ -298,4 +298,241 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s,
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 107, 0, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .card-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.4px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Feature Breakdown Blocks */
+    .showcase-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .showcase-block.reverse {
+      direction: rtl;
+    }
+
+    .showcase-block.reverse .block-content {
+      direction: ltr;
+    }
+
+    .block-content h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+
+    .block-content p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .block-image {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .preview-phone {
+      width: 255px;
+      height: auto;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      border: 4px solid #1f1f26;
+      display: block;
+    }
+
+    /* Download Box */
+    .install-box {
+      background: radial-gradient(circle at 100% 100%, var(--amber-glowing) 0%, transparent 70%), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+      margin-bottom: 96px;
+    }
+
+    .install-box h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      margin-bottom: 12px;
+    }
+
+    .install-box p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 36px;
+      }
+      .subtitle { margin: 0 auto 36px; }
+      .cta-group { justify-content: center; }
+      .showcase-block, .showcase-block.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr !important;
+        gap: 36px;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <nav>
+      <a href="/" class="brand">
+        <img src="logo.jpg" alt="Bracl Logo" class="brand-logo" />
+        <span>Bracl</span>
+      </a>
+      <div class="nav-links">
+        <a href="/faq" class="nav-link">FAQ</a>
+        <a href="/privacy" class="nav-link">Privacy Policy</a>
+        <a href="/terms" class="nav-link">Terms</a>
+        <a href="/delete-account" class="nav-link">Delete Account</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span></span>
+          v1.0.0 Pre-release
+        </div>
+        <h1>Less noise.<br />More focus.</h1>
+        <p class="subtitle">
+          Bracl replaces your cluttered Android home screen with a calm, text-first launcher built to reclaim your attention and lock in your focus.
+        </p>
+
+        <div class="cta-group">
+          <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk"
+             target="_blank"
+             rel="noopener"
+             onclick="notifyDownload('dl-status-hero')"
+             class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download APK (v1.0.0)
+          </a>
+          <span class="btn btn-secondary">
+            Google Play · Coming Soon
+          </span>
+        </div>
+        <p id="dl-status-hero" style="display:none; margin-top:14px; font-size:0.85rem; color:#4ade80;">
+          Downloading app-release.apk… Check your notification bar. (If opened inside WhatsApp/Instagram, tap ⋮ → Open in Chrome.)
+        </p>
+      </div>
+
+      <!-- Interactive App Preview -->
+      <div class="device-showcase">
+        <div class="phone-container" aria-label="Bracl App Preview Screen">
+          <div class="screen-scroller">
+            <img src="home.jpg" alt="Home Screen Dashboard" class="screen-img active" id="sc-home" />
+            <img src="setting.jpg" alt="Core Discipline Settings" class="screen-img" id="sc-settings" />
+            <img src="task.jpg" alt="To Do Checklist and Sadhana Schedule" class="screen-img" id="sc-tasks" />
+            <img src="widget.jpg"

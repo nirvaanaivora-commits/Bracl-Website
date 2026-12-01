@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bracl — Minimal Android Launcher & Focus Engine</title>
   <meta name="description" content="A fast, distraction-free text-first launcher for Android to reclaim focus, track habits, and block impulsive screen time." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
   <style>
     :root {
-      --bg: #000000; /* Pure OLED Black */
-      --surface: #0a0a0c; /* Deep Obsidian */
+      --bg: #000000;
+      --surface: #0a0a0c;
       --surface-hover: #121216;
       --border: rgba(255, 255, 255, 0.08);
-      --border-glowing: rgba(255, 107, 0, 0.15);
       --text: #f4f4f6;
       --muted: #8e8e9c;
       --accent: #ffffff;
-      --amber: #FF6B00; /* Signature Amber from screenshot Theme options */
+      --amber: #FF6B00;
       --amber-glowing: rgba(255, 107, 0, 0.1);
       --green: #4ade80;
-      --blue: #3b82f6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +26,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 0%, rgba(255, 107, 0, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 100% 40%, rgba(255, 255, 255, 0.01) 0%, transparent 30%);
       color: var(--text);
@@ -40,12 +40,12 @@
       padding: 0 24px;
     }
 
-    /* Modern Navigation */
+    /* Navigation */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 0;
+      padding: 22px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -57,14 +57,16 @@
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
     }
 
-    .brand-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--text);
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141416;
     }
 
     .nav-links {
@@ -78,7 +80,7 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
-      transition: color 0.2s, transform 0.2s;
+      transition: color 0.2s;
     }
 
     nav a.nav-link:hover, nav a.active {
@@ -162,6 +164,7 @@
       color: #000000;
       box-shadow: 0 4px 14px rgba(255, 255, 255, 0.1);
     }
+
     .btn-primary:hover {
       background: #eaeaea;
       box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
@@ -171,14 +174,10 @@
       background: rgba(255, 255, 255, 0.03);
       color: var(--muted);
       border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text);
+      cursor: default;
     }
 
-    /* Device Preview Panel - Interactive Swap Interface */
+    /* Device Preview Panel */
     .device-showcase {
       position: relative;
       display: flex;
@@ -187,12 +186,12 @@
     }
 
     .phone-container {
-      width: 285px;
-      height: 575px;
+      width: 280px;
+      height: 600px;
       background: #000000;
-      border: 8px solid #1a1a1e;
-      border-radius: 46px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 107, 0, 0.05);
+      border: 7px solid #1e1e24;
+      border-radius: 42px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 107, 0, 0.06);
       position: relative;
       overflow: hidden;
       transition: transform 0.3s ease;
@@ -200,50 +199,24 @@
 
     .phone-container:hover {
       transform: translateY(-4px);
-      box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.95), 0 0 50px rgba(255, 107, 0, 0.08);
     }
 
-    .phone-notch {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100px;
-      height: 22px;
-      background: #1a1a1e;
-      border-bottom-left-radius: 14px;
-      border-bottom-right-radius: 14px;
-      z-index: 10;
-    }
-
-    .phone-notch::before {
-      content: '';
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 4px;
-      background: #333339;
-      border-radius: 99px;
-    }
-
-    /* Dynamic Screenshot Carousel */
     .screen-scroller {
       width: 100%;
       height: 100%;
       position: relative;
+      background: #000000;
     }
 
     .screen-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: none;
       position: absolute;
       top: 0;
       left: 0;
-      animation: fadeIn 0.4s ease;
+      animation: fadeIn 0.35s ease;
     }
 
     .screen-img.active {
@@ -263,7 +236,7 @@
       border: 1px solid var(--border);
       border-radius: 99px;
       padding: 4px;
-      margin-top: 24px;
+      margin-top: 22px;
       max-width: 100%;
       overflow-x: auto;
     }
@@ -272,8 +245,8 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 650;
+      font-size: 0.75rem;
+      font-weight: 600;
       padding: 8px 14px;
       border-radius: 99px;
       cursor: pointer;
@@ -286,11 +259,11 @@
     }
 
     .tab-btn.active {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--accent);
     }
 
-    /* Split Section — Modern Showcase Grid */
+    /* Grid Section */
     .section-header {
       text-align: center;
       margin-bottom: 56px;
@@ -298,7 +271,7 @@
 
     .section-header h2 {
       font-size: 2.2rem;
-      font-weight: 850;
+      font-weight: 800;
       letter-spacing: -1px;
       margin-bottom: 12px;
     }
@@ -328,7 +301,7 @@
     }
 
     .card:hover {
-      border-color: rgba(255, 107, 0, 0.2);
+      border-color: rgba(255, 107, 0, 0.22);
       transform: translateY(-2px);
     }
 
@@ -354,7 +327,7 @@
       line-height: 1.6;
     }
 
-    /* Screen Breakdown Blocks - Full width Showcase */
+    /* Feature Breakdown Blocks */
     .showcase-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -365,7 +338,6 @@
     }
 
     .showcase-block.reverse {
-      grid-template-columns: 1fr 1fr;
       direction: rtl;
     }
 
@@ -407,18 +379,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 24px;
+      padding: 28px;
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
     }
 
     .preview-phone {
-      width: 250px;
-      border-radius: 24px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-      border: 3px solid #1f1f24;
+      width: 255px;
+      height: auto;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      border: 4px solid #1f1f26;
+      display: block;
     }
 
     /* Download Box */
@@ -429,8 +402,6 @@
       padding: 48px;
       text-align: center;
       margin-bottom: 96px;
-      position: relative;
-      overflow: hidden;
     }
 
     .install-box h2 {
@@ -460,6 +431,19 @@
       color: var(--muted);
     }
 
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
     .footer-links {
       display: flex;
       gap: 24px;
@@ -474,7 +458,6 @@
 
     .footer-links a:hover { color: var(--text); }
 
-    /* Media Queries */
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
@@ -499,8 +482,8 @@
     <!-- Navbar -->
     <nav>
       <a href="/" class="brand">
-        <span class="brand-dot"></span>
-        Bracl
+        <img src="logo.jpg" alt="Bracl Logo" class="brand-logo" />
+        <span>Bracl</span>
       </a>
       <div class="nav-links">
         <a href="/faq" class="nav-link">FAQ</a>
@@ -537,17 +520,15 @@
         </div>
       </div>
 
-      <!-- Live Switchable Mockups -->
+      <!-- Interactive App Preview -->
       <div class="device-showcase">
         <div class="phone-container" aria-label="Bracl App Preview Screen">
-          <div class="phone-notch"></div>
           <div class="screen-scroller">
-            <!-- Upload your screenshots as these names -->
-            <img src="image_5.png" alt="Home Screen Dashboard" class="screen-img active" id="sc-home" />
-            <img src="image_2.png" alt="Core Discipline settings" class="screen-img" id="sc-settings" />
-            <img src="image_6.png" alt="To Do checklist & Sadhana schedule" class="screen-img" id="sc-tasks" />
-            <img src="image_4.png" alt="Control Widgets" class="screen-img" id="sc-widgets" />
-            <img src="image_3.png" alt="Text Only App Drawer" class="screen-img" id="sc-drawer" />
+            <img src="home.jpg" alt="Home Screen Dashboard" class="screen-img active" id="sc-home" />
+            <img src="settings.jpg" alt="Core Discipline Settings" class="screen-img" id="sc-settings" />
+            <img src="tasks.jpg" alt="To Do Checklist and Sadhana Schedule" class="screen-img" id="sc-tasks" />
+            <img src="widgets.jpg" alt="Control Widgets" class="screen-img" id="sc-widgets" />
+            <img src="drawer.jpg" alt="Text Only App Drawer" class="screen-img" id="sc-drawer" />
           </div>
         </div>
         <div class="screen-tabs">
@@ -571,7 +552,7 @@
           <div class="card-num">01 / Text Only</div>
           <div>
             <h3>Distraction-Free Drawer</h3>
-            <p>Trade addictive visual triggers and badges for a ultra-fast, text-first drawer.</p>
+            <p>Trade addictive visual triggers and badges for an ultra-fast, text-first drawer.</p>
           </div>
         </div>
         <div class="card">
@@ -584,52 +565,51 @@
         <div class="card">
           <div class="card-num">03 / Privacy 100%</div>
           <div>
-            <h3>Safe & Local</h3>
+            <h3>Safe &amp; Local</h3>
             <p>Sadhana, routines, and metrics stay completely on your device offline.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Visual Feature Breakdown -->
-    <!-- Showcase Block 1: Dashboard Focus -->
+    <!-- Showcase Block 1 -->
     <section class="showcase-block">
       <div class="block-content">
         <h3>High-Intensity Focus Home</h3>
-        <p>Get a bird's-eye view of your time and discipline. Bracl tracks your day and month progress, count unlocks, and view screen time live without opening distractions. Features an active affirmation check and easy access to core communication.</p>
+        <p>Get a bird's-eye view of your time and discipline. Bracl tracks your day and month progress, counts unlocks, and displays live screen time without opening distractions—complete with daily affirmations and quick communication access.</p>
         <div class="tag-grid">
           <span class="tag">Unlock Count Tracking</span>
-          <span class="tag">Day & Month Progress Bars</span>
+          <span class="tag">Day &amp; Month Progress Bars</span>
           <span class="tag">Integrated Affirmations</span>
         </div>
       </div>
       <div class="block-image">
-        <img src="image_5.png" alt="High-Intensity Dashboard" class="preview-phone" />
+        <img src="home.jpg" alt="High-Intensity Dashboard" class="preview-phone" />
       </div>
     </section>
 
-    <!-- Showcase Block 2: Discipline Controls -->
+    <!-- Showcase Block 2 -->
     <section class="showcase-block reverse">
       <div class="block-content">
-        <h3>Core Discipline & Blocking</h3>
-        <p>Set active rules inside Settings. Stop mindless screen-looping instantly with No Scroll for Reels & Shorts, Block Websites, custom voice reminders, and Filter Notification, with full styling features including deep Obsidian Amber and OLED Pure Black themes.</p>
+        <h3>Core Discipline &amp; Blocking</h3>
+        <p>Set active rules inside Settings. Stop mindless screen-looping instantly with No Scroll for Reels and Shorts, Block Websites, custom voice reminders, and Filter Notification—styled with Obsidian Amber and OLED Pure Black themes.</p>
         <div class="tag-grid">
           <span class="tag">No Scroll Blockers</span>
           <span class="tag">Voice Limiters</span>
-          <span class="tag">Web & Notification Filters</span>
+          <span class="tag">Web &amp; Notification Filters</span>
           <span class="tag">7 Adaptive Aesthetic Themes</span>
         </div>
       </div>
       <div class="block-image">
-        <img src="image_2.png" alt="Core settings panel" class="preview-phone" />
+        <img src="settings.jpg" alt="Core Settings Panel" class="preview-phone" />
       </div>
     </section>
 
-    <!-- Showcase Block 3: Routines Tracker -->
+    <!-- Showcase Block 3 -->
     <section class="showcase-block">
       <div class="block-content">
-        <h3>Self-Purification & Sadhana Lists</h3>
-        <p>Establish strict daily rhythms. The built-in Habit Tracker lets you check off time-bound routines, self-purification, and Sadhana (Meditation & Japa) directly on your home UI, complete with progress gauges and easy task adding.</p>
+        <h3>Self-Purification &amp; Sadhana Lists</h3>
+        <p>Establish strict daily rhythms. The built-in Habit Tracker lets you check off time-bound routines, self-purification, and Sadhana (Meditation &amp; Japa) directly on your home UI, complete with progress gauges and quick task creation.</p>
         <div class="tag-grid">
           <span class="tag">Integrated To-Do Lists</span>
           <span class="tag">Hourly Routines</span>
@@ -637,23 +617,23 @@
         </div>
       </div>
       <div class="block-image">
-        <img src="image_6.png" alt="Daily checklist Routines" class="preview-phone" />
+        <img src="tasks.jpg" alt="Daily Checklist Routines" class="preview-phone" />
       </div>
     </section>
 
-    <!-- Showcase Block 4: Widgets -->
+    <!-- Showcase Block 4 -->
     <section class="showcase-block reverse">
       <div class="block-content">
-        <h3>Minimal widgets, no clutter</h3>
-        <p>Enjoy highly visual, non-addictive widgets. Check exact time-usage lists, view interactive month progress, and run countdown trackers in OLED-focused cards with easy "Add Widget" functions.</p>
+        <h3>Minimal Widgets, No Clutter</h3>
+        <p>Enjoy clean, non-addictive widgets. Check exact app-usage breakdowns, view interactive month calendars, and run countdown timers in OLED-focused cards.</p>
         <div class="tag-grid">
           <span class="tag">Detailed Usage Analytics</span>
-          <span class="tag">1 Dec Minimal Calendars</span>
+          <span class="tag">Minimal Monthly Calendar</span>
           <span class="tag">Focus Countdown Timers</span>
         </div>
       </div>
       <div class="block-image">
-        <img src="image_4.png" alt="Focus Widgets Screen" class="preview-phone" />
+        <img src="widgets.jpg" alt="Focus Widgets Screen" class="preview-phone" />
       </div>
     </section>
 
@@ -673,7 +653,10 @@
 
     <!-- Footer -->
     <footer>
-      <span>© 2026 Bracl. All rights reserved.</span>
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="Bracl Logo" />
+        <span>© 2026 Bracl. All rights reserved.</span>
+      </div>
       <div class="footer-links">
         <a href="/faq">FAQ</a>
         <a href="/privacy">Privacy Policy</a>
@@ -685,17 +668,13 @@
   </div>
 
   <script>
-    // Tab switching logic for preview carousel
     function swapScreen(screenId, btnElement) {
-      // Deactivate active images
       const screens = document.querySelectorAll('.screen-img');
       screens.forEach(scr => scr.classList.remove('active'));
 
-      // Activate clicked image
       const activeScreen = document.getElementById(screenId);
-      if(activeScreen) activeScreen.classList.add('active');
+      if (activeScreen) activeScreen.classList.add('active');
 
-      // Update button state
       const buttons = document.querySelectorAll('.tab-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');

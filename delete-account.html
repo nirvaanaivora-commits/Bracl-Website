@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account & Data — Bracl</title>
+  <meta name="description" content="Request deletion of your Bracl account and associated personal data." />
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #111114;
+      --surface-input: #0b0b0e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 36px;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    ul, ol {
+      margin: 0 0 18px 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin: 24px 0;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #070708;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover { opacity: 0.9; }
+    .btn-submit:active { transform: scale(0.99); }
+
+    .status-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      color: #bbf7d0;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="brand">
+        <span class="brand-dot"></span>
+        Bracl
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/faq">FAQ</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </nav>
+
+    <h1>Account &amp; Data Deletion</h1>
+    <p class="subtitle">
+      Use this page to request permanent deletion of your <strong>Bracl</strong> Android app account and associated personal data, even if you have already uninstalled the app.
+    </p>
+
+    <div class="card">
+      <form id="deletionForm">
+        <div class="form-group">
+          <label for="userEmail">Registered Account Email Address *</label>
+          <input type="email" id="userEmail" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="deletionType">Deletion Request Type</label>
+          <select id="deletionType">
+            <option value="Permanent Account & All Associated Data Deletion">Delete my Bracl account and all associated data permanently</option>
+            <option value="Associated Cloud Data Deletion Only">Delete associated data only (keep account active)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional Details (Optional)</label>
+          <textarea id="notes" placeholder="Include any optional notes or feedback..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Deletion Request via Email</button>
+
+        <div id="statusMsg" class="status-msg">
+          Your email app should open with a pre-filled deletion request to <strong>support@bracl.in</strong>. If your email app did not open automatically, please send an email directly to <a href="mailto:support@bracl.in?subject=Account%20Deletion%20Request">support@bracl.in</a> from your registered email address.
+        </div>
+      </form>
+    </div>
+
+    <h2>How to Request Deletion Manually</h2>
+    <p>
+      If you prefer not to use the form above, you can request deletion directly by following these steps:
+    </p>
+    <ol>
+      <li>Open your email client and compose a new message to <a href="mailto:support@bracl.in">support@bracl.in</a>.</li>
+      <li>Use the subject line: <strong>Account Deletion Request — Bracl</strong>.</li>
+      <li>Send the email from the <strong>same email address</strong> registered with your Bracl account so we can verify ownership.</li>
+    </ol>
+
+    <h2>What Data Is Deleted vs. Retained</h2>
+    <ul>
+      <li>
+        <strong>Account &amp; Cloud Data Deleted:</strong> Upon verification, we permanently delete your Bracl user profile, registered email address, authentication credentials, and any server-stored account preferences.
+      </li>
+      <li>
+        <strong>Local Device Data:</strong> Habit and celibacy streaks, daily routines, custom voice reminders, app limits, and check-in photos are stored locally on your Android device. You can erase all local data immediately at any time by going to <em>Android Settings → Apps → Bracl → Storage → Clear data</em> or by uninstalling the Bracl app.
+      </li>
+      <li>
+        <strong>Data Retained &amp; Retention Period:</strong> We process and complete verified deletion requests within <strong>7 business days</strong> (and no later than <strong>30 days</strong>). Minimal records may be retained only where strictly required by applicable law—such as Google Play purchase/billing transaction records or fraud-prevention logs—after which they are permanently purged.
+      </li>
+    </ul>
+
+    <footer>
+      <span>© 2026 Bracl</span>
+      <span><a href="/">Home</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="mailto:support@bracl.in">support@bracl.in</a></span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("deletionForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("userEmail").value.trim();
+      const type = document.getElementById("deletionType").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const subject = encodeURIComponent("Account Deletion Request — Bracl (" + email + ")");
+      const bodyText =
+        "Hello Bracl Support,\n\n" +
+        "Please process the following data deletion request for my Bracl account:\n\n" +
+        "Registered Email: " + email + "\n" +
+        "Request Type: " + type + "\n" +
+        (notes ? "Additional Notes: " + notes + "\n" : "") +
+        "\nI understand this action is permanent once processed.\n";
+
+      document.getElementById("statusMsg").style.display = "block";
+      window.location.href = "mailto:support@bracl.in?subject=" + subject + "&body=" + encodeURIComponent(bodyText);
+    });
+  </script>
+</body>
+</html>

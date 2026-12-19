@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bracl — Minimal Android Launcher &amp; Focus Engine</title>
   <meta name="description" content="A fast, distraction-free text-first launcher for Android to reclaim focus, track habits, and block impulsive screen time." />
+  <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2" />
 
   <!-- Typography: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,24 +18,21 @@
        ============================================================ */
     :root {
       --bg: #000000;
-      --surface: #09090b;
+      --surface: #0a0a0c;
       --surface-2: #111114;
-      --surface-glass: rgba(9, 9, 11, 0.72);
+      --surface-glass: rgba(10, 10, 12, 0.72);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f4f4f6;
       --muted: #8e8e9c;
       --muted-dim: #636370;
       --accent: #ffffff;
       --amber: #FF6B00;
-      --amber-soft: rgba(255, 107, 0, 0.14);
       --green: #4ade80;
-      --emerald: #22c55e;
       --danger: #ef4444;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --radius-xl: 28px;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -52,7 +50,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -125,10 +123,9 @@
       background-size: 32px 32px, 128px 128px, 128px 128px;
       mask-image: radial-gradient(ellipse 72% 65% at 50% 24%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
       -webkit-mask-image: radial-gradient(ellipse 72% 65% at 50% 24%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
-      opacity: 0.7;
+      opacity: 0.72;
     }
 
-    /* Subtle SVG fractal-noise film grain to eliminate gradient banding */
     .film-grain {
       position: fixed;
       inset: 0;
@@ -136,7 +133,7 @@
       height: 100%;
       z-index: 150;
       pointer-events: none;
-      opacity: 0.026;
+      opacity: 0.028;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -163,13 +160,14 @@
       top: 0;
       z-index: 80;
       border-bottom: 1px solid transparent;
-      transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
     .navbar.scrolled {
-      background: rgba(4, 4, 6, 0.76);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(5, 5, 7, 0.8);
       border-bottom-color: var(--border);
     }
 
@@ -195,8 +193,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -205,7 +203,7 @@
     }
 
     .brand-btn:hover .brand-mark {
-      border-color: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.32);
       transform: translateY(-1px);
     }
 
@@ -220,7 +218,6 @@
       font-weight: 500;
       color: var(--muted);
       transition: color 0.2s ease;
-      position: relative;
     }
 
     .nav-link:hover, .nav-link.active {
@@ -237,13 +234,8 @@
       transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
-    .nav-dl-btn:hover {
-      background: #e4e4e7;
-    }
-
-    .nav-dl-btn:active {
-      transform: scale(0.97);
-    }
+    .nav-dl-btn:hover { background: #e4e4e7; }
+    .nav-dl-btn:active { transform: scale(0.97); }
 
     .hamburger {
       display: none;
@@ -295,17 +287,16 @@
     .page-view {
       display: none;
       opacity: 0;
-      transform: translateY(10px);
       flex: 1;
     }
 
     .page-view.active {
       display: block;
-      animation: viewIn 0.4s var(--ease-out) forwards;
+      animation: viewIn 0.36s var(--ease-out) forwards;
     }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -343,19 +334,13 @@
       pointer-events: none;
     }
 
-    .btn-primary:hover::after {
-      left: 160%;
-    }
-
+    .btn-primary:hover::after { left: 160%; }
     .btn-primary:hover {
       background: #f4f4f5;
       box-shadow: 0 12px 34px rgba(255, 255, 255, 0.22);
       transform: translateY(-1px);
     }
-
-    .btn-primary:active {
-      transform: scale(0.97);
-    }
+    .btn-primary:active { transform: scale(0.97); }
 
     .btn-secondary {
       display: inline-flex;
@@ -378,10 +363,10 @@
        HERO SECTION
        ============================================================ */
     .hero {
-      padding: 56px 0 92px;
+      padding: 52px 0 88px;
       display: grid;
       grid-template-columns: 1.02fr 0.98fr;
-      gap: 48px;
+      gap: 44px;
       align-items: center;
     }
 
@@ -456,9 +441,7 @@
       max-width: 460px;
     }
 
-    .dl-note.visible {
-      display: block;
-    }
+    .dl-note.visible { display: block; }
 
     .trust-strip {
       display: flex;
@@ -491,12 +474,12 @@
     .phone-stage-wrap {
       position: relative;
       width: 100%;
-      max-width: 560px;
-      height: 660px;
+      max-width: 580px;
+      height: 680px;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1500px;
+      perspective: 1400px;
     }
 
     #phone-stage-canvas {
@@ -504,8 +487,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 560px;
-      height: 660px;
+      width: 580px;
+      height: 680px;
       max-width: 100vw;
       pointer-events: none;
       z-index: 1;
@@ -520,7 +503,7 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(12, 12, 16, 0.72);
+      background: rgba(12, 12, 16, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -533,31 +516,23 @@
       will-change: transform;
     }
 
-    .float-pill.top-left {
-      top: 120px;
-      left: 16px;
-    }
-
-    .float-pill.bottom-right {
-      bottom: 140px;
-      right: 16px;
-    }
+    .float-pill.top-left { top: 132px; left: 16px; }
+    .float-pill.bottom-right { bottom: 148px; right: 16px; }
 
     .pill-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      transition: background-color 0.4s ease, box-shadow 0.4s ease;
     }
+    .pill-dot.emerald { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .pill-dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
 
     /* Extruded Titanium 3D Phone */
     .phone-3d {
       position: relative;
       z-index: 5;
-      width: 292px;
-      height: 616px;
+      width: 288px;
+      height: 604px;
       transform-style: preserve-3d;
       will-change: transform;
     }
@@ -566,29 +541,28 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 46px;
+      border-radius: 44px;
       padding: 8px;
       background: linear-gradient(
         145deg,
-        #3a3a44 0%,
-        #18181e 28%,
+        #3d3d47 0%,
+        #191920 26%,
         #0f0f13 55%,
-        #26262e 82%,
-        #3f3f4a 100%
+        #282830 82%,
+        #444450 100%
       );
       transform-style: preserve-3d;
       box-shadow:
         inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-        inset 0 1px 3px rgba(255, 255, 255, 0.32),
+        inset 0 1px 3px rgba(255, 255, 255, 0.34),
         0 40px 90px -24px rgba(0, 0, 0, 0.95);
     }
 
-    /* Subtle extruded side rail thickness layers */
     .phone-chassis::before {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 46px;
+      border-radius: 44px;
       background: #141419;
       transform: translateZ(-6px);
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -599,8 +573,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 46px;
-      background: #0b0b0e;
+      border-radius: 44px;
+      background: #0a0a0d;
       transform: translateZ(-12px);
       pointer-events: none;
     }
@@ -611,19 +585,19 @@
       right: -3.5px;
       width: 3.5px;
       border-radius: 0 2px 2px 0;
-      background: linear-gradient(180deg, #4b4b57, #23232b, #3a3a45);
+      background: linear-gradient(180deg, #4f4f5c, #23232b, #3a3a45);
       transform: translateZ(-4px);
     }
-    .hw-vol-up { top: 126px; height: 42px; }
-    .hw-vol-down { top: 178px; height: 42px; }
-    .hw-power { top: 248px; height: 58px; background: linear-gradient(180deg, #5a5a68, #282832, #464652); }
+    .hw-vol-up { top: 122px; height: 42px; }
+    .hw-vol-down { top: 174px; height: 42px; }
+    .hw-power { top: 244px; height: 56px; background: linear-gradient(180deg, #5e5e6c, #282832, #464652); }
 
     /* Inner OLED Screen Frame */
     .phone-screen-frame {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 38px;
+      border-radius: 36px;
       background: #000000;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -632,7 +606,7 @@
 
     .punch-hole {
       position: absolute;
-      top: 11px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
       width: 11px;
@@ -643,14 +617,13 @@
       z-index: 40;
     }
 
-    /* Periodic diagonal studio key-light sheen */
     .studio-sheen {
       position: absolute;
       inset: 0;
       z-index: 32;
       pointer-events: none;
       overflow: hidden;
-      border-radius: 38px;
+      border-radius: 36px;
     }
 
     .studio-sheen::before {
@@ -664,7 +637,7 @@
         105deg,
         transparent 0%,
         rgba(255, 255, 255, 0.02) 35%,
-        rgba(255, 255, 255, 0.09) 50%,
+        rgba(255, 255, 255, 0.095) 50%,
         rgba(255, 255, 255, 0.02) 65%,
         transparent 100%
       );
@@ -678,11 +651,10 @@
       92%, 100% { left: 165%; opacity: 0; }
     }
 
-    /* Interactive cursor-tracking specular glass glare */
     .phone-glare {
       position: absolute;
       inset: 0;
-      border-radius: 38px;
+      border-radius: 36px;
       z-index: 35;
       pointer-events: none;
       mix-blend-mode: screen;
@@ -699,26 +671,23 @@
       position: absolute;
       inset: 0;
       background: #000000;
-      padding: 32px 16px 16px;
+      padding: 30px 16px 14px;
       display: flex;
       flex-direction: column;
       opacity: 0;
       transform: scale(0.96) translateY(8px);
       pointer-events: none;
-      transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
+      transition: opacity 0.34s var(--ease-out), transform 0.34s var(--ease-out);
       overflow-y: auto;
       scrollbar-width: none;
     }
-
     .app-screen::-webkit-scrollbar { display: none; }
-
     .app-screen.active {
       opacity: 1;
       transform: scale(1) translateY(0);
       pointer-events: auto;
     }
 
-    /* Subtle breathing OLED top glow on Home screen */
     .oled-top-glow {
       position: absolute;
       top: -30px;
@@ -742,7 +711,7 @@
       justify-content: flex-end;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       position: relative;
       z-index: 2;
     }
@@ -770,11 +739,7 @@
       background: #ffffff;
     }
 
-    .ph-batt span {
-      font-size: 9px;
-      font-weight: 700;
-      color: #ffffff;
-    }
+    .ph-batt span { font-size: 9px; font-weight: 700; color: #ffffff; }
 
     .ph-gear {
       color: rgba(255, 255, 255, 0.9);
@@ -785,13 +750,13 @@
 
     .ph-clock-wrap {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       position: relative;
       z-index: 2;
     }
 
     .ph-clock {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1;
@@ -809,7 +774,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .ph-bar-head {
@@ -824,7 +789,7 @@
 
     .ph-bar-track {
       height: 5px;
-      background: #1c1c20;
+      background: #1a1a1f;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -833,52 +798,32 @@
       height: 100%;
       background: #ffffff;
       border-radius: 999px;
-      transition: width 0.8s var(--ease-out);
     }
 
     .ph-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .ph-stat-val {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .ph-stat-lbl {
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #a1a1aa;
-      margin-top: 3px;
-    }
+    .ph-stat-val { font-size: 1.08rem; font-weight: 800; color: #ffffff; line-height: 1.1; }
+    .ph-stat-lbl { font-size: 8px; font-weight: 700; letter-spacing: 0.06em; color: #a1a1aa; margin-top: 3px; }
 
     .ph-affirm {
       width: 100%;
       text-align: left;
       border-left: 2.5px solid #ffffff;
       padding: 4px 8px 4px 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       transition: opacity 0.2s ease;
     }
-
     .ph-affirm:active { opacity: 0.7; }
-
-    .ph-affirm-tag {
-      font-size: 9px;
-      color: #a1a1aa;
-      font-weight: 500;
-    }
-
+    .ph-affirm-tag { font-size: 9px; color: #a1a1aa; font-weight: 500; }
     .ph-affirm-text {
       font-size: 11px;
       font-weight: 600;
@@ -886,13 +831,14 @@
       color: #ffffff;
       margin-top: 2px;
       line-height: 1.35;
+      transition: opacity 0.22s ease;
     }
 
     .ph-widgets-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .ph-mini-widget {
@@ -904,26 +850,14 @@
       border-radius: 8px;
       transition: background 0.2s ease;
     }
-
     .ph-mini-widget:hover { background: rgba(255, 255, 255, 0.05); }
-
-    .ph-mw-title {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-    }
-
-    .ph-mw-sub {
-      font-size: 8.5px;
-      color: #71717a;
-      margin-top: 1px;
-    }
+    .ph-mw-title { font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; color: #ffffff; }
+    .ph-mw-sub { font-size: 8.5px; color: #71717a; margin-top: 1px; }
 
     .ph-apps {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       margin-bottom: auto;
     }
 
@@ -940,7 +874,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding-top: 12px;
+      padding-top: 10px;
     }
 
     .ph-phone-pill {
@@ -1015,7 +949,7 @@
     .date-pill {
       padding: 6px 4px;
       border-radius: 14px;
-      background: #0d0d10;
+      background: #111114;
       border: 1px solid rgba(255, 255, 255, 0.08);
       text-align: center;
     }
@@ -1042,7 +976,7 @@
     .task-ring-card {
       padding: 7px 8px;
       border-radius: 14px;
-      background: #0d0d10;
+      background: #111114;
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
@@ -1083,23 +1017,20 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding-bottom: 52px;
+      padding-bottom: 48px;
     }
 
     .task-card {
       padding: 9px 10px;
       border-radius: 14px;
-      background: #0d0d10;
+      background: #111114;
       border: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       gap: 9px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease;
     }
-
-    .task-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
-    }
+    .task-card:hover { border-color: rgba(255, 255, 255, 0.16); }
 
     .task-check {
       width: 17px;
@@ -1119,12 +1050,7 @@
       color: #000000;
     }
 
-    .task-info {
-      flex: 1;
-      min-width: 0;
-      text-align: left;
-    }
-
+    .task-info { flex: 1; min-width: 0; text-align: left; }
     .task-title {
       font-size: 10px;
       font-weight: 600;
@@ -1133,27 +1059,12 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .task-title.done {
-      color: #71717a;
-      text-decoration: line-through;
-    }
-
-    .task-time {
-      font-size: 8px;
-      color: #71717a;
-      margin-top: 1px;
-    }
-
-    .task-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #52525b;
-    }
+    .task-title.done { color: #71717a; text-decoration: line-through; }
+    .task-time { font-size: 8px; color: #71717a; margin-top: 1px; }
 
     .task-del {
-      color: rgba(239, 68, 68, 0.65);
+      color: rgba(239, 68, 68, 0.7);
+      padding: 2px;
       transition: color 0.15s ease;
     }
     .task-del:hover { color: #ef4444; }
@@ -1167,7 +1078,7 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(to top, #000000 55%, transparent 100%);
+      background: linear-gradient(to top, #000000 58%, transparent 100%);
     }
 
     .add-task-pill {
@@ -1181,15 +1092,8 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
     }
 
-    .inline-add-box {
-      display: none;
-      width: 100%;
-      gap: 5px;
-    }
-
-    .inline-add-box.open {
-      display: flex;
-    }
+    .inline-add-box { display: none; width: 100%; gap: 5px; }
+    .inline-add-box.open { display: flex; }
 
     .inline-add-input {
       flex: 1;
@@ -1204,7 +1108,7 @@
     }
 
     .inline-add-save {
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: #ffffff;
       color: #000;
@@ -1212,30 +1116,26 @@
       font-weight: 800;
     }
 
-    /* ---- Phone Settings (Focus Shield) UI ---- */
+    /* ---- Phone Settings UI ---- */
     .shield-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
       font-size: 8px;
       font-weight: 700;
       color: #4ade80;
     }
 
-    .toggle-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .toggle-list { display: flex; flex-direction: column; gap: 8px; }
 
     .toggle-card {
       padding: 11px 12px;
       border-radius: 15px;
-      background: #0d0d10;
+      background: #111114;
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
@@ -1243,17 +1143,8 @@
       gap: 10px;
     }
 
-    .toggle-title {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .toggle-desc {
-      font-size: 8.5px;
-      color: #71717a;
-      margin-top: 1px;
-    }
+    .toggle-title { font-size: 10.5px; font-weight: 700; color: #ffffff; }
+    .toggle-desc { font-size: 8.5px; color: #71717a; margin-top: 1px; }
 
     .switch {
       width: 36px;
@@ -1266,10 +1157,7 @@
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .switch[data-on="true"] {
-      background: #22c55e;
-      border-color: #22c55e;
-    }
+    .switch[data-on="true"] { background: #4ade80; border-color: #4ade80; }
 
     .switch-thumb {
       position: absolute;
@@ -1287,11 +1175,11 @@
       background: #000000;
     }
 
-    /* ---- Phone Widgets Screen UI ---- */
+    /* ---- Phone Widgets UI ---- */
     .widget-card {
       padding: 14px;
       border-radius: 18px;
-      background: #0d0d10;
+      background: #111114;
       border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 10px;
       position: relative;
@@ -1301,11 +1189,10 @@
     .jaap-card {
       width: 100%;
       text-align: center;
-      padding: 18px 14px;
+      padding: 16px 14px;
       cursor: pointer;
       transition: border-color 0.2s ease, transform 0.12s ease;
     }
-
     .jaap-card:hover { border-color: rgba(255, 255, 255, 0.2); }
     .jaap-card:active { transform: scale(0.985); }
 
@@ -1319,19 +1206,14 @@
       justify-content: center;
     }
 
-    .jaap-num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1;
-    }
+    .jaap-num { font-size: 2rem; font-weight: 800; color: #ffffff; line-height: 1; }
 
     .jaap-ripple {
       position: absolute;
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
       transform: translate(-50%, -50%) scale(0.4);
       pointer-events: none;
       animation: tapRipple 0.6s var(--ease-out) forwards;
@@ -1341,30 +1223,31 @@
       to { transform: translate(-50%, -50%) scale(6.5); opacity: 0; }
     }
 
-    .streak-dots {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
+    .streak-dots { display: flex; gap: 6px; margin-top: 10px; }
+    .streak-dot { flex: 1; height: 5px; border-radius: 999px; background: #ffffff; }
+    .streak-dot.emerald { background: var(--green); }
 
-    .streak-dot {
-      flex: 1;
-      height: 5px;
+    .timer-actions { display: flex; gap: 6px; align-items: center; }
+    .timer-pill {
+      padding: 6px 12px;
       border-radius: 999px;
       background: #ffffff;
+      color: #000000;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .timer-pill.ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4e4e7;
     }
 
-    .streak-dot.amber {
-      background: var(--amber);
-    }
-
-    /* ---- Tab Bar with Sliding Pill & Auto-Cycle Progress ---- */
+    /* ---- Sliding Pill Tab Bar & Auto-Cycle Progress ---- */
     .tab-bar-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 2px;
       position: relative;
       z-index: 15;
     }
@@ -1374,7 +1257,7 @@
       display: inline-flex;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(14, 14, 18, 0.78);
+      background: rgba(14, 14, 18, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -1403,10 +1286,7 @@
       transition: color 0.25s ease;
       white-space: nowrap;
     }
-
-    .tab-btn.active {
-      color: #000000;
-    }
+    .tab-btn.active { color: #000000; }
 
     .cycle-track {
       width: 120px;
@@ -1419,7 +1299,7 @@
     .cycle-fill {
       height: 100%;
       width: 0%;
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
       border-radius: 999px;
     }
 
@@ -1454,21 +1334,14 @@
       margin-bottom: 12px;
     }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
 
     .reveal {
       opacity: 0;
       transform: translateY(26px);
       transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
     }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .spotlight-card {
       position: relative;
@@ -1487,7 +1360,7 @@
       inset: 0;
       background: radial-gradient(
         400px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 107, 0, 0.1),
+        rgba(255, 107, 0, 0.11),
         rgba(255, 255, 255, 0.03) 38%,
         transparent 70%
       );
@@ -1507,10 +1380,7 @@
       gap: 18px;
     }
 
-    .feature-card {
-      padding: 30px;
-    }
-
+    .feature-card { padding: 30px; }
     .feature-num {
       font-size: 0.72rem;
       font-weight: 700;
@@ -1518,19 +1388,13 @@
       color: var(--amber);
       margin-bottom: 20px;
     }
-
     .feature-card h3 {
       font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
-
-    .feature-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
 
     /* Alternating Showcase Blocks */
     .showcase-block {
@@ -1560,12 +1424,7 @@
       max-width: 460px;
     }
 
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
       padding: 6px 12px;
       border-radius: 999px;
@@ -1586,8 +1445,8 @@
     }
 
     .mini-phone {
-      width: 248px;
-      height: 506px;
+      width: 246px;
+      height: 500px;
       border-radius: 38px;
       padding: 7px;
       background: linear-gradient(145deg, #2d2d35, #111115);
@@ -1648,47 +1507,34 @@
       border: 1px solid var(--border);
     }
 
-    .step-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--amber);
-      margin-bottom: 4px;
-    }
-
-    .step-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-    }
+    .step-num { font-size: 0.72rem; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+    .step-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
 
     /* ============================================================
        FAQ, DELETE ACCOUNT & LEGAL VIEWS
        ============================================================ */
     .subpage {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 64px 24px 96px;
+      padding: 56px 24px 96px;
     }
 
     .subpage h1 {
-      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-size: clamp(2rem, 4.2vw, 2.8rem);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.08;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .subpage-lead {
       color: var(--muted);
       font-size: 1rem;
       margin-bottom: 32px;
+      line-height: 1.7;
     }
 
-    .search-wrap {
-      position: relative;
-      margin-bottom: 24px;
-    }
-
+    .search-wrap { position: relative; margin-bottom: 24px; }
     .search-wrap svg {
       position: absolute;
       left: 16px;
@@ -1702,7 +1548,7 @@
       width: 100%;
       padding: 13px 16px;
       border-radius: 12px;
-      background: rgba(9, 9, 11, 0.85);
+      background: rgba(10, 10, 12, 0.88);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-family: inherit;
@@ -1710,85 +1556,97 @@
       outline: none;
       transition: border-color 0.2s ease;
     }
-
     .input-field.with-icon { padding-left: 44px; }
     .input-field:focus { border-color: rgba(255, 107, 0, 0.55); }
 
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* FAQ Accordion (<details>/<summary>) */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
 
-    .faq-item {
-      border-radius: var(--radius-md);
+    .faq-list details {
       background: var(--surface-glass);
       border: 1px solid var(--border);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
+      border-radius: 14px;
+      padding: 18px 22px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .faq-item:hover { border-color: var(--border-strong); }
+    .faq-list details:hover {
+      background: rgba(20, 20, 25, 0.85);
+      border-color: var(--border-strong);
+    }
 
-    .faq-q {
-      width: 100%;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      font-size: 0.96rem;
+    .faq-list summary {
       font-weight: 600;
+      font-size: 0.97rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       color: var(--text);
     }
 
-    .faq-plus {
-      font-size: 1.25rem;
+    .faq-list summary::-webkit-details-marker { display: none; }
+
+    .faq-list summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 400;
       color: var(--muted);
-      transition: transform 0.25s var(--ease-out), color 0.2s ease;
       flex-shrink: 0;
     }
 
-    .faq-item[data-open="true"] .faq-plus {
-      transform: rotate(45deg);
-      color: var(--text);
+    .faq-list details[open] summary::after {
+      content: "\2212";
+      color: var(--accent);
     }
 
-    .faq-a-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s var(--ease-out);
-    }
-
-    .faq-item[data-open="true"] .faq-a-wrap {
-      grid-template-rows: 1fr;
-    }
-
-    .faq-a-inner { overflow: hidden; }
-
-    .faq-a {
-      padding: 0 22px 18px;
-      font-size: 0.92rem;
+    .faq-list details p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
+      font-size: 0.93rem;
       line-height: 1.7;
     }
 
-    .form-card {
-      padding: 30px;
-      margin-bottom: 36px;
+    .faq-list details a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .form-group {
-      margin-bottom: 18px;
+    .faq-empty {
+      display: none;
+      text-align: center;
+      padding: 36px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-glass);
     }
 
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+    .qa-box {
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-top: 16px;
     }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 40px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Delete Account Form */
+    .form-card { padding: 30px; margin-bottom: 36px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; }
 
     .action-panel {
       display: none;
@@ -1798,18 +1656,15 @@
       background: rgba(255, 107, 0, 0.08);
       border: 1px solid rgba(255, 107, 0, 0.28);
     }
-
     .action-panel.visible { display: block; }
 
-    .action-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
     .btn-amber {
       flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 12px 16px;
       border-radius: 10px;
       background: var(--amber);
@@ -1821,6 +1676,9 @@
 
     .btn-ghost {
       flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 12px 16px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.06);
@@ -1837,50 +1695,87 @@
       margin: 28px 0 10px;
       letter-spacing: -0.02em;
     }
-
     .prose p, .prose li {
       color: var(--muted);
       font-size: 0.94rem;
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 10px;
     }
-
-    .prose ol, .prose ul {
-      padding-left: 20px;
-    }
-
+    .prose ol, .prose ul { padding-left: 20px; }
     .prose strong { color: var(--text); }
     .prose a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-    .legal-card {
-      padding: 44px 32px;
-      text-align: center;
-      max-width: 560px;
-      margin: 40px auto;
-    }
-
-    .legal-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      color: var(--green);
-      display: flex;
+    /* Legal Views (Privacy Policy & Terms of Service) */
+    .legal-back {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      transition: color 0.2s ease;
+    }
+    .legal-back:hover { color: var(--text); }
+
+    .legal-doc .updated {
+      font-size: 0.9rem;
+      color: #a1a1aa;
+      margin-bottom: 32px;
     }
 
-    .code-pill {
+    .legal-doc h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 36px;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .legal-doc h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 6px;
+    }
+
+    .legal-doc p, .legal-doc li {
+      color: #a1a1aa;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .legal-doc ul { margin: 0 0 18px 20px; }
+    .legal-doc li { margin-bottom: 10px; }
+    .legal-doc li strong, .legal-doc p strong { color: var(--text); }
+    .legal-doc a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .legal-doc code {
       display: inline-block;
-      padding: 1px 7px;
-      border-radius: 6px;
+      padding: 1px 6px;
+      border-radius: 5px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
-      font-size: 0.84em;
+      font-size: 0.86em;
       color: var(--text);
     }
+
+    .highlight-box, .notice-box {
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .highlight-box h3 { margin-top: 0; color: var(--accent); }
+    .highlight-box p:last-child, .notice-box p:last-child { margin-bottom: 0; }
 
     /* ============================================================
        FOOTER
@@ -1901,21 +1796,13 @@
       color: var(--muted);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
     .footer-links button, .footer-links a {
       font-size: 0.84rem;
       color: var(--muted);
       transition: color 0.2s ease;
     }
-
-    .footer-links button:hover, .footer-links a:hover {
-      color: var(--text);
-    }
+    .footer-links button:hover, .footer-links a:hover { color: var(--text); }
 
     /* ============================================================
        RESPONSIVE
@@ -1925,7 +1812,7 @@
         grid-template-columns: 1fr;
         text-align: center;
         padding: 32px 0 64px;
-        gap: 36px;
+        gap: 32px;
       }
       .hero-sub { margin: 0 auto 30px; }
       .cta-row { justify-content: center; }
@@ -1940,20 +1827,19 @@
       .float-pill.bottom-right { right: 4px; }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 768px) {
       .nav-desktop { display: none; }
       .hamburger { display: inline-flex; }
       .features-grid { grid-template-columns: 1fr; }
       .steps-row { grid-template-columns: 1fr; }
       .float-pill { display: none; }
       .phone-stage-wrap { height: 590px; }
-      .phone-3d { transform: scale(0.88); }
       .install-box { padding: 40px 22px; }
     }
 
     @media (max-width: 400px) {
       .container { padding: 0 16px; }
-      .phone-stage-wrap { height: 540px; }
+      .phone-stage-wrap { height: 530px; }
       .tab-btn { padding: 6px 11px; font-size: 0.74rem; }
       .cta-row .btn-primary, .cta-row .btn-secondary { width: 100%; }
     }
@@ -1966,10 +1852,10 @@
   </style>
 </head>
 <body>
-  <!-- Top Scroll Progress Hairline -->
+  <!-- 2px Amber-to-White Scroll Progress Hairline -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Global Volumetric Ambient Canvas -->
+  <!-- Global Volumetric Ambient Backdrop -->
   <canvas id="ambient-bg" aria-hidden="true"></canvas>
   <div class="hero-grid-vignette" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
@@ -1978,26 +1864,26 @@
     <!-- Sticky Frosted-Glass Navbar -->
     <header id="navbar" class="navbar">
       <div class="container nav-inner">
-        <button type="button" class="brand-btn" onclick="navigate('home')" aria-label="Bracl Home">
+        <button type="button" class="brand-btn" onclick="showView('home')" aria-label="Bracl Home">
           <span class="brand-mark">
-            <!-- Crisp inline SVG Bracl logo: double-line open circle looping upward into two leaves -->
-            <svg viewBox="0 0 64 64" width="21" height="21" fill="none" stroke="#f4f4f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Bracl Logo: double-line open circular ring sweeping upward into two outlined leaves -->
+            <svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#f4f4f6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M29 29 C16 29 12 40 16 49 C20 57 32 58 40 52 C47 46 46 35 40 31" />
               <path d="M29 34 C22 34 19 41 22 46 C25 51 32 52 36 48 C40 44 39 37 36 33" />
-              <path d="M35 33 C34 25 32 19 25 14" />
-              <path d="M37 33 C39 24 43 17 51 13" />
-              <path d="M25 14 C23 22 27 28 34 27 C34 20 31 15 25 14 Z" />
-              <path d="M51 13 C52 22 47 28 39 27 C39 20 44 14 51 13 Z" />
+              <path d="M34 33 C33 25 31 19 24 14" />
+              <path d="M36 33 C39 23 44 16 52 12" />
+              <path d="M24 14 C22 21 26 27 33 26 C33 19 30 15 24 14 Z" />
+              <path d="M52 12 C53 22 47 28 38 27 C39 19 44 13 52 12 Z" />
             </svg>
           </span>
           <span>Bracl</span>
         </button>
 
         <nav class="nav-desktop" aria-label="Primary Navigation">
-          <button type="button" class="nav-link" data-nav="faq" onclick="navigate('faq')">FAQ</button>
-          <button type="button" class="nav-link" data-nav="legal" onclick="navigate('legal')">Privacy Policy</button>
-          <button type="button" class="nav-link" data-nav="legal" onclick="navigate('legal')">Terms</button>
-          <button type="button" class="nav-link" data-nav="delete" onclick="navigate('delete')">Delete Account</button>
+          <button type="button" class="nav-link" data-nav="faq" onclick="showView('faq')">FAQ</button>
+          <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html" class="nav-link" data-nav="privacy">Privacy Policy</a>
+          <a href="/terms" data-legal="terms" data-legal-file="terms.html" class="nav-link" data-nav="terms">Terms</a>
+          <button type="button" class="nav-link" data-nav="delete" onclick="showView('delete')">Delete Account</button>
           <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener" class="nav-dl-btn">Download</a>
         </nav>
 
@@ -2009,11 +1895,11 @@
       </div>
 
       <div class="mobile-menu" id="mobile-menu">
-        <button type="button" class="nav-link" onclick="navigate('home'); toggleMobileMenu(false)">Home</button>
-        <button type="button" class="nav-link" onclick="navigate('faq'); toggleMobileMenu(false)">FAQ</button>
-        <button type="button" class="nav-link" onclick="navigate('legal'); toggleMobileMenu(false)">Privacy Policy</button>
-        <button type="button" class="nav-link" onclick="navigate('legal'); toggleMobileMenu(false)">Terms of Service</button>
-        <button type="button" class="nav-link" onclick="navigate('delete'); toggleMobileMenu(false)">Delete Account</button>
+        <button type="button" class="nav-link" onclick="showView('home')">Home</button>
+        <button type="button" class="nav-link" onclick="showView('faq')">FAQ</button>
+        <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html" class="nav-link">Privacy Policy</a>
+        <a href="/terms" data-legal="terms" data-legal-file="terms.html" class="nav-link">Terms of Service</a>
+        <button type="button" class="nav-link" onclick="showView('delete')">Delete Account</button>
         <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener" class="btn-primary" style="margin-top:8px;">Download APK (v1.0.0)</a>
       </div>
     </header>
@@ -2035,7 +1921,7 @@
             <div class="cta-row">
               <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk"
                  target="_blank" rel="noopener"
-                 onclick="showDlNote('dl-note-hero')"
+                 onclick="showDlNote('dl-status-hero')"
                  class="btn-primary">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -2046,7 +1932,7 @@
               </a>
               <span class="btn-secondary">Google Play &middot; Coming Soon</span>
             </div>
-            <p id="dl-note-hero" class="dl-note">
+            <p id="dl-status-hero" class="dl-note">
               Downloading app-release.apk&hellip; Check your notification bar. (If opened inside WhatsApp/Instagram, tap &#8942; &rarr; Open in Chrome.)
             </p>
             <div class="trust-strip">
@@ -2061,15 +1947,15 @@
           <!-- Centerpiece 3D Phone Stage -->
           <div class="phone-col">
             <div class="phone-stage-wrap" id="phone-stage">
-              <!-- Dedicated Studio-Grade 3D Orbital & Eclipse Canvas -->
               <canvas id="phone-stage-canvas" aria-hidden="true"></canvas>
 
               <!-- Floating Z-Depth Glass Pills -->
               <div class="float-pill top-left" id="pill-tl">
-                <span class="pill-dot" id="pill-tl-dot"></span>
-                <span id="pill-tl-text">No Scroll Active</span>
+                <span class="pill-dot emerald"></span>
+                <span>100% On-Device</span>
               </div>
               <div class="float-pill bottom-right" id="pill-br">
+                <span class="pill-dot amber"></span>
                 <span>0 Ads &middot; 0 Feeds</span>
               </div>
 
@@ -2099,7 +1985,7 @@
                           </div>
                           <span class="tabular">80%</span>
                         </div>
-                        <button type="button" class="ph-gear" onclick="selectTab('settings', true)" aria-label="Open Focus Settings">
+                        <button type="button" class="ph-gear" onclick="selectTab('settings', true)" aria-label="Open Settings">
                           <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="3" />
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
@@ -2114,12 +2000,12 @@
 
                       <div class="ph-bars">
                         <div>
-                          <div class="ph-bar-head"><span>DAY PROGRESS</span><span class="tabular" id="day-pct">71%</span></div>
-                          <div class="ph-bar-track"><div class="ph-bar-fill" id="day-fill" style="width:71%"></div></div>
+                          <div class="ph-bar-head"><span>DAY PROGRESS</span><span class="tabular">71%</span></div>
+                          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:71%"></div></div>
                         </div>
                         <div>
-                          <div class="ph-bar-head"><span>MONTH PROGRESS</span><span class="tabular" id="month-pct">61%</span></div>
-                          <div class="ph-bar-track"><div class="ph-bar-fill" id="month-fill" style="width:61%"></div></div>
+                          <div class="ph-bar-head"><span>MONTH PROGRESS</span><span class="tabular">3%</span></div>
+                          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:3%"></div></div>
                         </div>
                       </div>
 
@@ -2147,11 +2033,13 @@
                           <span style="font-size:11px;color:#fff;">&#10003;&#10003;</span>
                           <div>
                             <div class="ph-mw-title">TO DO</div>
-                            <div class="ph-mw-sub tabular" id="home-todo-sub">5/7 Done Today</div>
+                            <div class="ph-mw-sub tabular" id="home-todo-sub">8/15 Done Today</div>
                           </div>
                         </button>
                         <button type="button" class="ph-mini-widget" onclick="selectTab('widgets', true)">
-                          <span style="font-size:14px;color:#fff;">&#9676;</span>
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 3">
+                            <circle cx="12" cy="12" r="9" />
+                          </svg>
                           <div>
                             <div class="ph-mw-title">NAAM JAAP</div>
                             <div class="ph-mw-sub tabular" id="home-jaap-sub">47 Today &middot; 1 Mala</div>
@@ -2183,7 +2071,7 @@
                           <button type="button" class="ph-circle-btn" onclick="selectTab('home', true)" aria-label="Back">&larr;</button>
                           <span class="ph-header-title">TO DO</span>
                         </div>
-                        <div class="ph-circle-btn">
+                        <div class="ph-circle-btn" aria-hidden="true">
                           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         </div>
                       </div>
@@ -2225,16 +2113,16 @@
                       </div>
                     </div>
 
-                    <!-- TAB 3: SETTINGS (FOCUS SHIELD) -->
+                    <!-- TAB 3: SETTINGS -->
                     <div class="app-screen" id="screen-settings">
                       <div class="ph-header">
                         <div class="ph-header-left">
                           <button type="button" class="ph-circle-btn" onclick="selectTab('home', true)" aria-label="Back">&larr;</button>
                           <span class="ph-header-title">FOCUS ENGINE</span>
                         </div>
-                        <span class="shield-badge" id="shield-badge">
+                        <span class="shield-badge">
                           <span style="width:5px;height:5px;border-radius:50%;background:#4ade80;"></span>
-                          <span id="shield-badge-txt">Shield Active &middot; 5</span>
+                          <span id="shield-badge-txt" class="tabular">5/6 Active</span>
                         </span>
                       </div>
                       <div class="toggle-list" id="toggle-list"></div>
@@ -2249,27 +2137,27 @@
                         </div>
                       </div>
 
-                      <!-- Interactive Naam Jaap Counter -->
+                      <!-- Interactive Naam Jaap Card -->
                       <button type="button" class="widget-card jaap-card" id="jaap-btn" onclick="tapJaap(event)">
                         <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:#a1a1aa;text-transform:uppercase;">Naam Jaap</div>
                         <div class="jaap-ring-wrap">
                           <svg width="112" height="112" viewBox="0 0 120 120" style="transform:rotate(-90deg);position:absolute;">
-                            <circle cx="60" cy="60" r="50" fill="none" stroke="#1f1f24" stroke-width="5" />
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#27272a" stroke-width="5" stroke-dasharray="3 6" stroke-linecap="round" />
                             <circle id="jaap-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="314.16" stroke-dashoffset="177.4" stroke-linecap="round" style="transition:stroke-dashoffset 0.25s ease;" />
                           </svg>
                           <div class="jaap-num tabular" id="jaap-num">47</div>
                         </div>
-                        <div class="tabular" id="jaap-sub" style="font-size:9.5px;color:#71717a;">Tap to count &middot; 1 Mala</div>
+                        <div class="tabular" id="jaap-sub" style="font-size:9.5px;color:#71717a;">1 Mala &middot; 47/108</div>
                       </button>
 
-                      <!-- Discipline Streak -->
+                      <!-- Discipline Streak Card -->
                       <div class="widget-card">
                         <div style="display:flex;align-items:center;justify-content:space-between;">
                           <div style="display:flex;align-items:center;gap:6px;font-size:9px;font-weight:700;letter-spacing:0.08em;color:#a1a1aa;text-transform:uppercase;">
-                            <span style="width:6px;height:6px;border-radius:50%;background:var(--amber);"></span>
+                            <span style="width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);"></span>
                             Discipline Streak
                           </div>
-                          <span style="font-size:9px;color:#71717a;">7d</span>
+                          <span style="font-size:9px;color:#71717a;">Active</span>
                         </div>
                         <div class="tabular" style="font-size:1.5rem;font-weight:800;color:#fff;margin-top:4px;">21 Days</div>
                         <div class="streak-dots">
@@ -2279,18 +2167,21 @@
                           <span class="streak-dot"></span>
                           <span class="streak-dot"></span>
                           <span class="streak-dot"></span>
-                          <span class="streak-dot amber"></span>
+                          <span class="streak-dot emerald"></span>
                         </div>
                       </div>
 
-                      <!-- Quick Deep Focus Timer -->
-                      <button type="button" class="widget-card" onclick="toggleFocusTimer()" style="width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;">
+                      <!-- Deep Focus Timer Card -->
+                      <div class="widget-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                         <div>
-                          <div style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:#a1a1aa;text-transform:uppercase;">Quick Deep Focus</div>
+                          <div style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:#a1a1aa;text-transform:uppercase;">Deep Focus Timer</div>
                           <div class="tabular" id="focus-timer-val" style="font-size:1.35rem;font-weight:800;color:#fff;margin-top:2px;">25:00</div>
                         </div>
-                        <span id="focus-timer-btn" style="padding:7px 14px;border-radius:999px;background:#fff;color:#000;font-size:9.5px;font-weight:800;">Start</span>
-                      </button>
+                        <div class="timer-actions">
+                          <button type="button" class="timer-pill" id="focus-timer-btn" onclick="toggleFocusTimer()">Start</button>
+                          <button type="button" class="timer-pill ghost" onclick="resetFocusTimer()">Reset</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2298,7 +2189,7 @@
             </div>
 
             <!-- Sliding Pill Tab Bar & Auto-Cycle Progress -->
-            <div class="tab-bar-wrap">
+            <div class="tab-bar-wrap" id="tab-bar-wrap">
               <div class="tab-bar" id="tab-bar" role="tablist" aria-label="Phone Screen Tabs">
                 <div class="tab-indicator" id="tab-indicator"></div>
                 <button type="button" class="tab-btn active" data-tab="home" onclick="selectTab('home', true)">Home</button>
@@ -2324,50 +2215,50 @@
           <div class="features-grid">
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">01</div>
-              <h3>No Scroll</h3>
-              <p>Automatically detects and exits addictive short-form feeds like Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight while keeping normal messaging and search intact.</p>
+              <h3>Minimal Launcher</h3>
+              <p>Replaces colorful icon grids and badges with a calm, text-first home screen showing only essentials, time progress, and daily intent.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">02</div>
-              <h3>Block Websites</h3>
-              <p>Immediately stops explicit (18+) adult domains and any custom distracting websites before they load in supported Android browsers.</p>
+              <h3>No Scroll Engine</h3>
+              <p>Automatically detects and exits Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight while keeping messaging accessible.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">03</div>
-              <h3>Filter Notification</h3>
-              <p>Intercepts noisy, non-essential alerts so your lock screen stays calm and only meaningful calls and messages get through.</p>
+              <h3>Website Blocker</h3>
+              <p>Stops explicit (18+) adult domains and custom distracting URLs before they load across supported Android browsers.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">04</div>
-              <h3>Voice Reminders &amp; Limits</h3>
-              <p>Set daily usage caps on distracting apps. When you hit your limit, Bracl pauses the app and plays your own recorded voice note.</p>
+              <h3>Notification Filter</h3>
+              <p>Quiets noisy alerts from distracting apps so only important calls and real-life messages break through.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">05</div>
-              <h3>Routines &amp; Streaks</h3>
-              <p>Stay accountable with structured daily schedules, celibacy and habit streak tracking, affirmations, and private check-ins.</p>
+              <h3>Voice Reminders &amp; Limits</h3>
+              <p>Set daily time caps on distracting apps and play your own recorded voice prompt the moment you reach your limit.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">06</div>
-              <h3>100% Local &amp; Private</h3>
-              <p>All screen, URL, notification, voice, and streak data is processed strictly on your device. Never uploaded, tracked, or sold.</p>
+              <h3>Streaks &amp; Daily Routines</h3>
+              <p>Stay consistent with celibacy &amp; habit streak tracking, daily Sadhana schedules, Naam Jaap counting, and private check-ins.</p>
             </div>
           </div>
         </section>
 
-        <!-- 3 Alternating Showcase Blocks -->
+        <!-- 3 Alternating Feature Showcase Blocks -->
         <section>
           <!-- Block 1 -->
           <div class="showcase-block reveal">
             <div class="sc-copy">
               <div class="eyebrow">Minimal Launcher</div>
-              <h3>Calm, text-first home screen</h3>
-              <p>Replace endless icon grids and bright red badges with a serene OLED dashboard. See the time, your day and month progress, a grounding affirmation, and only your essential apps.</p>
+              <h3>Designed for stillness, built for speed.</h3>
+              <p>Track day and month progress, monitor phone unlocks, read a grounding daily affirmation, and launch only your essential text-first apps without visual clutter or endless icon grids.</p>
               <div class="tag-row">
-                <span class="tag">Live Clock</span>
                 <span class="tag">Day &amp; Month Progress</span>
-                <span class="tag">Zero App Icons</span>
+                <span class="tag">Unlock Counter</span>
                 <span class="tag">Affirmations</span>
+                <span class="tag">Pinned Apps</span>
               </div>
             </div>
             <div class="spotlight-card sc-visual">
@@ -2380,11 +2271,11 @@
                   </div>
                   <div style="margin-bottom:14px;">
                     <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;margin-bottom:4px;"><span>DAY PROGRESS</span><span>71%</span></div>
-                    <div style="height:4px;background:#1c1c20;border-radius:99px;"><div style="height:100%;width:71%;background:#fff;border-radius:99px;"></div></div>
+                    <div style="height:4px;background:#1a1a1f;border-radius:99px;"><div style="height:100%;width:71%;background:#fff;border-radius:99px;"></div></div>
                   </div>
                   <div style="margin-bottom:18px;">
-                    <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;margin-bottom:4px;"><span>MONTH PROGRESS</span><span>61%</span></div>
-                    <div style="height:4px;background:#1c1c20;border-radius:99px;"><div style="height:100%;width:61%;background:#fff;border-radius:99px;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;margin-bottom:4px;"><span>MONTH PROGRESS</span><span>3%</span></div>
+                    <div style="height:4px;background:#1a1a1f;border-radius:99px;"><div style="height:100%;width:3%;background:#fff;border-radius:99px;"></div></div>
                   </div>
                   <div style="border-left:2px solid #fff;padding-left:10px;margin-bottom:20px;">
                     <div style="font-size:7.5px;color:#a1a1aa;">&#10022; Affirmation</div>
@@ -2403,35 +2294,41 @@
           <!-- Block 2 -->
           <div class="showcase-block reverse reveal">
             <div class="sc-copy">
-              <div class="eyebrow">Daily Routines</div>
-              <h3>Structured daily discipline</h3>
-              <p>Start with disciplined routine presets from Brahma Muhurta to evening reflection. Check off habits effortlessly and watch your completion ring fill as your day stays on track.</p>
+              <div class="eyebrow">Focus Shield</div>
+              <h3>Block the feed, keep the utility.</h3>
+              <p>No Scroll, Website Blocker, and Notification Filter run 100% locally via Android Accessibility and Notification services—stopping infinite feeds and distractions while keeping your device private.</p>
               <div class="tag-row">
-                <span class="tag">Brahma Muhurta</span>
-                <span class="tag">Completion Ring</span>
-                <span class="tag">Custom Routines</span>
-                <span class="tag">Daily Reset</span>
+                <span class="tag">No Scroll</span>
+                <span class="tag">18+ Blocker</span>
+                <span class="tag">Notification Filter</span>
+                <span class="tag">100% Local</span>
               </div>
             </div>
-            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 65%), var(--surface-glass);">
+            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(74,222,128,0.09) 0%, transparent 65%), var(--surface-glass);">
               <div class="mini-phone tilt-phone">
                 <div class="mini-phone-inner">
                   <div class="punch-hole"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;">
-                    <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;">TO DO</span>
-                    <span style="padding:3px 9px;border-radius:99px;background:#fff;color:#000;font-size:8px;font-weight:800;">Today</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;">
+                    <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;">FOCUS ENGINE</span>
+                    <span class="shield-badge">5/6 Active</span>
                   </div>
-                  <div style="padding:8px 10px;border-radius:12px;background:#0d0d10;border:1px solid var(--border);display:flex;justify-content:space-between;font-size:9px;font-weight:700;margin-bottom:10px;">
-                    <span>71% Completed</span>
-                    <span style="color:#71717a;">5/7</span>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:6px;font-size:9px;">
-                    <div style="padding:8px;border-radius:10px;background:#0d0d10;color:#71717a;text-decoration:line-through;">Wake up (Brahma Muhurta)</div>
-                    <div style="padding:8px;border-radius:10px;background:#0d0d10;color:#71717a;text-decoration:line-through;">Sadhana (Meditation &amp; Japa)</div>
-                    <div style="padding:8px;border-radius:10px;background:#0d0d10;color:#71717a;text-decoration:line-through;">Physical Exercise &amp; Asanas</div>
-                    <div style="padding:8px;border-radius:10px;background:#0d0d10;color:#71717a;text-decoration:line-through;">Cold Shower &amp; Study</div>
-                    <div style="padding:8px;border-radius:10px;background:#121216;border:1px solid var(--border);color:#fff;font-weight:600;">Deep Work Phase 1 &middot; 08:30</div>
-                    <div style="padding:8px;border-radius:10px;background:#121216;border:1px solid var(--border);color:#fff;font-weight:600;">Pranayama &middot; 05:30 PM</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">No Scroll</div><div style="font-size:7.5px;color:#71717a;">Reels, Shorts &amp; TikTok</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">Block Websites</div><div style="font-size:7.5px;color:#71717a;">18+ &amp; custom domains</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">Filter Notification</div><div style="font-size:7.5px;color:#71717a;">Silence non-essential</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">Strict Lock</div><div style="font-size:7.5px;color:#71717a;">Prevent impulsive toggles</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2441,41 +2338,35 @@
           <!-- Block 3 -->
           <div class="showcase-block reveal">
             <div class="sc-copy">
-              <div class="eyebrow">Focus Shield</div>
-              <h3>Active protection, zero friction</h3>
-              <p>Enable short-form feed blockers, 18+ domain filters, notification silencers, and personal voice reminders in a single tap. Every guardrail runs silently and locally on your phone.</p>
+              <div class="eyebrow">Daily Routines</div>
+              <h3>Structure your day from Brahma Muhurta.</h3>
+              <p>Stay aligned with a To-Do checklist, preset schedules, a tactile Naam Jaap mala counter, a built-in Deep Focus timer, and custom voice reminders that keep you grounded.</p>
               <div class="tag-row">
-                <span class="tag">Reels &amp; Shorts Blocker</span>
-                <span class="tag">18+ Domain Filter</span>
-                <span class="tag">Voice Interventions</span>
-                <span class="tag">On-Device</span>
+                <span class="tag">Daily Routines</span>
+                <span class="tag">Naam Jaap</span>
+                <span class="tag">Focus Timer</span>
+                <span class="tag">Voice Prompts</span>
               </div>
             </div>
-            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(34,197,94,0.09) 0%, transparent 65%), var(--surface-glass);">
+            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(245,158,11,0.08) 0%, transparent 65%), var(--surface-glass);">
               <div class="mini-phone tilt-phone">
                 <div class="mini-phone-inner">
                   <div class="punch-hole"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;">
-                    <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;">FOCUS ENGINE</span>
-                    <span class="shield-badge">Active</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;">
+                    <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;">TO DO</span>
+                    <span style="padding:3px 9px;border-radius:99px;background:#fff;color:#000;font-size:8px;font-weight:800;">Today</span>
                   </div>
-                  <div style="display:flex;flex-direction:column;gap:8px;">
-                    <div style="padding:10px;border-radius:12px;background:#0d0d10;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">No Scroll</div><div style="font-size:7.5px;color:#71717a;">Reels, Shorts &amp; TikTok</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#22c55e;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                    <div style="padding:10px;border-radius:12px;background:#0d0d10;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">Block Websites</div><div style="font-size:7.5px;color:#71717a;">18+ &amp; custom domains</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#22c55e;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                    <div style="padding:10px;border-radius:12px;background:#0d0d10;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">Filter Notification</div><div style="font-size:7.5px;color:#71717a;">Silence noise</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#22c55e;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                    <div style="padding:10px;border-radius:12px;background:#0d0d10;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">App Limits</div><div style="font-size:7.5px;color:#71717a;">Daily time caps</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#22c55e;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
+                  <div style="padding:8px 10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;font-size:9px;font-weight:700;margin-bottom:10px;">
+                    <span>71% Completed</span>
+                    <span style="color:#71717a;">5/7</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;font-size:9px;">
+                    <div style="padding:8px;border-radius:10px;background:#111114;color:#71717a;text-decoration:line-through;">Wake up (Brahma Muhurta)</div>
+                    <div style="padding:8px;border-radius:10px;background:#111114;color:#71717a;text-decoration:line-through;">Ablutions &amp; Self-Purification</div>
+                    <div style="padding:8px;border-radius:10px;background:#111114;color:#71717a;text-decoration:line-through;">Sadhana (Meditation &amp; Japa)</div>
+                    <div style="padding:8px;border-radius:10px;background:#111114;color:#71717a;text-decoration:line-through;">Physical Exercise &amp; Asanas</div>
+                    <div style="padding:8px;border-radius:10px;background:#16161a;border:1px solid var(--border);color:#fff;font-weight:600;">Deep Work Phase 1 &middot; 08:30 AM</div>
+                    <div style="padding:8px;border-radius:10px;background:#16161a;border:1px solid var(--border);color:#fff;font-weight:600;">Pranayama &middot; 05:30 PM</div>
                   </div>
                 </div>
               </div>
@@ -2483,30 +2374,30 @@
           </div>
         </section>
 
-        <!-- 3-Step Install & Download CTA Box -->
+        <!-- 3-Step Install & Download Box -->
         <div class="spotlight-card install-box reveal">
           <h2>Ready to reclaim your attention?</h2>
           <p>Install the pre-release Android APK in under a minute. You can switch back to your previous launcher anytime.</p>
 
           <div class="steps-row">
             <div class="step-item">
-              <div class="step-num">01.</div>
+              <div class="step-num">01</div>
               <div class="step-title">Download APK</div>
             </div>
             <div class="step-item">
-              <div class="step-num">02.</div>
-              <div class="step-title">Allow unknown apps</div>
+              <div class="step-num">02</div>
+              <div class="step-title">Allow &amp; Install</div>
             </div>
             <div class="step-item">
-              <div class="step-num">03.</div>
-              <div class="step-title">Set Bracl as Home app</div>
+              <div class="step-num">03</div>
+              <div class="step-title">Set as Home App</div>
             </div>
           </div>
 
           <div class="cta-row" style="justify-content:center;">
             <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk"
                target="_blank" rel="noopener"
-               onclick="showDlNote('dl-note-bottom')"
+               onclick="showDlNote('dl-status-bottom')"
                class="btn-primary">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -2517,7 +2408,7 @@
             </a>
             <span class="btn-secondary">Google Play &middot; Coming Soon</span>
           </div>
-          <p id="dl-note-bottom" class="dl-note" style="margin-left:auto;margin-right:auto;">
+          <p id="dl-status-bottom" class="dl-note" style="margin-left:auto;margin-right:auto;">
             Downloading app-release.apk&hellip; Check your notification bar. (If opened inside WhatsApp/Instagram, tap &#8942; &rarr; Open in Chrome.)
           </p>
         </div>
@@ -2529,22 +2420,85 @@
       <div class="subpage">
         <div class="eyebrow">Support</div>
         <h1>Frequently Asked Questions</h1>
-        <p class="subpage-lead">Answers to common questions about Bracl&rsquo;s focus tools, permissions, and installation.</p>
+        <p class="subpage-lead">Answers to common questions about Bracl's focus tools, permissions, and installation—plus an open Q&amp;A where anyone can ask or help others.</p>
 
         <div class="search-wrap">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input type="text" id="faq-search" class="input-field with-icon" oninput="renderFaq()" placeholder="Search questions (e.g., No Scroll, permissions, APK)..." />
+          <input type="text" id="faq-search" class="input-field with-icon" oninput="filterFaq()" placeholder="Search questions..." />
         </div>
 
-        <div class="faq-list" id="faq-list"></div>
+        <div class="faq-list" id="faq-list">
+          <details open>
+            <summary>What is Bracl and how does it reduce screen time?</summary>
+            <p>Bracl is a minimal, text-first Android home launcher built to eliminate visual clutter, colorful app icons, and endless feeds. By pairing a calm home screen with active blockers (No Scroll, Website Blocker, Notification Filter, and App Limits) and self-discipline tracking, it breaks impulsive phone-checking habits.</p>
+          </details>
 
-        <div class="spotlight-card" style="padding:26px;margin-top:36px;">
-          <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">Community Q&amp;A</h2>
-          <p style="font-size:0.92rem;color:var(--muted);line-height:1.65;">
-            Have a question not listed above, or want to help another user? Ask or reply anytime via GitHub Discussions at <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/discussions" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px;">nirvaanaivora-commits/Bracl-Website</a> or email <a href="mailto:support@bracl.in" style="color:#fff;text-decoration:underline;text-underline-offset:3px;">support@bracl.in</a>.
+          <details>
+            <summary>How does the "No Scroll" feature stop Reels and Shorts?</summary>
+            <p>When enabled, No Scroll detects when you enter short-form video feeds—including Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight—and automatically exits or blocks the feed so you can still use normal messaging or search features without getting trapped in infinite scrolling.</p>
+          </details>
+
+          <details>
+            <summary>How does "Block Websites" work?</summary>
+            <p>Block Websites prevents explicit (18+) adult domains and any custom distracting websites you add from loading in supported Android browsers. Once turned on, blocked URLs are immediately stopped before they open.</p>
+          </details>
+
+          <details>
+            <summary>What does "Filter Notification" do?</summary>
+            <p>Filter Notification intercepts non-essential alerts from distracting apps so your lock screen and notification shade stay quiet, letting only important real-life messages and calls reach you.</p>
+          </details>
+
+          <details>
+            <summary>How do Voice Reminders &amp; App Limits work?</summary>
+            <p>You can set daily time limits on distracting apps and record your own personal voice reminder. When you hit your limit, Bracl displays an intervention prompt and plays your voice note to remind you of your goal.</p>
+          </details>
+
+          <details>
+            <summary>How does the Celibacy &amp; Daily Routine tracker work?</summary>
+            <p>Bracl includes built-in streak tracking, daily routines, workouts, affirmations, and private check-ins to help you stay consistent and accountable. All streak logs and personal check-ins stay private on your device.</p>
+          </details>
+
+          <details>
+            <summary>Why does Bracl ask for Accessibility, Notification, and Usage permissions—is my data safe?</summary>
+            <p>Android requires Accessibility permission for No Scroll and Website Blocking, Notification Access for filtering alerts, and Usage Access for App Limits. All screen, URL, notification, and voice data is processed 100% locally on your phone and is never uploaded or sold. Read full details in our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>.</p>
+          </details>
+
+          <details>
+            <summary>How do I install the APK and set Bracl as my default launcher?</summary>
+            <p>Download the APK from the <a href="#home" onclick="event.preventDefault();showView('home');">Home page</a>, tap the downloaded file, and allow "Install unknown apps" if prompted. After opening Bracl, press your phone's Home button (or go to <em>Android Settings → Apps → Default apps → Home app</em>) and select <strong>Bracl</strong>.</p>
+          </details>
+
+          <details>
+            <summary>When will Bracl be available on the Google Play Store?</summary>
+            <p>Bracl is currently in pre-release testing. Once testing is complete, the official Google Play Store link will go live on <a href="#home" onclick="event.preventDefault();showView('home');">bracl.in</a>.</p>
+          </details>
+        </div>
+
+        <div class="faq-empty" id="faq-empty">No matching questions found.</div>
+
+        <h2 class="section-subtitle">Community Q&amp;A — Ask or Answer a Question</h2>
+        <div class="qa-box">
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:20px;">
+            Have a question not listed above, or want to help another user? Sign in with GitHub below to ask a question or reply to any answer.
           </p>
+          <div class="giscus"></div>
+          <script src="https://giscus.app/client.js"
+                  data-repo="nirvaanaivora-commits/Bracl-Website"
+                  data-repo-id="R_kgDOWBOsNw"
+                  data-category="Q&A"
+                  data-category-id="DIC_kwDOWBOsN84DMU9F"
+                  data-mapping="pathname"
+                  data-strict="0"
+                  data-reactions-enabled="1"
+                  data-emit-metadata="0"
+                  data-input-position="bottom"
+                  data-theme="noborder_dark"
+                  data-lang="en"
+                  crossorigin="anonymous"
+                  async>
+          </script>
         </div>
       </div>
     </main>
@@ -2554,34 +2508,37 @@
       <div class="subpage">
         <div class="eyebrow">Data Control</div>
         <h1>Account &amp; Data Deletion</h1>
-        <p class="subpage-lead">Use this page to request permanent deletion of your Bracl Android app account and associated personal data, even if you have already uninstalled the app.</p>
+        <p class="subpage-lead">Use this page to request permanent deletion of your <strong>Bracl</strong> Android app account and associated personal data, even if you have already uninstalled the app.</p>
 
         <div class="spotlight-card form-card">
-          <form id="del-form">
+          <form id="deletionForm">
             <div class="form-group">
-              <label for="del-email">Registered Account Email Address *</label>
-              <input type="email" id="del-email" class="input-field" required placeholder="you@example.com" />
+              <label for="userEmail">Registered Account Email Address *</label>
+              <input type="email" id="userEmail" class="input-field" required placeholder="you@example.com" />
             </div>
+
             <div class="form-group">
-              <label for="del-type">Deletion Request Type</label>
-              <select id="del-type" class="input-field">
+              <label for="deletionType">Deletion Request Type</label>
+              <select id="deletionType" class="input-field">
                 <option value="Permanent Account & All Associated Data Deletion">Delete my Bracl account and all associated data permanently</option>
                 <option value="Associated Cloud Data Deletion Only">Delete associated data only (keep account active)</option>
               </select>
             </div>
+
             <div class="form-group">
-              <label for="del-notes">Additional Details (Optional)</label>
-              <textarea id="del-notes" class="input-field" rows="3" placeholder="Include any optional notes or feedback..."></textarea>
+              <label for="notes">Additional Details (Optional)</label>
+              <textarea id="notes" class="input-field" rows="3" placeholder="Include any optional notes or feedback..."></textarea>
             </div>
+
             <button type="submit" class="btn-primary" style="width:100%;border-radius:12px;">Submit Deletion Request</button>
 
-            <div class="action-panel" id="del-action-panel">
-              <p style="font-size:0.88rem;color:#fff;line-height:1.55;">
+            <div id="actionPanel" class="action-panel">
+              <p style="font-size:0.9rem;color:#f4f4f6;line-height:1.55;">
                 <strong>On a laptop or browser without a default mail app?</strong> Open Gmail directly in your browser or copy the message below and send it to <strong>support@bracl.in</strong> from your registered email:
               </p>
               <div class="action-btns">
-                <a id="gmail-web-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-amber">Open in Gmail (Web)</a>
-                <button type="button" id="copy-del-btn" class="btn-ghost" onclick="copyDelMsg()">Copy Email &amp; Message</button>
+                <a id="gmailWebBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-amber">Open in Gmail (Web)</a>
+                <button type="button" id="copyBtn" class="btn-ghost">Copy Email &amp; Message</button>
               </div>
             </div>
           </form>
@@ -2589,37 +2546,247 @@
 
         <div class="prose">
           <h2>How to Request Deletion Manually</h2>
+          <p>If you prefer not to use the form above, you can request deletion directly by following these steps:</p>
           <ol>
             <li>Open your email client and compose a new message to <a href="mailto:support@bracl.in">support@bracl.in</a>.</li>
-            <li>Use the subject line: <strong>Account Deletion Request &mdash; Bracl</strong>.</li>
+            <li>Use the subject line: <strong>Account Deletion Request — Bracl</strong>.</li>
             <li>Send the email from the <strong>same email address</strong> registered with your Bracl account so we can verify ownership.</li>
           </ol>
 
           <h2>What Data Is Deleted vs. Retained</h2>
           <ul>
-            <li><strong>Account &amp; Cloud Data Deleted:</strong> Upon verification, we permanently delete your Bracl user profile, registered email address, authentication credentials, and any server-stored account preferences.</li>
-            <li><strong>Local Device Data:</strong> Habit and celibacy streaks, daily routines, custom voice reminders, app limits, and check-in photos are stored locally on your Android device. You can erase all local data immediately at any time by going to <em>Android Settings &rarr; Apps &rarr; Bracl &rarr; Storage &rarr; Clear data</em> or by uninstalling the Bracl app.</li>
-            <li><strong>Data Retained &amp; Retention Period:</strong> We process and complete verified deletion requests within <strong>7 business days</strong> (and no later than <strong>30 days</strong>). Minimal records may be retained only where strictly required by applicable law&mdash;such as Google Play purchase/billing transaction records or fraud-prevention logs&mdash;after which they are permanently purged.</li>
+            <li>
+              <strong>Account &amp; Cloud Data Deleted:</strong> Upon verification, we permanently delete your Bracl user profile, registered email address, authentication credentials, and any server-stored account preferences.
+            </li>
+            <li>
+              <strong>Local Device Data:</strong> Habit and celibacy streaks, daily routines, custom voice reminders, app limits, and check-in photos are stored locally on your Android device. You can erase all local data immediately at any time by going to <em>Android Settings - Apps - Bracl - Storage - Clear data</em> or by uninstalling the Bracl app.
+            </li>
+            <li>
+              <strong>Data Retained &amp; Retention Period:</strong> We process and complete verified deletion requests within <strong>7 business days</strong> (and no later than <strong>30 days</strong>). Minimal records may be retained only where strictly required by applicable law—such as Google Play purchase/billing transaction records or fraud-prevention logs—after which they are permanently purged.
+            </li>
           </ul>
+          <p style="margin-top:20px;">
+            Review our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a> and <a href="/terms" data-legal="terms" data-legal-file="terms.html">Terms of Service</a> for additional details.
+          </p>
         </div>
       </div>
     </main>
 
-    <!-- ==================== LEGAL NOTICE VIEW ==================== -->
-    <main id="view-legal" class="page-view">
-      <div class="subpage">
-        <div class="spotlight-card legal-card">
-          <div class="legal-icon">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <h1 style="font-size:1.75rem;margin-bottom:12px;">Privacy Policy &amp; Terms Untouched</h1>
-          <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:28px;">
-            Your original <span class="code-pill">privacy.html</span> and <span class="code-pill">terms.html</span> files are kept <strong>100% unchanged</strong> alongside your <span class="code-pill">CNAME</span> file. When deployed, they serve directly at <strong>bracl.in/privacy</strong> and <strong>bracl.in/terms</strong>.
+    <!-- ==================== PRIVACY POLICY VIEW ==================== -->
+    <main id="view-privacy" class="page-view">
+      <div class="subpage legal-doc">
+        <button type="button" class="legal-back" onclick="showView('home')">&larr; Back to Home</button>
+
+        <h1>Privacy Policy</h1>
+        <p class="updated">Effective Date: November 30, 2026</p>
+
+        <p>
+          Bracl ("we," "our," or "us") operates the <strong>Bracl</strong> Android mobile application and the website <strong>https://bracl.in</strong>. Bracl is a minimal focus launcher and self-discipline companion designed to help you reduce screen time, block short-form video feeds and explicit websites, filter distracting notifications, and track personal focus and celibacy goals.
+        </p>
+        <p>
+          Your privacy is foundational to our design. We do not sell, rent, or trade your personal data, browsing activity, or habit records to advertisers or third parties.
+        </p>
+
+        <h2>1. Information We Collect &amp; How It Is Used</h2>
+        <ul>
+          <li>
+            <strong>Account &amp; Profile Information (Optional):</strong> If you create an account or sign in to Bracl, we collect basic profile details (such as your name, email address, and subscription/upgrade status) solely to authenticate your account and sync your access across sessions.
+          </li>
+          <li>
+            <strong>Focus, Celibacy &amp; Routine Logs:</strong> Streaks, celibacy progress, daily tasks, workout logs, affirmations, focus session timers, and daily selfie check-ins are stored locally on your device for your personal tracking. Your daily check-in photos and streak logs are never shared publicly or sold.
+          </li>
+          <li>
+            <strong>Custom Voice Reminders:</strong> Audio clips you record for app-limit voice reminders are saved strictly in your device's local app storage and are never uploaded to our servers.
+          </li>
+        </ul>
+
+        <h2>2. Prominent Disclosure: Sensitive Android Permissions</h2>
+        <p>
+          To function as an Android home launcher and digital self-control tool, Bracl requests specific system permissions. All real-time screen, notification, and usage analysis happens <strong>100% locally on your device</strong>:
+        </p>
+
+        <div class="highlight-box">
+          <h3>Accessibility Service API (BRACL No-Scroll &amp; Website Blocker)</h3>
+          <p>
+            Bracl uses the Android <strong>AccessibilityService API</strong> exclusively to power two user-enabled features:
           </p>
-          <button type="button" class="btn-primary" onclick="navigate('home')">&larr; Back to Home</button>
+          <ul style="margin-top: 10px;">
+            <li>
+              <strong>No Scroll:</strong> Detects when you enter addictive short-form video feeds (such as Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight) and automatically exits or blocks the feed to prevent mindless scrolling.
+            </li>
+            <li>
+              <strong>Block Websites:</strong> Reads the URL bar in supported web browsers to block access to adult/explicit (18+) websites and custom domains you choose to restrict.
+            </li>
+          </ul>
+          <p>
+            <strong>Strict Data Guarantee:</strong> Bracl's Accessibility Service does <strong>not</strong> record keystrokes, passwords, messages, financial details, or browsing history, and never transmits screen content off your device. You can disable this permission at any time in your Android System Settings.
+          </p>
         </div>
+
+        <ul>
+          <li>
+            <strong>Notification Listener Service (Filter Notification):</strong> Used to inspect incoming notifications on your device so Bracl can silence, hide, or filter non-essential alerts according to your rules. Notification contents remain strictly on your device and are never collected or uploaded.
+          </li>
+          <li>
+            <strong>Usage Access (PACKAGE_USAGE_STATS):</strong> Used to measure app screen time and trigger your configured <strong>App Limits</strong> and <strong>Voice Reminders</strong> when a time threshold is reached. Usage statistics stay on your device.
+          </li>
+          <li>
+            <strong>Installed Applications List (QUERY_ALL_PACKAGES):</strong> Because Bracl acts as your primary Android Home Launcher, it queries your installed apps so you can view, search, launch, filter notifications for, apply time limits to, or uninstall apps (via <code>REQUEST_DELETE_PACKAGES</code>) directly from the launcher. We do not upload your installed app list to external servers.
+          </li>
+          <li>
+            <strong>Microphone (RECORD_AUDIO):</strong> Used solely when you explicitly tap to record custom personal voice reminders inside the <em>Voice Reminder &amp; Limit</em> feature. Bracl never accesses your microphone in the background.
+          </li>
+          <li>
+            <strong>Notifications &amp; Boot/Unlock Receivers (POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED):</strong> Used to deliver your scheduled task reminders, focus session alerts, and ensure your active website blocks and app limits stay running after your device restarts or unlocks.
+          </li>
+          <li>
+            <strong>Internet &amp; Network State (INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE):</strong> Used only for account sign-in, profile updates, and verifying premium upgrade status.
+          </li>
+        </ul>
+
+        <h2>3. Data Storage, Security &amp; Retention</h2>
+        <p>
+          Most app preferences, blocklists, voice recordings, and habit/celibacy logs reside locally in sandboxed storage on your Android device. Where account authentication or subscription verification is used, data is transmitted securely over encrypted HTTPS connections.
+        </p>
+
+        <h2>4. Your Rights &amp; Data Deletion</h2>
+        <ul>
+          <li>
+            <strong>Revoking Permissions:</strong> You may revoke Accessibility, Notification Access, Usage Access, or Microphone permissions at any time via <em>Android Settings → Apps → Bracl</em>.
+          </li>
+          <li>
+            <strong>Deleting Local Data:</strong> Clearing Bracl's app storage or uninstalling the app permanently removes all locally stored streaks, voice lines, blocklists, and daily check-in photos from your device.
+          </li>
+          <li>
+            <strong>Account Deletion:</strong> If you created an account and wish to delete your profile and associated account data, email us at <a href="mailto:support@bracl.in">support@bracl.in</a> with the subject line <em>"Account Deletion Request"</em>, and we will permanently delete your records within 7 business days.
+          </li>
+        </ul>
+
+        <h2>5. Children's Privacy</h2>
+        <p>
+          Bracl is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children.
+        </p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy as we add new focus tools or comply with updated platform requirements. Any changes will be posted on this page with a revised effective date.
+        </p>
+
+        <h2>7. Contact Us</h2>
+        <p>
+          If you have questions about this Privacy Policy or how Bracl handles permissions, contact us at:<br />
+          <strong>Email:</strong> <a href="mailto:support@bracl.in">support@bracl.in</a><br />
+          <strong>Website:</strong> <a href="https://bracl.in">https://bracl.in</a>
+        </p>
+      </div>
+    </main>
+
+    <!-- ==================== TERMS OF SERVICE VIEW ==================== -->
+    <main id="view-terms" class="page-view">
+      <div class="subpage legal-doc">
+        <button type="button" class="legal-back" onclick="showView('home')">&larr; Back to Home</button>
+
+        <h1>Terms of Service</h1>
+        <p class="updated">Effective Date: December 1, 2026</p>
+
+        <p>
+          Welcome to <strong>Bracl</strong>. These Terms of Service ("Terms") govern your access to and use of the Bracl Android mobile application ("App") and our official website at <strong>https://bracl.in</strong> ("Site"), operated by Bracl ("we," "our," or "us").
+        </p>
+        <p>
+          By downloading, installing, or using Bracl, you agree to be bound by these Terms and our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, please discontinue use of the App and Site.
+        </p>
+
+        <h2>1. Eligibility &amp; Teen Users (13+)</h2>
+        <p>
+          Bracl is intended for users aged <strong>13 and older (13+)</strong>. You may not use the App or create an account if you are under 13 years of age (or under the minimum age of digital consent in your country or region).
+        </p>
+        <ul>
+          <li>
+            <strong>Users Aged 13 to 17:</strong> If you are at least 13 years old but under the age of legal majority in your jurisdiction, you may use Bracl only with the permission and supervision of a parent or legal guardian who agrees to be bound by these Terms on your behalf.
+          </li>
+        </ul>
+
+        <h2>2. Description of Service &amp; Productivity Disclaimer</h2>
+        <p>
+          Bracl provides a minimal Android home launcher and personal digital focus suite, including short-form video feed blocking (No Scroll), website and adult-domain filtering (Block Websites), notification filtering, app usage limits, custom voice reminders, daily routines, focus timers, and personal habit/self-discipline streak tracking.
+        </p>
+
+        <div class="notice-box">
+          <p>
+            <strong>Self-Management Tool Only:</strong> Bracl is provided strictly as a personal productivity and screen-time management utility. It does <strong>not</strong> offer medical, psychological, therapeutic, or clinical advice. Additionally, software-based blockers depend on Android system permissions and third-party browser compatibility; we do not guarantee uninterrupted blocking across all browsers, apps, or device configurations.
+          </p>
+        </div>
+
+        <h2>3. Device Permissions &amp; Local Data Responsibility</h2>
+        <ul>
+          <li>
+            <strong>Optional System Permissions:</strong> Core focus tools such as No Scroll, Website Blocking, Notification Filtering, App Limits, and Voice Reminders require explicit user authorization through Android system settings (including Accessibility Service, Notification Access, Usage Access, and Microphone). These permissions remain under your full control and may be revoked at any time in your device settings.
+          </li>
+          <li>
+            <strong>Local Device Storage:</strong> Habit streaks, daily task logs, custom voice reminders, affirmations, and check-in records are stored locally on your device. Uninstalling Bracl, clearing application data, or resetting your device may permanently delete locally stored data.
+          </li>
+        </ul>
+
+        <h2>4. User Accounts &amp; Security</h2>
+        <p>
+          Core launcher and focus features operate without requiring an account. If you optionally register or sign in to an account, you are responsible for safeguarding your login credentials and for all activity performed under your account. Notify us immediately at <a href="mailto:support@bracl.in">support@bracl.in</a> if you suspect unauthorized use of your account.
+        </p>
+
+        <h2>5. Acceptable Use</h2>
+        <p>You agree that you will not:</p>
+        <ul>
+          <li>Copy, modify, decompile, reverse-engineer, or attempt to extract the source code of the App, except where expressly permitted by applicable law.</li>
+          <li>Distribute modified, repackaged, or unauthorized APK builds of Bracl.</li>
+          <li>Interfere with, disrupt, or attempt unauthorized access to our servers, authentication endpoints, or website infrastructure.</li>
+          <li>Use the App or Site for any unlawful purpose or in violation of applicable local, national, or international regulations.</li>
+        </ul>
+
+        <h2>6. Paid Upgrades &amp; Subscriptions</h2>
+        <p>
+          Bracl may offer optional paid upgrades or premium features. All billing, renewals, cancellations, and refund requests for purchases made through the Google Play Store are processed exclusively by Google and are governed by <strong>Google Play's Terms of Service</strong> and refund policies.
+        </p>
+
+        <h2>7. Intellectual Property &amp; User-Created Content</h2>
+        <ul>
+          <li>
+            <strong>Bracl Intellectual Property:</strong> All rights, title, and interest in and to the App and Site—including software code, visual design, interface layout, trademarks, logos, and documentation—are the exclusive property of Bracl.
+          </li>
+          <li>
+            <strong>Your Content:</strong> You retain full ownership of any personal voice recordings, custom affirmations, routines, and check-in photos you create within the App.
+          </li>
+        </ul>
+
+        <h2>8. Termination &amp; Account Deletion</h2>
+        <p>
+          You may terminate your use of Bracl at any time by uninstalling the App from your device. If you created an account and wish to have your account data deleted, send a request to <a href="mailto:support@bracl.in">support@bracl.in</a> with the subject line <em>"Account Deletion Request"</em>, and we will process it in accordance with our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>. We reserve the right to suspend or terminate access if these Terms are violated.
+        </p>
+
+        <h2>9. Disclaimer of Warranties</h2>
+        <p>
+          To the fullest extent permitted by applicable law, Bracl and its website are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, or error-free operation.
+        </p>
+
+        <h2>10. Limitation of Liability</h2>
+        <p>
+          To the maximum extent permitted by applicable law, Bracl shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, streaks, profits, or device functionality arising out of or related to your use of, or inability to use, the App or Site.
+        </p>
+
+        <h2>11. Changes to These Terms</h2>
+        <p>
+          We may update these Terms periodically to reflect new features, legal requirements, or platform policy updates. Revised Terms will be posted at <strong>https://bracl.in/terms</strong> with an updated effective date. Your continued use of Bracl after revised Terms are published constitutes your acceptance of those changes.
+        </p>
+
+        <h2>12. Governing Law</h2>
+        <p>
+          These Terms shall be governed by and construed in accordance with the laws of <strong>India</strong>, without regard to its conflict-of-law provisions.
+        </p>
+
+        <h2>13. Contact Us</h2>
+        <p>
+          For questions regarding these Terms of Service, please contact us at:<br />
+          <strong>Email:</strong> <a href="mailto:support@bracl.in">support@bracl.in</a><br />
+          <strong>Website:</strong> <a href="https://bracl.in">https://bracl.in</a>
+        </p>
       </div>
     </main>
 
@@ -2630,18 +2797,18 @@
           <span class="brand-mark" style="width:24px;height:24px;border-radius:7px;">
             <svg viewBox="0 0 64 64" width="14" height="14" fill="none" stroke="#f4f4f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M29 29 C16 29 12 40 16 49 C20 57 32 58 40 52 C47 46 46 35 40 31" />
-              <path d="M25 14 C23 22 27 28 34 27 C34 20 31 15 25 14 Z" />
-              <path d="M51 13 C52 22 47 28 39 27 C39 20 44 14 51 13 Z" />
+              <path d="M24 14 C22 21 26 27 33 26 C33 19 30 15 24 14 Z" />
+              <path d="M52 12 C53 22 47 28 38 27 C39 19 44 13 52 12 Z" />
             </svg>
           </span>
-          <span>&copy; 2026 Bracl</span>
+          <span>&copy; 2026 Bracl. All rights reserved.</span>
         </div>
         <div class="footer-links">
-          <button type="button" onclick="navigate('home')">Home</button>
-          <button type="button" onclick="navigate('faq')">FAQ</button>
-          <button type="button" onclick="navigate('legal')">Privacy Policy</button>
-          <button type="button" onclick="navigate('legal')">Terms of Service</button>
-          <button type="button" onclick="navigate('delete')">Delete Account</button>
+          <button type="button" onclick="showView('home')">Home</button>
+          <button type="button" onclick="showView('faq')">FAQ</button>
+          <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>
+          <a href="/terms" data-legal="terms" data-legal-file="terms.html">Terms of Service</a>
+          <button type="button" onclick="showView('delete')">Delete Account</button>
           <a href="mailto:support@bracl.in">support@bracl.in</a>
         </div>
       </div>
@@ -2650,80 +2817,146 @@
 
   <script>
     /* ============================================================
-       1. SPA ROUTING & UI HELPERS
+       1. SPA ROUTING & SMART LEGAL REDIRECTS
        ============================================================ */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = () => window.innerWidth <= 720;
-
-    function navigate(view) {
-      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById('view-' + view);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.nav-desktop .nav-link').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nav === view);
-      });
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      if (view === 'home') requestAnimationFrame(updateTabIndicator);
-    }
+    const isMobile = () => window.innerWidth < 768;
+    const validViews = ['home', 'faq', 'delete', 'privacy', 'terms'];
 
     function toggleMobileMenu(force) {
       const menu = document.getElementById('mobile-menu');
       const btn = document.getElementById('hamburger-btn');
+      if (!menu || !btn) return;
       const open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
       menu.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
     }
+
+    function showView(view, skipHistory) {
+      if (!validViews.includes(view)) view = 'home';
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-desktop .nav-link').forEach(el => {
+        el.classList.toggle('active', el.dataset.nav === view);
+      });
+
+      toggleMobileMenu(false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (!skipHistory) {
+        try {
+          const hash = view === 'home' ? '#home' : '#' + view;
+          history.pushState({ view }, '', hash);
+        } catch (e) {}
+      }
+
+      if (view === 'home') {
+        requestAnimationFrame(updateTabIndicator);
+      }
+    }
+
+    function syncViewFromHash() {
+      const raw = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (validViews.includes(raw)) {
+        showView(raw, true);
+      } else {
+        showView('home', true);
+      }
+    }
+
+    window.addEventListener('hashchange', syncViewFromHash);
+    window.addEventListener('popstate', e => {
+      if (e.state && e.state.view) showView(e.state.view, true);
+      else syncViewFromHash();
+    });
 
     function showDlNote(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('visible');
     }
 
-    /* ============================================================
-       2. LIVE CLOCK, DATE & PROGRESS BARS
-       ============================================================ */
-    function updateClockAndProgress() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      const clockEl = document.getElementById('live-clock');
-      const dateEl = document.getElementById('live-date');
-      if (clockEl) clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-      if (dateEl) {
-        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-        dateEl.textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+    // Smart Legal Link Handler
+    document.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const link = e.target.closest('a[data-legal]');
+      if (!link) return;
+
+      const host = window.location.hostname;
+      const proto = window.location.protocol;
+      const legalView = link.dataset.legal;
+      const legalFile = link.dataset.legalFile;
+
+      // 1. Live production / GitHub Pages -> native navigation
+      if (host === 'bracl.in' || host.endsWith('.bracl.in') || host.endsWith('.github.io')) {
+        return;
       }
 
-      const secsInDay = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      const dayPct = Math.round((secsInDay / 86400) * 100);
-      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-      const monthPct = Math.round(((now.getDate() - 1 + secsInDay / 86400) / daysInMonth) * 100);
+      // 2. Local file:// -> direct HTML file
+      if (proto === 'file:') {
+        e.preventDefault();
+        window.location.href = legalFile;
+        return;
+      }
 
-      const dp = document.getElementById('day-pct');
-      const df = document.getElementById('day-fill');
-      const mp = document.getElementById('month-pct');
-      const mf = document.getElementById('month-fill');
-      if (dp) dp.textContent = dayPct + '%';
-      if (df) df.style.width = dayPct + '%';
-      if (mp) mp.textContent = monthPct + '%';
-      if (mf) mf.style.width = monthPct + '%';
-    }
-    updateClockAndProgress();
-    setInterval(updateClockAndProgress, 1000);
+      // 3. Localhost -> check if file exists, else open inline view
+      if (host === 'localhost' || host === '127.0.0.1') {
+        e.preventDefault();
+        fetch(legalFile, { method: 'HEAD' })
+          .then(res => {
+            if (res.ok) window.location.href = legalFile;
+            else showView(legalView);
+          })
+          .catch(() => showView(legalView));
+        return;
+      }
+
+      // 4. Preview sandboxes / null origin -> immediate inline view
+      e.preventDefault();
+      showView(legalView);
+    });
 
     /* ============================================================
-       3. AFFIRMATIONS, TASKS, SETTINGS & WIDGETS
+       2. PHONE LIVE CLOCK, AFFIRMATIONS, TASKS, SETTINGS, WIDGETS
        ============================================================ */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      const clockEl = document.getElementById('live-clock');
+      const dateEl = document.getElementById('live-date');
+      if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric'
+        });
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
     const affirmations = [
       '\u201CI am safe, loved, and valued.\u201D',
-      '\u201CI protect my attention like my most precious asset.\u201D',
-      '\u201CSmall disciplined steps compound into quiet mastery.\u201D'
+      '\u201CMy attention belongs to what matters most.\u201D',
+      '\u201CStillness sharpens my mind and discipline.\u201D',
+      '\u201CEach intentional choice builds quiet strength.\u201D'
     ];
     let affirmIdx = 0;
+
     function cycleAffirmation() {
       pauseAutoCycle();
-      affirmIdx = (affirmIdx + 1) % affirmations.length;
-      document.getElementById('affirm-text').textContent = affirmations[affirmIdx];
+      const el = document.getElementById('affirm-text');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(() => {
+        affirmIdx = (affirmIdx + 1) % affirmations.length;
+        el.textContent = affirmations[affirmIdx];
+        el.style.opacity = '1';
+      }, 180);
     }
 
     // Tasks
@@ -2737,49 +2970,60 @@
       { title: 'Pranayama', time: '05:30 PM', done: false }
     ];
 
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
     function renderTasks() {
       const list = document.getElementById('task-list');
       if (!list) return;
       list.innerHTML = '';
       let done = 0;
+
       tasks.forEach((t, i) => {
         if (t.done) done++;
         const card = document.createElement('div');
         card.className = 'task-card';
         card.innerHTML = `
-          <button type="button" class="task-check ${t.done ? 'done' : ''}" aria-label="Toggle ${t.title}">
-            ${t.done ? '<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+          <button type="button" class="task-check ${t.done ? 'done' : ''}" aria-label="Toggle task">
+            ${t.done ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
           </button>
-          <button type="button" class="task-info">
+          <div class="task-info">
             <div class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</div>
             <div class="task-time">${escapeHtml(t.time)}</div>
-          </button>
-          <div class="task-actions">
-            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            <button type="button" class="task-del" aria-label="Delete task">
-              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-            </button>
           </div>
+          <button type="button" class="task-del" aria-label="Delete task">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          </button>
         `;
-        const toggle = () => { pauseAutoCycle(); tasks[i].done = !tasks[i].done; renderTasks(); };
-        card.querySelector('.task-check').onclick = toggle;
-        card.querySelector('.task-info').onclick = toggle;
-        card.querySelector('.task-del').onclick = () => { pauseAutoCycle(); tasks.splice(i, 1); renderTasks(); };
+        card.querySelector('.task-check').onclick = () => {
+          pauseAutoCycle();
+          tasks[i].done = !tasks[i].done;
+          renderTasks();
+        };
+        card.querySelector('.task-del').onclick = () => {
+          pauseAutoCycle();
+          tasks.splice(i, 1);
+          renderTasks();
+        };
         list.appendChild(card);
       });
 
       const total = tasks.length;
       const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('task-ring-arc').style.strokeDashoffset = 88 - (88 * pct) / 100;
-      document.getElementById('task-pct-lbl').textContent = pct + '%';
-      document.getElementById('task-count-lbl').textContent = `${done}/${total} completed`;
-      document.getElementById('home-todo-sub').textContent = `${done}/${total} Done Today`;
+      const arc = document.getElementById('task-ring-arc');
+      if (arc) arc.style.strokeDashoffset = 88 - (88 * pct) / 100;
+      const pctLbl = document.getElementById('task-pct-lbl');
+      if (pctLbl) pctLbl.textContent = pct + '%';
+      const cntLbl = document.getElementById('task-count-lbl');
+      if (cntLbl) cntLbl.textContent = `${done}/${total} completed`;
     }
 
     function toggleAddTask() {
       pauseAutoCycle();
       const box = document.getElementById('inline-add-box');
       const input = document.getElementById('inline-add-input');
+      if (!box || !input) return;
       box.classList.toggle('open');
       if (box.classList.contains('open')) input.focus();
     }
@@ -2797,20 +3041,16 @@
     document.getElementById('inline-add-input').addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); addInlineTask(); }
     });
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
     renderTasks();
 
-    // Settings
+    // Settings (6 toggles, 5/6 active by default)
     const shields = [
       { title: 'No Scroll', desc: 'Block Reels, Shorts & TikTok', on: true },
       { title: 'Block Websites', desc: '18+ & custom domains', on: true },
       { title: 'Filter Notification', desc: 'Silence non-essential alerts', on: true },
-      { title: 'App Limits', desc: 'Daily time caps per app', on: true },
-      { title: 'Voice Reminders', desc: 'Play personal note at limit', on: false },
-      { title: 'Routine & Streak', desc: 'Daily check-ins & tracker', on: true }
+      { title: 'Voice Reminders', desc: 'Play note at app limit', on: false },
+      { title: 'Strict Lock', desc: 'Prevent impulsive toggles', on: true },
+      { title: 'Greyscale Mode', desc: 'Remove colorful triggers', on: true }
     ];
 
     function renderShields() {
@@ -2838,7 +3078,8 @@
         };
         list.appendChild(card);
       });
-      document.getElementById('shield-badge-txt').textContent = `Shield Active \u00b7 ${activeCount}`;
+      const badge = document.getElementById('shield-badge-txt');
+      if (badge) badge.textContent = `${activeCount}/${shields.length} Active`;
     }
     renderShields();
 
@@ -2850,7 +3091,7 @@
       jaapCount++;
       if (jaapCount > 108) { jaapCount = 1; jaapMala++; }
       document.getElementById('jaap-num').textContent = jaapCount;
-      document.getElementById('jaap-sub').textContent = `Tap to count \u00b7 ${jaapMala} Mala`;
+      document.getElementById('jaap-sub').textContent = `${jaapMala} Mala \u00b7 ${jaapCount}/108`;
       document.getElementById('home-jaap-sub').textContent = `${jaapCount} Today \u00b7 ${jaapMala} Mala`;
       const circ = 314.16;
       document.getElementById('jaap-ring-arc').style.strokeDashoffset = circ - (circ * jaapCount) / 108;
@@ -2865,9 +3106,16 @@
       setTimeout(() => ripple.remove(), 620);
     }
 
-    // Quick Deep Focus Timer
+    // Deep Focus Timer
     let focusSecs = 25 * 60;
     let focusInterval = null;
+    function updateFocusTimerDisplay() {
+      const m = String(Math.floor(focusSecs / 60)).padStart(2, '0');
+      const s = String(focusSecs % 60).padStart(2, '0');
+      const el = document.getElementById('focus-timer-val');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+
     function toggleFocusTimer() {
       pauseAutoCycle();
       const btn = document.getElementById('focus-timer-btn');
@@ -2879,29 +3127,42 @@
         btn.textContent = 'Pause';
         focusInterval = setInterval(() => {
           focusSecs = focusSecs > 0 ? focusSecs - 1 : 25 * 60;
-          const m = String(Math.floor(focusSecs / 60)).padStart(2, '0');
-          const s = String(focusSecs % 60).padStart(2, '0');
-          document.getElementById('focus-timer-val').textContent = `${m}:${s}`;
+          updateFocusTimerDisplay();
         }, 1000);
       }
     }
 
+    function resetFocusTimer() {
+      pauseAutoCycle();
+      if (focusInterval) {
+        clearInterval(focusInterval);
+        focusInterval = null;
+      }
+      focusSecs = 25 * 60;
+      document.getElementById('focus-timer-btn').textContent = 'Start';
+      updateFocusTimerDisplay();
+    }
+
     /* ============================================================
-       4. TAB SWITCHER, SLIDING PILL & AUTO-CYCLE
+       3. TAB SWITCHER, SLIDING PILL & AUTO-CYCLE
        ============================================================ */
     const tabOrder = ['home', 'tasks', 'settings', 'widgets'];
     const tabThemes = {
-      home:     { primary: [255, 107, 0],   secondary: [235, 238, 248], pill: 'No Scroll Active',   dot: '#4ade80' },
-      tasks:    { primary: [245, 194, 107], secondary: [255, 255, 255], pill: 'Routine On Track',   dot: '#f5c26b' },
-      settings: { primary: [34, 197, 94],   secondary: [255, 130, 40],  pill: 'Focus Shield Armed', dot: '#22c55e' },
-      widgets:  { primary: [165, 180, 252], secondary: [228, 228, 238], pill: '100% On-Device',     dot: '#a5b4fc' }
+      home:     { primary: [255, 107, 0],   secondary: [255, 240, 224] },
+      tasks:    { primary: [245, 158, 11],  secondary: [255, 255, 255] },
+      settings: { primary: [74, 222, 128],  secondary: [232, 244, 255] },
+      widgets:  { primary: [129, 140, 248], secondary: [236, 242, 255] }
     };
 
     let activeTab = 'home';
     let autoCyclePaused = prefersReducedMotion;
     let cycleElapsed = 0;
     const CYCLE_DURATION = 7000;
-    let stagePulse = 0;
+    const ripples = [];
+
+    function triggerStageRipple() {
+      ripples.push({ prog: 0, accent: true });
+    }
 
     function updateTabIndicator() {
       const activeBtn = document.querySelector(`.tab-btn[data-tab="${activeTab}"]`);
@@ -2918,18 +3179,13 @@
       if (userInitiated) pauseAutoCycle();
       activeTab = tab;
       cycleElapsed = 0;
-      stagePulse = 1;
+      triggerStageRipple();
 
       document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-' + tab)?.classList.add('active');
+      const sc = document.getElementById('screen-' + tab);
+      if (sc) sc.classList.add('active');
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       updateTabIndicator();
-
-      const theme = tabThemes[tab];
-      document.getElementById('pill-tl-text').textContent = theme.pill;
-      const dot = document.getElementById('pill-tl-dot');
-      dot.style.background = theme.dot;
-      dot.style.boxShadow = `0 0 8px ${theme.dot}`;
     }
 
     function pauseAutoCycle() {
@@ -2938,101 +3194,79 @@
       if (fill) fill.style.width = '0%';
     }
 
+    document.getElementById('tab-bar-wrap').addEventListener('mouseenter', pauseAutoCycle);
     window.addEventListener('resize', updateTabIndicator);
 
     /* ============================================================
-       5. FAQ DATA & SEARCH
+       4. FAQ LIVE SEARCH
        ============================================================ */
-    const faqItems = [
-      { q: 'What is Bracl and how does it reduce screen time?', a: 'Bracl is a minimal, text-first Android home launcher built to eliminate visual clutter, colorful app icons, and endless feeds. By pairing a calm home screen with active blockers (No Scroll, Website Blocker, Notification Filter, and App Limits) and self-discipline tracking, it breaks impulsive phone-checking habits.' },
-      { q: 'How does the "No Scroll" feature stop Reels and Shorts?', a: 'When enabled, No Scroll detects when you enter short-form video feeds\u2014including Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight\u2014and automatically exits or blocks the feed so you can still use normal messaging or search features without getting trapped in infinite scrolling.' },
-      { q: 'How does "Block Websites" work?', a: 'Block Websites prevents explicit (18+) adult domains and any custom distracting websites you add from loading in supported Android browsers. Once turned on, blocked URLs are immediately stopped before they open.' },
-      { q: 'What does "Filter Notification" do?', a: 'Filter Notification intercepts non-essential alerts from distracting apps so your lock screen and notification shade stay quiet, letting only important real-life messages and calls reach you.' },
-      { q: 'How do Voice Reminders & App Limits work?', a: 'You can set daily time limits on distracting apps and record your own personal voice reminder. When you hit your limit, Bracl displays an intervention prompt and plays your voice note to remind you of your goal.' },
-      { q: 'How does the Celibacy & Daily Routine tracker work?', a: 'Bracl includes built-in streak tracking, daily routines, workouts, affirmations, and private check-ins to help you stay consistent and accountable. All streak logs and personal check-ins stay private on your device.' },
-      { q: 'Why does Bracl ask for Accessibility, Notification, and Usage permissions\u2014is my data safe?', a: 'Android requires Accessibility permission for No Scroll and Website Blocking, Notification Access for filtering alerts, and Usage Access for App Limits. All screen, URL, notification, and voice data is processed 100% locally on your phone and is never uploaded or sold.' },
-      { q: 'How do I install the APK and set Bracl as my default launcher?', a: 'Download the APK from the Home page, tap the downloaded file, and allow "Install unknown apps" if prompted. After opening Bracl, press your phone\'s Home button (or go to Android Settings \u2192 Apps \u2192 Default apps \u2192 Home app) and select Bracl.' },
-      { q: 'When will Bracl be available on the Google Play Store?', a: 'Bracl is currently in pre-release testing. Once testing is complete, the official Google Play Store link will go live on bracl.in.' }
-    ];
-
-    function renderFaq() {
-      const q = (document.getElementById('faq-search')?.value || '').toLowerCase().trim();
-      const list = document.getElementById('faq-list');
-      if (!list) return;
-      const filtered = faqItems.filter(it => it.q.toLowerCase().includes(q) || it.a.toLowerCase().includes(q));
-      list.innerHTML = '';
-      if (!filtered.length) {
-        list.innerHTML = '<div style="text-align:center;padding:36px;color:var(--muted);font-size:0.92rem;">No matching questions found.</div>';
-        return;
-      }
-      filtered.forEach((it, idx) => {
-        const el = document.createElement('div');
-        el.className = 'faq-item';
-        el.dataset.open = idx === 0 && !q ? 'true' : 'false';
-        el.innerHTML = `
-          <button type="button" class="faq-q">
-            <span>${it.q}</span>
-            <span class="faq-plus">+</span>
-          </button>
-          <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">${it.a}</p></div></div>
-        `;
-        el.querySelector('.faq-q').onclick = () => {
-          el.dataset.open = el.dataset.open === 'true' ? 'false' : 'true';
-        };
-        list.appendChild(el);
+    function filterFaq() {
+      const q = (document.getElementById('faq-search').value || '').toLowerCase().trim();
+      const items = document.querySelectorAll('#faq-list details');
+      let shown = 0;
+      items.forEach(d => {
+        const text = d.textContent.toLowerCase();
+        const match = !q || text.includes(q);
+        d.style.display = match ? '' : 'none';
+        if (match) shown++;
       });
+      document.getElementById('faq-empty').style.display = shown === 0 ? 'block' : 'none';
     }
-    renderFaq();
 
     /* ============================================================
-       6. DELETE ACCOUNT FORM & COPY
+       5. DELETE ACCOUNT FORM & COPY
        ============================================================ */
-    function getDelPayload() {
-      const email = document.getElementById('del-email').value.trim();
-      const type = document.getElementById('del-type').value;
-      const notes = document.getElementById('del-notes').value.trim();
-      const subject = `Account Deletion Request \u2014 Bracl (${email})`;
+    function getRequestData() {
+      const email = document.getElementById('userEmail').value.trim();
+      const type = document.getElementById('deletionType').value;
+      const notes = document.getElementById('notes').value.trim();
+      const subject = 'Account Deletion Request \u2014 Bracl (' + email + ')';
       const body =
-        `Hello Bracl Support,\n\n` +
-        `Please process the following data deletion request for my Bracl account:\n\n` +
-        `Registered Email: ${email}\n` +
-        `Request Type: ${type}\n` +
-        (notes ? `Additional Notes: ${notes}\n` : '') +
-        `\nI understand this action is permanent once processed.\n`;
+        'Hello Bracl Support,\n\n' +
+        'Please process the following data deletion request for my Bracl account:\n\n' +
+        'Registered Email: ' + email + '\n' +
+        'Request Type: ' + type + '\n' +
+        (notes ? 'Additional Notes: ' + notes + '\n' : '') +
+        '\nI understand this action is permanent once processed.\n';
       return { subject, body };
     }
 
-    document.getElementById('del-form').addEventListener('submit', e => {
+    document.getElementById('deletionForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      const { subject, body } = getDelPayload();
-      document.getElementById('gmail-web-btn').href =
-        `https://mail.google.com/mail/?view=cm&fs=1&to=support@bracl.in&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      document.getElementById('del-action-panel').classList.add('visible');
+      const { subject, body } = getRequestData();
+      const gmailUrl =
+        'https://mail.google.com/mail/?view=cm&fs=1&to=support@bracl.in' +
+        '&su=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      document.getElementById('gmailWebBtn').href = gmailUrl;
+      document.getElementById('actionPanel').classList.add('visible');
       try {
-        window.location.href = `mailto:support@bracl.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      } catch (_) {}
+        window.location.href =
+          'mailto:support@bracl.in?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+      } catch (err) {}
     });
 
-    function copyDelMsg() {
-      const { subject, body } = getDelPayload();
-      const text = `To: support@bracl.in\nSubject: ${subject}\n\n${body}`;
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      const { subject, body } = getRequestData();
+      const fullText = 'To: support@bracl.in\nSubject: ' + subject + '\n\n' + body;
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = fullText;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        const btn = document.getElementById('copy-del-btn');
+        const btn = document.getElementById('copyBtn');
         btn.textContent = 'Copied! Paste into your email';
         setTimeout(() => { btn.textContent = 'Copy Email & Message'; }, 3000);
-      } catch (_) {}
+      } catch (err) {}
       document.body.removeChild(ta);
-    }
+    });
 
     /* ============================================================
-       7. SCROLL PROGRESS, REVEAL & SPOTLIGHT CARDS
+       6. SCROLL PROGRESS, REVEAL & SPOTLIGHT CARDS
        ============================================================ */
     let scrollY = 0;
     window.addEventListener('scroll', () => {
@@ -3076,44 +3310,37 @@
     }
 
     /* ============================================================
-       8. STUDIO-GRADE CANVAS ENGINE (AMBIENT BG + PHONE STAGE)
+       7. STUDIO-GRADE CANVAS ENGINE (AMBIENT BG + PHONE STAGE)
        ============================================================ */
-    let pointerX = 0, pointerY = 0;
-    let stageHovered = false;
-    let targetRotX = 0, targetRotY = 0;
-    let curRotX = 0, curRotY = 0;
-
-    // 3D rotation helper
     function rotate3D(x, y, z, rx, ry, rz) {
       const cy = Math.cos(ry), sy = Math.sin(ry);
-      let x1 = x * cy + z * sy;
-      let z1 = -x * sy + z * cy;
+      const x1 = x * cy + z * sy;
+      const z1 = -x * sy + z * cy;
       const cx = Math.cos(rx), sx = Math.sin(rx);
-      let y2 = y * cx - z1 * sx;
-      let z2 = y * sx + z1 * cx;
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
       const cz = Math.cos(rz), sz = Math.sin(rz);
-      return {
-        x: x1 * cz - y2 * sz,
-        y: x1 * sz + y2 * cz,
-        z: z2
-      };
+      return { x: x1 * cz - y2 * sz, y: x1 * sz + y2 * cz, z: z2 };
     }
 
     window.onload = function () {
+      syncViewFromHash();
       updateTabIndicator();
 
-      // Hover detection on phone stage
       const stageEl = document.getElementById('phone-stage');
       const phoneEl = document.getElementById('phone-3d');
       const glareEl = document.getElementById('phone-glare');
       const pillTL = document.getElementById('pill-tl');
       const pillBR = document.getElementById('pill-br');
 
+      let pointerX = 0, pointerY = 0;
+      let stageHovered = false;
+      let targetRotX = 0, targetRotY = 0;
+      let curRotX = 0, curRotY = 0;
+
       stageEl.addEventListener('mouseenter', () => {
         stageHovered = true;
-        autoCyclePaused = true;
-        const fill = document.getElementById('cycle-fill');
-        if (fill) fill.style.width = '0%';
+        pauseAutoCycle();
       });
       stageEl.addEventListener('mouseleave', () => {
         stageHovered = false;
@@ -3125,7 +3352,7 @@
         const r = stageEl.getBoundingClientRect();
         const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
         const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        targetRotY = Math.max(-13, Math.min(13, nx * 13));
+        targetRotY = Math.max(-9, Math.min(9, nx * 9));
         targetRotX = Math.max(-9, Math.min(9, -ny * 9));
         glareEl.style.setProperty('--gx', `${50 + nx * 42}%`);
         glareEl.style.setProperty('--gy', `${50 + ny * 42}%`);
@@ -3136,11 +3363,10 @@
         pointerY = (e.clientY / window.innerHeight) * 2 - 1;
       }, { passive: true });
 
-      // ---- A. Global Ambient Canvas ----
+      // Global Ambient Canvas
       const ambCanvas = document.getElementById('ambient-bg');
       const ambCtx = ambCanvas.getContext('2d');
-      let ambW = 0, ambH = 0;
-      let ambParticles = [];
+      let ambW = 0, ambH = 0, ambParticles = [];
 
       function resizeAmbient() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3150,12 +3376,12 @@
         ambCanvas.height = ambH * dpr;
         ambCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = isMobile() ? 24 : 58;
+        const count = isMobile() ? 22 : 56;
         ambParticles = Array.from({ length: count }, () => ({
           x: Math.random() * ambW,
           y: Math.random() * ambH,
           z: 0.3 + Math.random() * 0.9,
-          vx: (Math.random() - 0.5) * 0.16,
+          vx: (Math.random() - 0.5) * 0.14,
           vy: -0.05 - Math.random() * 0.14,
           r: 0.7 + Math.random() * 1.3,
           amber: Math.random() > 0.76,
@@ -3163,10 +3389,10 @@
         }));
       }
 
-      // ---- B. Dedicated Phone Stage Canvas ----
+      // Dedicated Phone Stage Canvas
       const stCanvas = document.getElementById('phone-stage-canvas');
       const stCtx = stCanvas.getContext('2d');
-      let stW = 560, stH = 660;
+      let stW = 580, stH = 680;
       let stageVisible = true;
 
       const stageObs = new IntersectionObserver(entries => {
@@ -3176,8 +3402,8 @@
 
       function resizeStage() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        stW = Math.min(560, window.innerWidth);
-        stH = isMobile() ? 590 : 660;
+        stW = Math.min(580, window.innerWidth);
+        stH = isMobile() ? 590 : 680;
         stCanvas.style.width = stW + 'px';
         stCanvas.style.height = stH + 'px';
         stCanvas.width = stW * dpr;
@@ -3189,45 +3415,40 @@
       resizeStage();
       window.addEventListener('resize', () => { resizeAmbient(); resizeStage(); });
 
-      // Orbital ring definitions
+      // 4 Precision 3D-Tilted Gyroscopic Orbital Rings
       const rings = [
-        { rad: 196, rx: 1.18, ry: 0.32, rz: 0.2, speed: 0.08, style: 'solid',  alpha: 0.15, cometSpeed: 0.55, cometLen: 0.72 },
-        { rad: 226, rx: 1.02, ry: -0.45, rz: -0.35, speed: -0.05, style: 'ticks', alpha: 0.16, cometSpeed: -0.38, cometLen: 0.55 },
-        { rad: 256, rx: 1.32, ry: 0.18, rz: 0.55, speed: 0.04, style: 'dashed', alpha: 0.11, cometSpeed: 0.28, cometLen: 0.85 },
-        { rad: 168, rx: 0.92, ry: -0.22, rz: -0.1, speed: -0.06, style: 'solid', alpha: 0.09, cometSpeed: 0.42, cometLen: 0.48 }
+        { rad: 238, rx: 1.08, ry: -0.38, rz: -0.28, speed: 0.045, style: 'ticks',  alpha: 0.17, cometSpeed: 0.42,  cometLen: 0.65 },
+        { rad: 210, rx: 1.24, ry: 0.28,  rz: 0.42,  speed: -0.05, style: 'dashed', alpha: 0.13, cometSpeed: -0.34, cometLen: 0.78 },
+        { rad: 178, rx: 0.94, ry: -0.18, rz: -0.12, speed: -0.08, style: 'glow',   alpha: 0.22, cometSpeed: 0.58,  cometLen: 0.56 },
+        { rad: 268, rx: 1.34, ry: 0.15,  rz: 0.58,  speed: 0.025, style: 'faint',  alpha: 0.09, cometSpeed: -0.24, cometLen: 0.85 }
       ];
 
-      // 3D orbiting micro-sparks around phone
-      const sparks = Array.from({ length: isMobile() ? 18 : 34 }, () => ({
+      // Depth-layered micro-sparks
+      const sparks = Array.from({ length: isMobile() ? 16 : 34 }, () => ({
         angle: Math.random() * Math.PI * 2,
-        rad: 155 + Math.random() * 115,
-        yOff: (Math.random() - 0.5) * 340,
-        speed: (0.08 + Math.random() * 0.16) * (Math.random() > 0.5 ? 1 : -1),
-        size: 0.9 + Math.random() * 1.5,
+        rad: 150 + Math.random() * 125,
+        yOff: (Math.random() - 0.5) * 350,
+        speed: (0.07 + Math.random() * 0.15) * (Math.random() > 0.5 ? 1 : -1),
+        size: 0.85 + Math.random() * 1.45,
         phase: Math.random() * Math.PI * 2,
         accent: Math.random() > 0.55
       }));
 
-      // Smoothly interpolated RGB accent colors
       const curPri = [...tabThemes.home.primary];
       const curSec = [...tabThemes.home.secondary];
-
-      function lerp(a, b, f) { return a + (b - a) * f; }
-      function rgba(c, a) { return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a.toFixed(3)})`; }
+      const lerp = (a, b, f) => a + (b - a) * f;
+      const rgba = (c, a) => `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 
       let lastTime = performance.now();
       const startTime = lastTime;
 
       function drawAmbient(t) {
         ambCtx.clearRect(0, 0, ambW, ambH);
-
-        // Volumetric slow-drifting aurora/fog clouds
         const clouds = [
-          { x: ambW * (0.28 + Math.sin(t * 0.07) * 0.08) + pointerX * 18, y: ambH * (0.22 + Math.cos(t * 0.05) * 0.06), r: Math.max(ambW, ambH) * 0.46, col: 'rgba(255, 107, 0, 0.042)' },
-          { x: ambW * (0.76 + Math.cos(t * 0.06) * 0.09) - pointerX * 14, y: ambH * (0.36 + Math.sin(t * 0.08) * 0.08), r: Math.max(ambW, ambH) * 0.42, col: 'rgba(210, 220, 240, 0.024)' },
-          { x: ambW * (0.52 + Math.sin(t * 0.04) * 0.07), y: ambH * (0.78 + Math.cos(t * 0.06) * 0.06), r: Math.max(ambW, ambH) * 0.48, col: 'rgba(255, 107, 0, 0.025)' }
+          { x: ambW * (0.28 + Math.sin(t * 0.07) * 0.08) + pointerX * 18, y: ambH * (0.22 + Math.cos(t * 0.05) * 0.06), r: Math.max(ambW, ambH) * 0.46, col: 'rgba(255, 107, 0, 0.06)' },
+          { x: ambW * (0.76 + Math.cos(t * 0.06) * 0.09) - pointerX * 14, y: ambH * (0.36 + Math.sin(t * 0.08) * 0.08), r: Math.max(ambW, ambH) * 0.44, col: 'rgba(120, 130, 180, 0.035)' },
+          { x: ambW * (0.52 + Math.sin(t * 0.04) * 0.07), y: ambH * (0.8 + Math.cos(t * 0.06) * 0.06), r: Math.max(ambW, ambH) * 0.46, col: 'rgba(255, 107, 0, 0.028)' }
         ];
-
         for (const cl of clouds) {
           const g = ambCtx.createRadialGradient(cl.x, cl.y, 0, cl.x, cl.y, cl.r);
           g.addColorStop(0, cl.col);
@@ -3236,7 +3457,6 @@
           ambCtx.fillRect(0, 0, ambW, ambH);
         }
 
-        // Sparse floating 3D dust particles
         for (const p of ambParticles) {
           if (!prefersReducedMotion) {
             p.x += p.vx * p.z;
@@ -3249,45 +3469,44 @@
           const py = ((p.y - scrollY * 0.14 * p.z) % (ambH + 20) + (ambH + 20)) % (ambH + 20) - 10;
           ambCtx.beginPath();
           ambCtx.arc(px, py, p.r * p.z, 0, Math.PI * 2);
-          ambCtx.fillStyle = p.amber ? `rgba(255,107,0,${p.a * 0.75})` : `rgba(244,244,246,${p.a})`;
+          ambCtx.fillStyle = p.amber ? `rgba(255,107,0,${p.a * 0.78})` : `rgba(244,244,246,${p.a})`;
           ambCtx.fill();
         }
       }
 
-      function drawPhoneStage(t, floatNorm) {
+      function drawPhoneStage(t, dt, floatNorm) {
         stCtx.clearRect(0, 0, stW, stH);
         const cx = stW / 2;
-        const cy = stH / 2 - 8;
-        const scale = Math.min(1, stW / 520);
+        const cy = stH / 2 - 10;
+        const scale = Math.min(1, stW / 540);
         const fov = 720;
 
-        // Lerp active theme colors
         const targetTheme = tabThemes[activeTab];
         for (let i = 0; i < 3; i++) {
           curPri[i] = lerp(curPri[i], targetTheme.primary[i], 0.055);
           curSec[i] = lerp(curSec[i], targetTheme.secondary[i], 0.055);
         }
 
-        const breathe = 0.92 + Math.sin(t * 1.15) * 0.08 + stagePulse * 0.12;
+        const breathe = 0.93 + Math.sin(t * 1.15) * 0.07;
 
-        // 1. Dynamic Eclipse / Volumetric Halo hugging phone silhouette
+        // 1. Breathing Eclipse Halo
         stCtx.save();
-        stCtx.translate(cx + curRotY * 1.4, cy - curRotX * 1.4);
+        stCtx.translate(cx + curRotY * 1.6, cy - curRotX * 1.6);
         stCtx.scale(0.88 * scale, 1.18 * scale);
 
-        const outerHalo = stCtx.createRadialGradient(0, 0, 40, 0, 0, 290 * breathe);
-        outerHalo.addColorStop(0, rgba(curPri, 0.22));
-        outerHalo.addColorStop(0.38, rgba(curPri, 0.085));
+        const outerHalo = stCtx.createRadialGradient(0, 0, 38, 0, 0, 295 * breathe);
+        outerHalo.addColorStop(0, rgba(curPri, 0.24));
+        outerHalo.addColorStop(0.38, rgba(curPri, 0.09));
         outerHalo.addColorStop(0.7, rgba(curSec, 0.025));
         outerHalo.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = outerHalo;
         stCtx.beginPath();
-        stCtx.arc(0, 0, 290 * breathe, 0, Math.PI * 2);
+        stCtx.arc(0, 0, 295 * breathe, 0, Math.PI * 2);
         stCtx.fill();
 
-        const rimHalo = stCtx.createRadialGradient(0, -18, 80, 0, -18, 210);
-        rimHalo.addColorStop(0, rgba(curSec, 0.14));
-        rimHalo.addColorStop(0.55, rgba(curPri, 0.07));
+        const rimHalo = stCtx.createRadialGradient(0, -18, 76, 0, -18, 210);
+        rimHalo.addColorStop(0, rgba(curSec, 0.15));
+        rimHalo.addColorStop(0.55, rgba(curPri, 0.08));
         rimHalo.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = rimHalo;
         stCtx.beginPath();
@@ -3295,62 +3514,97 @@
         stCtx.fill();
         stCtx.restore();
 
-        // 2. Soft Rotating Dual-Lobe Volumetric Light Sweep
+        // 2. Rotating Dual-Lobe Volumetric Light Sweep
         stCtx.save();
         stCtx.translate(cx, cy);
         stCtx.rotate(t * 0.16);
         for (let k = 0; k < 2; k++) {
           stCtx.rotate(Math.PI);
-          const sweep = stCtx.createRadialGradient(135 * scale, 0, 10, 135 * scale, 0, 195 * scale);
+          const sweep = stCtx.createRadialGradient(138 * scale, 0, 10, 138 * scale, 0, 200 * scale);
           sweep.addColorStop(0, rgba(k === 0 ? curSec : curPri, 0.095));
           sweep.addColorStop(1, 'rgba(0,0,0,0)');
           stCtx.fillStyle = sweep;
           stCtx.beginPath();
-          stCtx.ellipse(135 * scale, 0, 195 * scale, 75 * scale, 0, 0, Math.PI * 2);
+          stCtx.ellipse(138 * scale, 0, 200 * scale, 78 * scale, 0, 0, Math.PI * 2);
           stCtx.fill();
         }
         stCtx.restore();
 
-        // 3. Concentric Subtle Pulse Ripples
+        // 3. Concentric Pulse Ripples (periodic + tab switch)
         for (let rIdx = 0; rIdx < 2; rIdx++) {
-          const prog = ((t * 0.2 + rIdx * 0.5) % 1);
-          const rad = (110 + prog * 195) * scale;
-          const alpha = Math.sin(prog * Math.PI) * 0.11;
-          stCtx.save();
+          const prog = (t * 0.19 + rIdx * 0.5) % 1;
+          const rad = (112 + prog * 200) * scale;
+          const alpha = Math.sin(prog * Math.PI) * 0.1;
           stCtx.beginPath();
           stCtx.ellipse(cx, cy, rad * 0.92, rad * 1.12, 0, 0, Math.PI * 2);
           stCtx.strokeStyle = rgba(rIdx === 0 ? curSec : curPri, alpha);
           stCtx.lineWidth = 1;
           stCtx.stroke();
-          stCtx.restore();
         }
 
-        // 4. 3D Perspective Gyroscopic Orbital Rings + Luminous Comet Arcs
-        const steps = 110;
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          ripples[i].prog += dt * 0.0011;
+          if (ripples[i].prog >= 1) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          const p = ripples[i].prog;
+          const rad = (118 + p * 230) * scale;
+          const alpha = (1 - p) * 0.34;
+          stCtx.beginPath();
+          stCtx.ellipse(cx, cy, rad * 0.92, rad * 1.12, 0, 0, Math.PI * 2);
+          stCtx.strokeStyle = rgba(curPri, alpha);
+          stCtx.lineWidth = 1.6 * (1 - p * 0.6);
+          stCtx.stroke();
+        }
+
+        // 4. 4 Precision 3D-Tilted Gyroscopic Orbital Rings + Comet Arcs
+        const steps = 112;
         rings.forEach((ring, idx) => {
-          const rx = ring.rx + Math.sin(t * 0.25 + idx) * 0.08 + curRotX * 0.012;
+          const rx = ring.rx + Math.sin(t * 0.24 + idx) * 0.07 + curRotX * 0.012;
           const ry = ring.ry + t * ring.speed + curRotY * 0.014;
           const rz = ring.rz;
           const rad = ring.rad * scale;
 
           stCtx.save();
-          stCtx.beginPath();
-          for (let i = 0; i <= steps; i++) {
-            const a = (i / steps) * Math.PI * 2;
-            const p = rotate3D(Math.cos(a) * rad, Math.sin(a) * rad, 0, rx, ry, rz);
-            const proj = fov / (fov + p.z);
-            const sx = cx + p.x * proj;
-            const sy = cy + p.y * proj;
-            if (i === 0) stCtx.moveTo(sx, sy);
-            else stCtx.lineTo(sx, sy);
+          // Draw depth-attenuated segments for ultra-faint wide ring & glowing inner ring
+          if (ring.style === 'faint' || ring.style === 'glow') {
+            for (let i = 0; i < steps; i++) {
+              const a1 = (i / steps) * Math.PI * 2;
+              const a2 = ((i + 1) / steps) * Math.PI * 2;
+              const p1 = rotate3D(Math.cos(a1) * rad, Math.sin(a1) * rad, 0, rx, ry, rz);
+              const p2 = rotate3D(Math.cos(a2) * rad, Math.sin(a2) * rad, 0, rx, ry, rz);
+              const s1 = fov / (fov + p1.z);
+              const s2 = fov / (fov + p2.z);
+              const depthFactor = Math.max(0.25, Math.min(1.2, (s1 - 0.65) * 1.8));
+              stCtx.beginPath();
+              stCtx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
+              stCtx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
+              stCtx.strokeStyle = ring.style === 'glow'
+                ? rgba(curPri, ring.alpha * depthFactor)
+                : `rgba(255,255,255,${ring.alpha * depthFactor})`;
+              stCtx.lineWidth = ring.style === 'glow' ? 1.25 : 0.8;
+              stCtx.stroke();
+            }
+          } else {
+            stCtx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+              const a = (i / steps) * Math.PI * 2;
+              const p = rotate3D(Math.cos(a) * rad, Math.sin(a) * rad, 0, rx, ry, rz);
+              const proj = fov / (fov + p.z);
+              const sx = cx + p.x * proj;
+              const sy = cy + p.y * proj;
+              if (i === 0) stCtx.moveTo(sx, sy);
+              else stCtx.lineTo(sx, sy);
+            }
+            if (ring.style === 'dashed') stCtx.setLineDash([4, 8]);
+            stCtx.strokeStyle = `rgba(255,255,255,${ring.alpha})`;
+            stCtx.lineWidth = ring.style === 'ticks' ? 1.05 : 0.85;
+            stCtx.stroke();
+            stCtx.setLineDash([]);
           }
-          if (ring.style === 'dashed') stCtx.setLineDash([4, 8]);
-          stCtx.strokeStyle = `rgba(255,255,255,${ring.alpha})`;
-          stCtx.lineWidth = idx === 0 ? 1.15 : 0.85;
-          stCtx.stroke();
-          stCtx.setLineDash([]);
 
-          // Watch-bezel degree tick marks on ring 1
+          // Watch-bezel degree ticks
           if (ring.style === 'ticks') {
             const tickCount = 60;
             stCtx.beginPath();
@@ -3388,33 +3642,33 @@
             stCtx.beginPath();
             stCtx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
             stCtx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
-            stCtx.strokeStyle = rgba(col, fade * 0.78);
+            stCtx.strokeStyle = rgba(col, fade * 0.8);
             stCtx.lineWidth = (1 - f1) * 2.1 + 0.4;
             stCtx.stroke();
           }
 
-          // Bright leading node
+          // Glowing Leading Node
           const hp = rotate3D(Math.cos(headA) * rad, Math.sin(headA) * rad, 0, rx, ry, rz);
           const hs = fov / (fov + hp.z);
           const hx = cx + hp.x * hs;
           const hy = cy + hp.y * hs;
-          const ng = stCtx.createRadialGradient(hx, hy, 0, hx, hy, 9 * hs);
-          ng.addColorStop(0, 'rgba(255,255,255,0.95)');
-          ng.addColorStop(0.35, rgba(col, 0.55));
+          const ng = stCtx.createRadialGradient(hx, hy, 0, hx, hy, 9.5 * hs);
+          ng.addColorStop(0, 'rgba(255,255,255,0.96)');
+          ng.addColorStop(0.35, rgba(col, 0.58));
           ng.addColorStop(1, 'rgba(0,0,0,0)');
           stCtx.fillStyle = ng;
           stCtx.beginPath();
-          stCtx.arc(hx, hy, 9 * hs, 0, Math.PI * 2);
+          stCtx.arc(hx, hy, 9.5 * hs, 0, Math.PI * 2);
           stCtx.fill();
           stCtx.restore();
         });
 
-        // 5. Depth-Layered Floating Micro-Sparks
+        // 5. Depth-Layered Micro-Sparks
         for (const sp of sparks) {
           const a = sp.angle + t * sp.speed;
-          const x = Math.cos(a) * sp.rad * scale + curRotY * 1.1;
+          const x = Math.cos(a) * sp.rad * scale + curRotY * 1.4;
           const z = Math.sin(a) * sp.rad * scale;
-          const y = (sp.yOff + Math.sin(t * 0.9 + sp.phase) * 14) * scale - curRotX * 1.1;
+          const y = (sp.yOff + Math.sin(t * 0.9 + sp.phase) * 14) * scale - curRotX * 1.4;
           const proj = fov / (fov + z + 80);
           const sx = cx + x * proj;
           const sy = cy + y * proj;
@@ -3426,39 +3680,37 @@
           stCtx.fill();
         }
 
-        // 6. Soft Grounded Perspective Contact Shadow & Floor Reflection Arc
-        const floorY = cy + 298 * scale;
+        // 6. Grounded Contact Shadow & Floor Reflection Arc
+        const floorY = cy + 302 * scale;
         const shadowScale = 1 - floatNorm * 0.08;
         const shadowAlpha = 0.68 - floatNorm * 0.14;
 
-        const sg = stCtx.createRadialGradient(cx, floorY, 6, cx, floorY, 155 * scale * shadowScale);
-        sg.addColorStop(0, `rgba(0,0,0,${shadowAlpha})`);
-        sg.addColorStop(0.55, `rgba(0,0,0,${shadowAlpha * 0.45})`);
-        sg.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.save();
         stCtx.translate(cx, floorY);
         stCtx.scale(1, 0.18);
+        const sg = stCtx.createRadialGradient(0, 0, 6, 0, 0, 155 * scale * shadowScale);
+        sg.addColorStop(0, `rgba(0,0,0,${shadowAlpha})`);
+        sg.addColorStop(0.55, `rgba(0,0,0,${shadowAlpha * 0.45})`);
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = sg;
         stCtx.beginPath();
         stCtx.arc(0, 0, 155 * scale * shadowScale, 0, Math.PI * 2);
         stCtx.fill();
 
-        // Subtle floor reflection arc
-        const fg = stCtx.createRadialGradient(0, 0, 10, 0, 0, 140 * scale);
-        fg.addColorStop(0, rgba(curPri, 0.16 * (1 - floatNorm * 0.25)));
+        const fg = stCtx.createRadialGradient(0, 4, 10, 0, 4, 142 * scale);
+        fg.addColorStop(0, rgba(curPri, 0.18 * (1 - floatNorm * 0.25)));
         fg.addColorStop(0.6, rgba(curSec, 0.05));
         fg.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = fg;
         stCtx.beginPath();
-        stCtx.arc(0, 4, 140 * scale, 0, Math.PI * 2);
+        stCtx.arc(0, 4, 142 * scale, 0, Math.PI * 2);
         stCtx.fill();
         stCtx.restore();
       }
 
-      // Render one crisp static frame if reduced motion is enabled
       if (prefersReducedMotion) {
         drawAmbient(0);
-        drawPhoneStage(0, 0);
+        drawPhoneStage(0, 16, 0.5);
         return;
       }
 
@@ -3466,11 +3718,9 @@
         requestAnimationFrame(animate);
         const dt = Math.min(50, now - lastTime);
         lastTime = now;
-
         if (document.hidden) return;
         const t = (now - startTime) * 0.001;
 
-        // Auto-cycle phone tabs every 7s
         if (!autoCyclePaused && stageVisible) {
           cycleElapsed += dt;
           const fill = document.getElementById('cycle-fill');
@@ -3481,31 +3731,26 @@
           }
         }
 
-        // Smooth ambient canvas
         drawAmbient(t);
 
-        // Phone stage & 3D chassis physics
         if (stageVisible) {
-          stagePulse *= 0.92;
-          const idleX = Math.sin(t * 0.75) * 2.2;
-          const idleY = Math.cos(t * 0.55) * 3.0;
-          const goalX = stageHovered ? targetRotX : idleX;
-          const goalY = stageHovered ? targetRotY : idleY;
-          curRotX = lerp(curRotX, goalX, 0.075);
-          curRotY = lerp(curRotY, goalY, 0.075);
+          const idleX = Math.sin(t * 0.72) * 2.0;
+          const idleY = Math.cos(t * 0.52) * 2.8;
+          curRotX = lerp(curRotX, stageHovered ? targetRotX : idleX, 0.075);
+          curRotY = lerp(curRotY, stageHovered ? targetRotY : idleY, 0.075);
 
           const floatNorm = Math.sin(t * 1.25) * 0.5 + 0.5;
-          const floatY = (floatNorm - 0.5) * 13;
+          const floatY = (floatNorm - 0.5) * 12;
           const mobScale = window.innerWidth <= 400 ? 0.8 : (isMobile() ? 0.88 : 1);
 
-          phoneEl.style.transform = `scale(${mobScale}) translateY(${floatY.toFixed(2)}px) rotateX(${curRotX.toFixed(2)}deg) rotateY(${(curRotY + stagePulse * 5).toFixed(2)}deg)`;
+          phoneEl.style.transform = `scale(${mobScale}) translateY(${floatY.toFixed(2)}px) rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
 
           if (!isMobile()) {
-            pillTL.style.transform = `translate3d(${(-curRotY * 1.1).toFixed(1)}px, ${(Math.sin(t * 1.05) * 5 + curRotX * 0.9).toFixed(1)}px, 60px)`;
+            pillTL.style.transform = `translate3d(${(-curRotY * 1.15).toFixed(1)}px, ${(Math.sin(t * 1.05) * 5 + curRotX * 0.9).toFixed(1)}px, 60px)`;
             pillBR.style.transform = `translate3d(${(curRotY * 1.25).toFixed(1)}px, ${(Math.cos(t * 1.1) * 5 - curRotX * 0.9).toFixed(1)}px, 80px)`;
           }
 
-          drawPhoneStage(t, floatNorm);
+          drawPhoneStage(t, dt, floatNorm);
         }
       }
 

@@ -216,8 +216,12 @@
 
     p {
       color: #a1a1aa;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 0.96rem;
+    }
+
+    p strong {
+      color: #f4f4f6;
     }
 
     ul,
@@ -458,10 +462,10 @@
       <div class="toc-box" aria-label="Table of contents">
         <div class="toc-title">Contents</div>
         <ol class="toc-list">
-          <li><a href="#scope">1. Scope &amp; Eligibility</a></li>
+          <li><a href="#scope">1. Scope &amp; Applicability</a></li>
           <li><a href="#information">2. Information We Collect &amp; Process</a></li>
           <li><a href="#accessibility">3. AccessibilityService API Disclosure</a></li>
-          <li><a href="#permissions">4. Other Android Permissions</a></li>
+          <li><a href="#permissions">4. Other Android Permissions &amp; Device Access</a></li>
           <li><a href="#sharing">5. Service Providers &amp; Data Sharing</a></li>
           <li><a href="#security">6. Storage, Security &amp; Transfers</a></li>
           <li><a href="#retention">7. Data Retention Schedule</a></li>
@@ -492,7 +496,7 @@
 
         <h3>2.2 On-Device Focus, Habit &amp; Media Records</h3>
         <p>
-          Personal wellbeing content you create inside BRACL&mdash;including focus session timers, streaks, celibacy progress, daily tasks, workout logs, affirmations, custom blocklists, app-limit schedules, daily check-in photos, and recorded voice reminder clips&mdash;is stored locally in your device&rsquo;s sandboxed application storage. These records are not shared publicly, sold, or uploaded for advertising or profiling.
+          Personal wellbeing content you create inside BRACL&mdash;including focus session timers, streaks, celibacy progress, daily tasks (To Do), workout logs, affirmations, Naam Jaap counts, custom blocklists, app-limit schedules, daily check-in photos, recorded voice reminder clips, and your local filtered notification digest&mdash;is stored locally in your device&rsquo;s sandboxed application storage. These records are not shared publicly, sold, or uploaded for advertising or profiling.
         </p>
 
         <h3>2.3 Technical &amp; Connectivity Metadata</h3>
@@ -515,18 +519,18 @@
         <div class="highlight-box">
           <h3>How BRACL Uses the AccessibilityService API</h3>
           <p>
-            BRACL uses Android&rsquo;s optional <code>AccessibilityService API</code> exclusively to provide four user-activated digital wellbeing and convenience features. BRACL is <strong>not</strong> designed as an assistive tool for people with disabilities and does <strong>not</strong> declare the <code>isAccessibilityTool</code> designation.
+            BRACL uses Android&rsquo;s optional <code>AccessibilityService API</code> (service: <code>BRACLNoScrollService</code>) exclusively to provide four user-activated digital wellbeing and convenience features. BRACL is <strong>not</strong> designed as an assistive tool for people with disabilities and does <strong>not</strong> declare the <code>isAccessibilityTool</code> designation.
           </p>
 
           <ul>
             <li>
-              <strong>No Scroll (Short-Form Video Blocking):</strong> When enabled, evaluates on-screen interface layout cues within supported apps (such as Instagram Reels and YouTube Shorts, or other supported feeds listed in the app) in real time solely to identify short-form video feeds and navigate back or display a clearly labeled BRACL focus block screen.
+              <strong>No Scroll (Short-Form Video Blocking):</strong> When enabled, evaluates on-screen interface layout cues within supported apps (such as Instagram Reels and YouTube Shorts, or other supported feeds configured in the app) in real time solely to identify short-form video feeds and navigate back or display a clearly labeled BRACL focus block screen.
             </li>
             <li>
               <strong>Block Websites (Including Explicit-Content Filtering):</strong> When website blocking or optional explicit-content (18+) filtering is enabled, reads the web address shown in your active browser&rsquo;s address bar in real time to compare it against your configured restriction rules and optional explicit-site filters. Upon a match, BRACL navigates away or displays a BRACL block screen.
             </li>
             <li>
-              <strong>Voice Reminder &amp; App Limits (Real-Time Launch Detection):</strong> Identifies the foreground application as it opens so your configured voice reminder plays or your daily time-limit screen appears immediately. Because standard polling via <code>UsageStatsManager</code> introduces delays, the <code>AccessibilityService API</code> is used to deliver real-time interruption precisely when a selected app launches.
+              <strong>Voice Reminder &amp; App Limits (Real-Time Launch Detection):</strong> Identifies the foreground application as it opens so your configured voice reminder plays or your daily time-limit prompt appears immediately. Because standard polling via <code>UsageStatsManager</code> introduces delays, the <code>AccessibilityService API</code> is used to deliver real-time interruption precisely when a selected app launches.
             </li>
             <li>
               <strong>Double Tap to Lock:</strong> When enabled, invokes Android&rsquo;s built-in screen-lock action when you double-tap the BRACL home screen as a convenience alternative to the physical power button. No screen content is inspected or read for this feature.
@@ -546,62 +550,48 @@
       <section id="permissions">
         <h2>4. Other Android Permissions &amp; Device Access</h2>
         <p>
-          Where narrower Android APIs are available for specific functions, BRACL uses those APIs instead of the <code>AccessibilityService API</code>. All sensitive permissions listed below remain optional where Android allows user choice and are processed locally on your device unless otherwise stated.
+          Where narrower Android APIs are available for specific functions, BRACL uses those APIs instead of the <code>AccessibilityService API</code>. All optional permissions described below remain under your control and are processed locally on your device unless specifically stated otherwise.
         </p>
 
-        <div class="table-wrap" role="region" aria-label="Android permissions summary" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th>Permission / API</th>
-                <th>Purpose &amp; Trigger</th>
-                <th>Data Scope &amp; Processing</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Notification Access</strong><br /><code>NotificationListenerService</code></td>
-                <td>Powers <strong>Filter Notifications</strong> to silence, hide, or filter non-essential alerts according to rules you configure.</td>
-                <td>Notification metadata/content evaluated strictly on-device in real time; never collected, uploaded, or shared.</td>
-              </tr>
-              <tr>
-                <td><strong>Usage Access</strong><br /><code>PACKAGE_USAGE_STATS</code></td>
-                <td>Calculates screen time, phone unlock counts, and per-app usage insights, and supports <strong>App Limits</strong>.</td>
-                <td>Device usage statistics stay locally on your phone; not transmitted off-device or used for ads.</td>
-              </tr>
-              <tr>
-                <td><strong>Installed Apps List</strong><br /><code>QUERY_ALL_PACKAGES</code> &amp; <code>REQUEST_DELETE_PACKAGES</code></td>
-                <td>Core launcher functionality: displays, searches, organizes, launches, and lets you select installed apps for limits, reminders, notification filtering, or user-initiated uninstall.</td>
-                <td>Read strictly on-device; your installed app list is not uploaded, sold, or shared for advertising or analytics.</td>
-              </tr>
-              <tr>
-                <td><strong>Microphone</strong><br /><code>RECORD_AUDIO</code></td>
-                <td>Requested just-in-time only when you tap to record custom prompts inside <strong>Voice Reminder &amp; App Limits</strong>.</td>
-                <td>Audio clips are stored locally inside sandboxed app storage. Never used in the background or for call recording.</td>
-              </tr>
-              <tr>
-                <td><strong>Camera</strong><br /><code>CAMERA</code></td>
-                <td>Requested only when you choose to take an optional daily check-in photo inside the app.</td>
-                <td>Photos remain strictly in local device storage and are not uploaded, shared publicly, or sold.</td>
-              </tr>
-              <tr>
-                <td><strong>Notifications &amp; Boot</strong><br /><code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code></td>
-                <td>Delivers scheduled task reminders and focus timers, and restores active limits and blocking rules after device restart.</td>
-                <td>Local scheduling and notifications only; no personal profile data is required.</td>
-              </tr>
-              <tr>
-                <td><strong>Battery Settings (Optional)</strong></td>
-                <td>Opens Android&rsquo;s Battery Optimization settings screen if you choose to prevent background stops of active timers or focus rules.</td>
-                <td>User-controlled OS setting; no personal data is accessed or collected.</td>
-              </tr>
-              <tr>
-                <td><strong>Network Access</strong><br /><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code></td>
-                <td>Supports optional account sign-in, profile sync, and subscription/upgrade verification.</td>
-                <td>Encrypted HTTPS/TLS communication limited to account and entitlement requests.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h3>4.1 Notification Access (<code>NotificationListenerService</code> &mdash; Filter Notification)</h3>
+        <p>
+          BRACL uses Android&rsquo;s optional <code>NotificationListenerService</code> (service: <code>BRACLNotificationListenerService</code>) solely to power <strong>Filter Notification</strong>. This service is completely separate from the <code>AccessibilityService API</code> and only runs after you review the standalone Notification Access Disclosure and explicitly enable it in Android Settings. When enabled, BRACL reads incoming notification fields&mdash;specifically the sender app package name, app name, notification title, notification text, time received, notification keys, IDs, and ongoing/persistent flags&mdash;to avoid duplicating active alerts and to silence or clear notifications from apps or categories you choose to filter (such as likes, follows, or group chats) using Android&rsquo;s built-in cancel action. Filtered entries are saved strictly on your device in a local digest of up to the 200 most recent notifications so you can review them later inside the Filter Notification screen. Notification data is never uploaded to our servers, sold, or shared for advertising or analytics.
+        </p>
+
+        <h3>4.2 Usage Access (<code>PACKAGE_USAGE_STATS</code>)</h3>
+        <p>
+          If you grant Usage Access, BRACL reads device usage statistics locally on your phone to calculate your daily screen time, phone unlock counts, and per-app usage insights inside the Screen Time dashboard, as well as to support your configured App Limits. Usage statistics stay strictly on your device and are never transmitted off-device or used for advertising or profiling.
+        </p>
+
+        <h3>4.3 Installed Applications &amp; Home Launcher (<code>QUERY_ALL_PACKAGES</code>, <code>REQUEST_DELETE_PACKAGES</code>)</h3>
+        <p>
+          Because BRACL functions as a minimal Android Home Launcher (when set as your optional Default Home App), it requests <code>QUERY_ALL_PACKAGES</code> to list, search, organize, and launch the apps installed on your device, and to let you select specific apps for No Scroll, Voice Reminder &amp; App Limits, or Filter Notification rules. BRACL also declares <code>REQUEST_DELETE_PACKAGES</code> solely so you can trigger Android&rsquo;s standard uninstall confirmation dialog for an app directly from the launcher. Your installed app list is processed strictly on-device and is never uploaded, sold, or shared for advertising or analytics.
+        </p>
+
+        <h3>4.4 Microphone (<code>RECORD_AUDIO</code>)</h3>
+        <p>
+          Microphone access is optional and requested just-in-time only when you explicitly tap to record a custom audio reminder inside Voice Reminder &amp; App Limits. Recorded audio clips are saved locally inside BRACL&rsquo;s sandboxed app storage so they can play when your chosen app opens. BRACL never accesses your microphone in the background, never uploads your recordings to our servers, and never records phone calls.
+        </p>
+
+        <h3>4.5 Notifications, Exact Alarms, Vibration &amp; Boot Receivers</h3>
+        <p>
+          BRACL declares <code>POST_NOTIFICATIONS</code> (requested on Android 13 and higher), <code>SCHEDULE_EXACT_ALARM</code>, and <code>VIBRATE</code> to deliver scheduled To Do task reminders, focus session alerts, and optional haptic feedback for focus tools and counters (such as Naam Jaap). It also registers receivers for <code>RECEIVE_BOOT_COMPLETED</code> and <code>USER_PRESENT</code> so your active website blocks, app limits, and scheduled reminders resume properly after your phone restarts or unlocks. These capabilities run locally for scheduling and reminders without requiring personal profile information.
+        </p>
+
+        <h3>4.6 Daily Check-In Photos (No Direct <code>CAMERA</code> Permission)</h3>
+        <p>
+          BRACL does not declare the direct <code>CAMERA</code> permission in its Android manifest. When you choose to capture an optional daily check-in photo in Daily Selfie, any image you save remains stored locally in your device&rsquo;s app storage for personal tracking and is not uploaded to our servers, shared publicly, or sold.
+        </p>
+
+        <h3>4.7 Battery Optimization Settings (Optional)</h3>
+        <p>
+          BRACL does not declare the restricted <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> permission. If you choose to tap the optional battery settings shortcut, BRACL simply opens Android&rsquo;s standard battery optimization settings screen so you can decide whether to prevent active timers and focus rules from being stopped unexpectedly in the background. No personal data is accessed or collected through this setting.
+        </p>
+
+        <h3>4.8 Network &amp; Connectivity (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>)</h3>
+        <p>
+          Network permissions are used to support optional account sign-in, profile updates, and subscription or upgrade verification over encrypted HTTPS/TLS connections, and to detect connectivity state so requests can complete reliably.
+        </p>
       </section>
 
       <section id="sharing">
@@ -622,7 +612,10 @@
       <section id="security">
         <h2>6. Data Storage, Security &amp; International Transfers</h2>
         <p>
-          App preferences, blocklists, voice recordings, check-in photos, and habit or celibacy logs are stored in Android&rsquo;s sandboxed local application storage, isolated from other apps under normal OS protections. Network communications used for optional account sign-in and subscription verification are encrypted in transit using HTTPS/TLS. We apply administrative and technical safeguards intended to protect account records against unauthorized access, alteration, or disclosure. However, no internet transmission or electronic storage system can be guaranteed to be completely immune to risk.
+          App preferences, blocklists, voice recordings, check-in photos, habit or celibacy logs, and the local filtered notification digest are stored in Android&rsquo;s sandboxed local application storage, isolated from other apps under standard OS protections. Where standard Android device backup is enabled in your operating system settings, certain local app configuration data is governed by Android&rsquo;s backup mechanism and our backup exclusion rules rather than being uploaded to BRACL&rsquo;s servers.
+        </p>
+        <p>
+          Network communications used for optional account sign-in and subscription verification are encrypted in transit using HTTPS/TLS. We apply administrative and technical safeguards intended to protect account records against unauthorized access, alteration, or disclosure. However, no internet transmission or electronic storage system can be guaranteed to be completely immune to risk.
         </p>
         <p>
           Because our authentication and cloud infrastructure providers may operate servers across multiple jurisdictions, limited account data submitted when you sign in may be processed outside your country of residence, subject to applicable data-protection safeguards.
@@ -646,9 +639,14 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Accessibility, Notification &amp; URL Checks</strong></td>
+                <td><strong>Accessibility &amp; URL Checks</strong></td>
                 <td>Device memory only</td>
                 <td>Ephemeral &mdash; discarded immediately after real-time evaluation; not retained.</td>
+              </tr>
+              <tr>
+                <td><strong>Filtered Notification Digest</strong></td>
+                <td>Device sandboxed storage</td>
+                <td>Up to the 200 most recent filtered notifications kept locally until replaced by newer entries, cleared in Filter Notification, app storage is cleared, or BRACL is uninstalled.</td>
               </tr>
               <tr>
                 <td><strong>Local Logs, Blocklists, Voice Clips &amp; Check-In Photos</strong></td>
@@ -680,12 +678,12 @@
 
         <h3>8.1 Revoking Android Permissions</h3>
         <p>
-          You can disable Accessibility, Notification Access, Usage Access, Microphone, Camera, or Notification permissions at any time via <em>Android Settings &rarr; Apps &rarr; BRACL &rarr; Permissions</em> (or <em>Settings &rarr; Accessibility</em> for the <code>AccessibilityService API</code>).
+          You can disable Accessibility, Notification Access, Usage Access, Microphone, or Notification permissions at any time via <em>Android Settings &rarr; Apps &rarr; BRACL &rarr; Permissions</em> (or <em>Settings &rarr; Accessibility</em> for the <code>AccessibilityService API</code> and <em>Special app access &rarr; Notification access</em> for <code>NotificationListenerService</code>; exact menu names vary by device manufacturer).
         </p>
 
         <h3>8.2 Deleting Local App Data</h3>
         <p>
-          Clearing BRACL&rsquo;s storage in Android Settings or uninstalling BRACL permanently deletes all locally stored streaks, routines, blocklists, recorded voice reminders, and check-in photos from your device.
+          Clearing BRACL&rsquo;s storage in Android Settings or uninstalling BRACL permanently deletes all locally stored streaks, routines, blocklists, recorded voice reminders, check-in photos, and filtered notification history from your device.
         </p>
 
         <h3>8.3 Account &amp; Associated Data Deletion</h3>
@@ -727,7 +725,7 @@
       </section>
 
       <section id="changes">
-        <h2>10. Changes to This Privacy Policy</h2>
+        <h2>10. Changes to This Policy</h2>
         <p>
           We may update this Privacy Policy from time to time to reflect new features, operational practices, or changes in applicable law and Google Play policies. Any updates will be published at <a href="https://bracl.in/privacy">https://bracl.in/privacy</a> with a revised Effective Date and Last Updated date. For material changes affecting how personal data is collected or used, we will provide notice through the app or other reasonable means before the changes take effect where required.
         </p>

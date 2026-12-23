@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — BRACL</title>
   <meta name="description" content="Official Privacy Policy and Android Permissions Disclosure for the BRACL mobile application (package: in.bracl) and https://bracl.in." />
-  <meta name="color-scheme" content="dark" />
   <style>
     :root {
       --bg: #070708;
@@ -19,7 +18,7 @@
       --accent: #ffffff;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -27,15 +26,20 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: #070708;
+      color: #f4f4f6;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #070708;
       background-color: var(--bg);
+      color: #f4f4f6;
       color: var(--text);
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      min-height: 100vh;
     }
 
     .container {
@@ -49,7 +53,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 26px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       margin-bottom: 44px;
     }
 
@@ -57,7 +61,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.4px;
-      color: var(--text);
+      color: #f4f4f6;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -68,12 +72,12 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #ffffff;
       display: inline-block;
     }
 
     nav a.back-link {
-      color: var(--muted);
+      color: #a1a1aa;
       text-decoration: none;
       font-size: 0.9rem;
       transition: color 0.15s ease;
@@ -81,7 +85,7 @@
 
     nav a.back-link:hover,
     nav a.back-link:focus-visible {
-      color: var(--text);
+      color: #f4f4f6;
     }
 
     header.doc-header {
@@ -93,7 +97,7 @@
       font-weight: 700;
       letter-spacing: -1px;
       line-height: 1.15;
-      color: var(--accent);
+      color: #ffffff;
       margin-bottom: 14px;
     }
 
@@ -102,28 +106,28 @@
       flex-wrap: wrap;
       gap: 8px 20px;
       font-size: 0.87rem;
-      color: var(--muted);
+      color: #a1a1aa;
       margin-bottom: 24px;
     }
 
     .meta-grid span strong {
-      color: var(--text);
+      color: #f4f4f6;
       font-weight: 600;
     }
 
     .summary-card,
     .highlight-box,
     .toc-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 14px;
       padding: 22px 24px;
       margin: 24px 0;
     }
 
     .highlight-box {
-      border-color: var(--border-strong);
-      background: var(--surface-elevated);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: #16161b;
     }
 
     .summary-title,
@@ -132,7 +136,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #ffffff;
       margin-bottom: 12px;
     }
 
@@ -146,14 +150,14 @@
 
     .summary-list li {
       font-size: 0.9rem;
-      color: var(--muted);
+      color: #a1a1aa;
       margin: 0;
       line-height: 1.5;
     }
 
     .summary-list li strong {
       display: block;
-      color: var(--text);
+      color: #f4f4f6;
       margin-bottom: 2px;
     }
 
@@ -171,13 +175,13 @@
     }
 
     .toc-list a {
-      color: var(--muted);
+      color: #a1a1aa;
       text-decoration: none;
     }
 
     .toc-list a:hover,
     .toc-list a:focus-visible {
-      color: var(--accent);
+      color: #ffffff;
       text-decoration: underline;
     }
 
@@ -189,29 +193,29 @@
     h2 {
       font-size: 1.32rem;
       font-weight: 650;
-      color: var(--accent);
+      color: #ffffff;
       margin-bottom: 14px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       letter-spacing: -0.3px;
     }
 
     h3 {
       font-size: 1.03rem;
       font-weight: 600;
-      color: var(--text);
+      color: #f4f4f6;
       margin-top: 22px;
       margin-bottom: 8px;
     }
 
     .highlight-box h3:first-child {
       margin-top: 0;
-      color: var(--accent);
+      color: #ffffff;
       font-size: 1.08rem;
     }
 
     p {
-      color: var(--muted);
+      color: #a1a1aa;
       margin-bottom: 14px;
       font-size: 0.96rem;
     }
@@ -219,7 +223,7 @@
     ul,
     ol {
       margin: 0 0 18px 22px;
-      color: var(--muted);
+      color: #a1a1aa;
       font-size: 0.96rem;
     }
 
@@ -228,7 +232,7 @@
     }
 
     li strong {
-      color: var(--text);
+      color: #f4f4f6;
     }
 
     .highlight-box p:last-child,
@@ -239,7 +243,7 @@
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85em;
-      color: var(--text);
+      color: #f4f4f6;
       background: rgba(255, 255, 255, 0.07);
       padding: 2px 6px;
       border-radius: 5px;
@@ -250,9 +254,9 @@
       width: 100%;
       overflow-x: auto;
       margin: 18px 0 22px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 12px;
-      background: var(--surface);
+      background: #111114;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -268,13 +272,13 @@
     td {
       padding: 13px 16px;
       vertical-align: top;
-      border-bottom: 1px solid var(--border);
-      color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      color: #a1a1aa;
       line-height: 1.55;
     }
 
     th {
-      color: var(--text);
+      color: #f4f4f6;
       font-weight: 600;
       font-size: 0.82rem;
       text-transform: uppercase;
@@ -287,7 +291,7 @@
     }
 
     td strong {
-      color: var(--text);
+      color: #f4f4f6;
     }
 
     td code {
@@ -296,19 +300,19 @@
     }
 
     a {
-      color: var(--accent);
+      color: #ffffff;
       text-underline-offset: 3px;
     }
 
     a:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid #ffffff;
       outline-offset: 2px;
       border-radius: 3px;
     }
 
     .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 14px;
       padding: 20px 24px;
       margin-top: 14px;
@@ -323,4 +327,435 @@
     }
 
     footer {
-      border-
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      margin-top: 56px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #71717a;
+    }
+
+    footer a {
+      color: #a1a1aa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #f4f4f6;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px 56px;
+      }
+
+      nav {
+        padding: 20px 0;
+        margin-bottom: 32px;
+      }
+
+      .summary-card,
+      .highlight-box,
+      .toc-box,
+      .contact-card {
+        padding: 18px 18px;
+      }
+
+      th,
+      td {
+        padding: 11px 12px;
+      }
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        color: #111111;
+      }
+
+      nav,
+      .toc-box {
+        display: none;
+      }
+
+      h1, h2, h3, strong, th, a {
+        color: #111111;
+      }
+
+      p, li, td, .meta-grid, footer {
+        color: #333333;
+      }
+
+      .summary-card,
+      .highlight-box,
+      .table-wrap,
+      .contact-card {
+        background: #ffffff;
+        border-color: #cccccc;
+      }
+
+      code {
+        background: #f2f2f2;
+        color: #111111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav aria-label="Primary navigation">
+      <a href="/" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        BRACL
+      </a>
+      <a href="/" class="back-link">&larr; Back to Home</a>
+    </nav>
+
+    <main>
+      <header class="doc-header">
+        <h1>Privacy Policy</h1>
+        <div class="meta-grid">
+          <span><strong>Effective Date:</strong> December 23, 2026</span>
+          <span><strong>Last Updated:</strong> December 23, 2026</span>
+          <span><strong>Application:</strong> BRACL (<code>in.bracl</code>)</span>
+          <span><strong>Website:</strong> <a href="https://bracl.in">https://bracl.in</a></span>
+        </div>
+
+        <p>
+          BRACL (&ldquo;BRACL,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) operates the <strong>BRACL</strong> Android mobile application (package name: <code>in.bracl</code>) and the website <a href="https://bracl.in">https://bracl.in</a>. BRACL is a minimal Android home launcher, digital wellbeing, and self-discipline companion designed to help you reduce screen time, block short-form video feeds and distracting or explicit websites, filter non-essential notifications, and track personal focus, routine, and celibacy goals.
+        </p>
+        <p>
+          This Privacy Policy explains what information we access, collect, use, store, share, and delete when you use BRACL or visit our website, including our prominent disclosure for sensitive Android permissions and the <code>AccessibilityService API</code>.
+        </p>
+      </header>
+
+      <div class="summary-card" aria-label="Privacy policy summary">
+        <div class="summary-title">Key Privacy Commitments</div>
+        <ul class="summary-list">
+          <li>
+            <strong>No Sale of Personal Data</strong>
+            We do not sell, rent, or trade your personal information, browsing activity, installed app list, or habit records.
+          </li>
+          <li>
+            <strong>On-Device Core Processing</strong>
+            Real-time Accessibility, Notification Access, and Usage Access checks run locally on your phone and are not uploaded.
+          </li>
+          <li>
+            <strong>Optional Sensitive Permissions</strong>
+            You may decline the <code>AccessibilityService API</code> and still use BRACL as a minimal launcher and habit tracker.
+          </li>
+          <li>
+            <strong>Clear Control &amp; Deletion</strong>
+            Revoke any permission in Android Settings or request permanent account deletion via app settings, web, or email.
+          </li>
+        </ul>
+      </div>
+
+      <div class="toc-box" aria-label="Table of contents">
+        <div class="toc-title">Contents</div>
+        <ol class="toc-list">
+          <li><a href="#scope">1. Scope &amp; Eligibility</a></li>
+          <li><a href="#information">2. Information We Collect &amp; Process</a></li>
+          <li><a href="#accessibility">3. AccessibilityService API Disclosure</a></li>
+          <li><a href="#permissions">4. Other Android Permissions</a></li>
+          <li><a href="#sharing">5. Service Providers &amp; Data Sharing</a></li>
+          <li><a href="#security">6. Storage, Security &amp; Transfers</a></li>
+          <li><a href="#retention">7. Data Retention Schedule</a></li>
+          <li><a href="#rights">8. Your Rights &amp; Data Deletion</a></li>
+          <li><a href="#children">9. Children&rsquo;s Privacy</a></li>
+          <li><a href="#changes">10. Changes to This Policy</a></li>
+          <li><a href="#contact">11. Contact &amp; Grievance Information</a></li>
+        </ol>
+      </div>
+
+      <section id="scope">
+        <h2>1. Scope &amp; Applicability</h2>
+        <p>
+          This Privacy Policy applies to your use of the BRACL Android application (<code>in.bracl</code>), related services, and <a href="https://bracl.in">https://bracl.in</a>. It does not apply to third-party applications, websites, or app stores (such as Google Play) that you access independently from your device; those services are governed by their own privacy policies.
+        </p>
+        <p>
+          By installing or using BRACL, you acknowledge the data practices described in this Policy. Where required by applicable law, we rely on your explicit consent before processing optional data or enabling sensitive Android system permissions.
+        </p>
+      </section>
+
+      <section id="information">
+        <h2>2. Information We Collect &amp; Process</h2>
+
+        <h3>2.1 Account &amp; Subscription Information (Optional)</h3>
+        <p>
+          If you choose to create an account, sign in, or purchase an upgrade in BRACL, we process limited account data&mdash;such as your name, email address, unique account identifier, and subscription or entitlement status&mdash;solely to authenticate your account, manage access, restore purchases, and provide customer support. Payment card and financial instrument details are processed directly by Google Play Billing and are not stored on BRACL&rsquo;s servers.
+        </p>
+
+        <h3>2.2 On-Device Focus, Habit &amp; Media Records</h3>
+        <p>
+          Personal wellbeing content you create inside BRACL&mdash;including focus session timers, streaks, celibacy progress, daily tasks, workout logs, affirmations, custom blocklists, app-limit schedules, daily check-in photos, and recorded voice reminder clips&mdash;is stored locally in your device&rsquo;s sandboxed application storage. These records are not shared publicly, sold, or uploaded for advertising or profiling.
+        </p>
+
+        <h3>2.3 Technical &amp; Connectivity Metadata</h3>
+        <p>
+          When the app connects to verify your account or subscription status, standard internet protocol metadata (such as network connectivity state and encrypted request headers) is handled ephemerally to complete the request and protect service security.
+        </p>
+
+        <h3>2.4 Information BRACL Does Not Collect</h3>
+        <p>
+          BRACL does not collect or harvest your contact list, SMS or MMS messages, call history, call audio recordings, precise GPS location, passwords, one-time verification codes (OTPs), typed text, or payment card numbers.
+        </p>
+      </section>
+
+      <section id="accessibility">
+        <h2>3. Prominent Disclosure: Android AccessibilityService API</h2>
+        <p>
+          <em>Note:</em> In addition to this Privacy Policy, BRACL presents a dedicated, standalone in-app prominent disclosure screen requiring your affirmative consent (<strong>Agree &amp; Continue</strong> or <strong>Decline</strong>) before directing you to Android Accessibility Settings or enabling any Accessibility-dependent feature.
+        </p>
+
+        <div class="highlight-box">
+          <h3>How BRACL Uses the AccessibilityService API</h3>
+          <p>
+            BRACL uses Android&rsquo;s optional <code>AccessibilityService API</code> exclusively to provide four user-activated digital wellbeing and convenience features. BRACL is <strong>not</strong> designed as an assistive tool for people with disabilities and does <strong>not</strong> declare the <code>isAccessibilityTool</code> designation.
+          </p>
+
+          <ul>
+            <li>
+              <strong>No Scroll (Short-Form Video Blocking):</strong> When enabled, evaluates on-screen interface layout cues within supported apps (such as Instagram Reels and YouTube Shorts, or other supported feeds listed in the app) in real time solely to identify short-form video feeds and navigate back or display a clearly labeled BRACL focus block screen.
+            </li>
+            <li>
+              <strong>Block Websites (Including Explicit-Content Filtering):</strong> When website blocking or optional explicit-content (18+) filtering is enabled, reads the web address shown in your active browser&rsquo;s address bar in real time to compare it against your configured restriction rules and optional explicit-site filters. Upon a match, BRACL navigates away or displays a BRACL block screen.
+            </li>
+            <li>
+              <strong>Voice Reminder &amp; App Limits (Real-Time Launch Detection):</strong> Identifies the foreground application as it opens so your configured voice reminder plays or your daily time-limit screen appears immediately. Because standard polling via <code>UsageStatsManager</code> introduces delays, the <code>AccessibilityService API</code> is used to deliver real-time interruption precisely when a selected app launches.
+            </li>
+            <li>
+              <strong>Double Tap to Lock:</strong> When enabled, invokes Android&rsquo;s built-in screen-lock action when you double-tap the BRACL home screen as a convenience alternative to the physical power button. No screen content is inspected or read for this feature.
+            </li>
+          </ul>
+
+          <h3>Data Handling &amp; Policy Safeguards</h3>
+          <ul>
+            <li><strong>Ephemeral, On-Device Processing:</strong> Data accessed via the <code>AccessibilityService API</code> is evaluated solely in device memory at the moment needed for an enabled feature and is not retained.</li>
+            <li><strong>No Collection, Storage, or Sharing:</strong> BRACL does not collect, store, upload, sell, or share screen content, browsing history, app activity, or personal data obtained through this API, and does not use it for advertising, tracking, or analytics.</li>
+            <li><strong>Strict Prohibited-Use Commitments:</strong> BRACL does not read private messages, emails, passwords, verification codes, payment details, or typed text. It does not record remote call audio; does not change device or user settings without your permission; does not prevent you from disabling or uninstalling BRACL or any other app or service; does not bypass Android privacy controls or notifications; and does not alter the user interface deceptively.</li>
+            <li><strong>Optionality &amp; Revocation:</strong> Enabling the <code>AccessibilityService API</code> is entirely optional. If you tap <strong>Decline</strong> or turn it off, BRACL continues working as a minimal launcher, routine manager, and habit tracker, with only the four features above inactive. You may disable this permission anytime in <em>Android Settings &rarr; Accessibility &rarr; Installed apps &rarr; BRACL</em> (exact menu labels may vary by device manufacturer).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="permissions">
+        <h2>4. Other Android Permissions &amp; Device Access</h2>
+        <p>
+          Where narrower Android APIs are available for specific functions, BRACL uses those APIs instead of the <code>AccessibilityService API</code>. All sensitive permissions listed below remain optional where Android allows user choice and are processed locally on your device unless otherwise stated.
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Android permissions summary" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission / API</th>
+                <th>Purpose &amp; Trigger</th>
+                <th>Data Scope &amp; Processing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Notification Access</strong><br /><code>NotificationListenerService</code></td>
+                <td>Powers <strong>Filter Notifications</strong> to silence, hide, or filter non-essential alerts according to rules you configure.</td>
+                <td>Notification metadata/content evaluated strictly on-device in real time; never collected, uploaded, or shared.</td>
+              </tr>
+              <tr>
+                <td><strong>Usage Access</strong><br /><code>PACKAGE_USAGE_STATS</code></td>
+                <td>Calculates screen time, phone unlock counts, and per-app usage insights, and supports <strong>App Limits</strong>.</td>
+                <td>Device usage statistics stay locally on your phone; not transmitted off-device or used for ads.</td>
+              </tr>
+              <tr>
+                <td><strong>Installed Apps List</strong><br /><code>QUERY_ALL_PACKAGES</code> &amp; <code>REQUEST_DELETE_PACKAGES</code></td>
+                <td>Core launcher functionality: displays, searches, organizes, launches, and lets you select installed apps for limits, reminders, notification filtering, or user-initiated uninstall.</td>
+                <td>Read strictly on-device; your installed app list is not uploaded, sold, or shared for advertising or analytics.</td>
+              </tr>
+              <tr>
+                <td><strong>Microphone</strong><br /><code>RECORD_AUDIO</code></td>
+                <td>Requested just-in-time only when you tap to record custom prompts inside <strong>Voice Reminder &amp; App Limits</strong>.</td>
+                <td>Audio clips are stored locally inside sandboxed app storage. Never used in the background or for call recording.</td>
+              </tr>
+              <tr>
+                <td><strong>Camera</strong><br /><code>CAMERA</code></td>
+                <td>Requested only when you choose to take an optional daily check-in photo inside the app.</td>
+                <td>Photos remain strictly in local device storage and are not uploaded, shared publicly, or sold.</td>
+              </tr>
+              <tr>
+                <td><strong>Notifications &amp; Boot</strong><br /><code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code></td>
+                <td>Delivers scheduled task reminders and focus timers, and restores active limits and blocking rules after device restart.</td>
+                <td>Local scheduling and notifications only; no personal profile data is required.</td>
+              </tr>
+              <tr>
+                <td><strong>Battery Settings (Optional)</strong></td>
+                <td>Opens Android&rsquo;s Battery Optimization settings screen if you choose to prevent background stops of active timers or focus rules.</td>
+                <td>User-controlled OS setting; no personal data is accessed or collected.</td>
+              </tr>
+              <tr>
+                <td><strong>Network Access</strong><br /><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code></td>
+                <td>Supports optional account sign-in, profile sync, and subscription/upgrade verification.</td>
+                <td>Encrypted HTTPS/TLS communication limited to account and entitlement requests.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sharing">
+        <h2>5. Service Providers &amp; Data Sharing</h2>
+        <p>
+          We do <strong>not</strong> sell, lease, or disclose your personal data to advertisers, data brokers, or unrelated third parties. Data accessed through the <code>AccessibilityService API</code>, <code>NotificationListenerService</code>, or <code>PACKAGE_USAGE_STATS</code> is never shared with any third party.
+        </p>
+        <p>
+          We may share limited information strictly in the following narrow circumstances:
+        </p>
+        <ul>
+          <li><strong>Infrastructure &amp; Platform Providers:</strong> If you sign in or purchase an upgrade, limited account identifiers, email addresses, or subscription verification tokens may be processed by trusted service providers acting on our behalf (such as authentication, cloud hosting, and Google Play Billing services) solely to operate those features under encrypted connections and confidentiality obligations.</li>
+          <li><strong>Legal Requirements &amp; Safety:</strong> We may disclose limited account information if required by applicable law, valid subpoena, court order, or governmental request, or when necessary to protect against fraud, abuse, or imminent harm.</li>
+          <li><strong>Business Transfers:</strong> If BRACL undergoes a merger, acquisition, or asset sale, any transferred account information would remain subject to this Privacy Policy unless you are notified otherwise.</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>6. Data Storage, Security &amp; International Transfers</h2>
+        <p>
+          App preferences, blocklists, voice recordings, check-in photos, and habit or celibacy logs are stored in Android&rsquo;s sandboxed local application storage, isolated from other apps under normal OS protections. Network communications used for optional account sign-in and subscription verification are encrypted in transit using HTTPS/TLS. We apply administrative and technical safeguards intended to protect account records against unauthorized access, alteration, or disclosure. However, no internet transmission or electronic storage system can be guaranteed to be completely immune to risk.
+        </p>
+        <p>
+          Because our authentication and cloud infrastructure providers may operate servers across multiple jurisdictions, limited account data submitted when you sign in may be processed outside your country of residence, subject to applicable data-protection safeguards.
+        </p>
+      </section>
+
+      <section id="retention">
+        <h2>7. Data Retention Schedule</h2>
+        <p>
+          We retain data only for as long as necessary to fulfill the purposes outlined in this Policy or comply with legal obligations:
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Data retention schedule" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Category</th>
+                <th>Where Stored</th>
+                <th>Retention Period</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Accessibility, Notification &amp; URL Checks</strong></td>
+                <td>Device memory only</td>
+                <td>Ephemeral &mdash; discarded immediately after real-time evaluation; not retained.</td>
+              </tr>
+              <tr>
+                <td><strong>Local Logs, Blocklists, Voice Clips &amp; Check-In Photos</strong></td>
+                <td>Device sandboxed storage</td>
+                <td>Until you delete them inside BRACL, clear app storage, or uninstall the app.</td>
+              </tr>
+              <tr>
+                <td><strong>Account Profile &amp; Sign-In Data (Optional)</strong></td>
+                <td>Encrypted service database</td>
+                <td>While your account remains active; permanently deleted within 7 business days of a verified deletion request.</td>
+              </tr>
+              <tr>
+                <td><strong>Subscription &amp; Billing Records</strong></td>
+                <td>Google Play Billing / accounting records</td>
+                <td>Retained only as long as required for tax, accounting, fraud prevention, or legal compliance.</td>
+              </tr>
+              <tr>
+                <td><strong>Support &amp; Privacy Emails</strong></td>
+                <td>Support mailbox</td>
+                <td>Retained only as long as needed to resolve your inquiry or satisfy legal/audit obligations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rights">
+        <h2>8. Your Privacy Rights, Controls &amp; Data Deletion</h2>
+
+        <h3>8.1 Revoking Android Permissions</h3>
+        <p>
+          You can disable Accessibility, Notification Access, Usage Access, Microphone, Camera, or Notification permissions at any time via <em>Android Settings &rarr; Apps &rarr; BRACL &rarr; Permissions</em> (or <em>Settings &rarr; Accessibility</em> for the <code>AccessibilityService API</code>).
+        </p>
+
+        <h3>8.2 Deleting Local App Data</h3>
+        <p>
+          Clearing BRACL&rsquo;s storage in Android Settings or uninstalling BRACL permanently deletes all locally stored streaks, routines, blocklists, recorded voice reminders, and check-in photos from your device.
+        </p>
+
+        <h3>8.3 Account &amp; Associated Data Deletion</h3>
+        <p>
+          If you created an account in BRACL, you may permanently delete your account and associated profile records using any of the following methods:
+        </p>
+        <ul>
+          <li><strong>In-App Request:</strong> Open BRACL Settings and select the account deletion option.</li>
+          <li><strong>Web Deletion Request (No Reinstall Required):</strong> Visit <a href="https://bracl.in/delete-account">https://bracl.in/delete-account</a> to submit a deletion request online.</li>
+          <li><strong>Email Request:</strong> Email <a href="mailto:support@bracl.in">support@bracl.in</a> from your registered email address with the subject line <em>&ldquo;Account Deletion Request.&rdquo;</em></li>
+        </ul>
+        <p>
+          After verifying ownership of the account, we permanently delete your profile and associated synced records within <strong>7 business days</strong>. Only minimal transaction or compliance logs strictly required by tax or legal obligations (if any) are retained.
+        </p>
+
+        <h3>8.4 Regional Privacy Rights</h3>
+        <p>
+          Depending on your jurisdiction&mdash;including the European Economic Area and United Kingdom (GDPR / UK GDPR), California (CCPA / CPRA), and India (Digital Personal Data Protection Act, 2023)&mdash;you may have the right to:
+        </p>
+        <ul>
+          <li>Request confirmation of and access to the personal data we hold about you;</li>
+          <li>Request correction of inaccurate or incomplete personal data;</li>
+          <li>Request erasure or deletion of your personal data;</li>
+          <li>Withdraw consent at any time (without affecting the lawfulness of processing performed prior to withdrawal);</li>
+          <li>Request data portability or object to/restrict certain processing where applicable by law;</li>
+          <li>Be free from discrimination for exercising your privacy rights; and</li>
+          <li>Lodge a complaint or grievance with us or with your applicable data protection supervisory authority.</li>
+        </ul>
+        <p>
+          To exercise any of these rights, contact us using the details in <a href="#contact">Section 11</a>.
+        </p>
+      </section>
+
+      <section id="children">
+        <h2>9. Children&rsquo;s Privacy</h2>
+        <p>
+          BRACL is not directed to children under the age of 13 (or the higher minimum age of digital consent applicable in your jurisdiction, such as 16 in parts of the EEA or 18 without verifiable parental consent under applicable Indian law). We do not knowingly collect personal information from children. If you believe a child has provided us with personal account information, please contact <a href="mailto:support@bracl.in">support@bracl.in</a> so we can promptly verify and delete it.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2>10. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect new features, operational practices, or changes in applicable law and Google Play policies. Any updates will be published at <a href="https://bracl.in/privacy">https://bracl.in/privacy</a> with a revised Effective Date and Last Updated date. For material changes affecting how personal data is collected or used, we will provide notice through the app or other reasonable means before the changes take effect where required.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>11. Contact &amp; Grievance Information</h2>
+        <p>
+          For questions about this Privacy Policy, Android permission disclosures, privacy rights requests, or grievances regarding data handling, please reach out directly:
+        </p>
+        <div class="contact-card">
+          <p><strong>Data Controller / Application:</strong> BRACL (<code>in.bracl</code>)</p>
+          <p><strong>Privacy &amp; Grievance Email:</strong> <a href="mailto:support@bracl.in">support@bracl.in</a></p>
+          <p><strong>Website:</strong> <a href="https://bracl.in">https://bracl.in</a></p>
+          <p><strong>Policy URL:</strong> <a href="https://bracl.in/privacy">https://bracl.in/privacy</a></p>
+          <p><strong>Response Target:</strong> We aim to acknowledge privacy inquiries within 48 hours and resolve verified requests within 7 business days (or sooner if required by applicable law).</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 BRACL. All rights reserved.</span>
+      <span>
+        <a href="/">Home</a> &middot;
+        <a href="/delete-account">Account Deletion</a> &middot;
+        <a href="mailto:support@bracl.in">support@bracl.in</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

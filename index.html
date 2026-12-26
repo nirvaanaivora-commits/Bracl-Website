@@ -4,35 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bracl — Minimal Android Launcher &amp; Focus Engine</title>
-  <meta name="description" content="A fast, distraction-free text-first launcher for Android to reclaim focus, track habits, and block impulsive screen time." />
+  <meta name="description" content="A fast, distraction-free text-first launcher for Android to reclaim focus, track habits, and block impulsive screen time. Now live on Google Play." />
   <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2" />
 
-  <!-- Typography: Inter -->
+  <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ============================================================
-       DESIGN TOKENS & RESET
+       1. DESIGN TOKENS & RESET
        ============================================================ */
     :root {
       --bg: #000000;
-      --surface: #0a0a0c;
-      --surface-2: #111114;
-      --surface-glass: rgba(10, 10, 12, 0.72);
+      --surface: #0a0a0d;
+      --surface-2: #111116;
+      --surface-glass: rgba(14, 14, 18, 0.72);
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f4f4f6;
-      --muted: #8e8e9c;
-      --muted-dim: #636370;
+      --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #9494a3;
+      --muted-dim: #666675;
       --accent: #ffffff;
       --amber: #FF6B00;
       --green: #4ade80;
       --danger: #ef4444;
       --radius-sm: 10px;
       --radius-md: 16px;
-      --radius-lg: 22px;
+      --radius-lg: 24px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -50,7 +53,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -60,13 +63,12 @@
     }
 
     ::selection {
-      background: rgba(255, 107, 0, 0.3);
+      background: rgba(255, 107, 0, 0.32);
       color: #ffffff;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
 
     button {
       font-family: inherit;
@@ -76,13 +78,10 @@
       cursor: pointer;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     /* ============================================================
-       GLOBAL AMBIENT LAYERS
+       2. GLOBAL AMBIENT BACKDROP & SCROLL HAIRLINE
        ============================================================ */
     #scroll-progress {
       position: fixed;
@@ -93,7 +92,7 @@
       background: linear-gradient(90deg, var(--amber) 0%, #ffb37a 55%, #ffffff 100%);
       z-index: 200;
       pointer-events: none;
-      box-shadow: 0 0 10px rgba(255, 107, 0, 0.55);
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.6);
     }
 
     #ambient-bg {
@@ -117,12 +116,12 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 32px 32px, 128px 128px, 128px 128px;
-      mask-image: radial-gradient(ellipse 72% 65% at 50% 24%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse 72% 65% at 50% 24%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
+        radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 28px 28px, 112px 112px, 112px 112px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 22%, #000 0%, rgba(0,0,0,0.45) 46%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 22%, #000 0%, rgba(0,0,0,0.45) 46%, transparent 78%);
       opacity: 0.72;
     }
 
@@ -133,7 +132,7 @@
       height: 100%;
       z-index: 150;
       pointer-events: none;
-      opacity: 0.028;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -153,26 +152,26 @@
     }
 
     /* ============================================================
-       STICKY FROSTED-GLASS NAVIGATION
+       3. STICKY FROSTED-GLASS NAVIGATION
        ============================================================ */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 80;
       border-bottom: 1px solid transparent;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
+      background: transparent;
+      transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
     }
 
     .navbar.scrolled {
-      background: rgba(5, 5, 7, 0.8);
+      background: rgba(8, 8, 11, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom-color: var(--border);
     }
 
     .nav-inner {
-      height: 68px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -183,34 +182,22 @@
       display: inline-flex;
       align-items: center;
       gap: 11px;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.04em;
       color: var(--text);
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #141416;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    .brand-svg-wrap {
+      display: inline-flex;
+      transition: transform 0.25s var(--ease-out);
     }
-
-    .brand-btn:hover .brand-mark {
-      border-color: rgba(255, 255, 255, 0.32);
-      transform: translateY(-1px);
-    }
+    .brand-btn:hover .brand-svg-wrap { transform: translateY(-1px); }
 
     .nav-desktop {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-link {
@@ -219,23 +206,28 @@
       color: var(--muted);
       transition: color 0.2s ease;
     }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
 
-    .nav-link:hover, .nav-link.active {
-      color: var(--text);
-    }
-
-    .nav-dl-btn {
-      padding: 8px 16px;
+    .nav-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: var(--accent);
+      background: #ffffff;
       color: #000000;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      letter-spacing: -0.01em;
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.14);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .nav-dl-btn:hover { background: #e4e4e7; }
-    .nav-dl-btn:active { transform: scale(0.97); }
+    .nav-play-btn:hover {
+      background: #f0f0f3;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+    .nav-play-btn:active { transform: scale(0.97); }
 
     .hamburger {
       display: none;
@@ -248,141 +240,167 @@
       color: var(--muted);
       transition: color 0.2s ease, border-color 0.2s ease;
     }
-
-    .hamburger:hover {
-      color: var(--text);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
+    .hamburger:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
 
     .mobile-menu {
       display: none;
       border-top: 1px solid var(--border);
-      background: rgba(5, 5, 7, 0.96);
+      background: rgba(6, 6, 9, 0.96);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      padding: 16px 24px 22px;
+      padding: 16px 24px 24px;
       flex-direction: column;
       gap: 6px;
     }
-
     .mobile-menu.open {
       display: flex;
-      animation: slideDown 0.25s var(--ease-out);
+      animation: slideDown 0.24s var(--ease-out);
     }
-
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     .mobile-menu .nav-link {
       text-align: left;
       padding: 10px 4px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     /* ============================================================
-       SPA PAGE VIEWS
+       4. SPA PAGE VIEWS
        ============================================================ */
     .page-view {
       display: none;
       opacity: 0;
       flex: 1;
     }
-
     .page-view.active {
       display: block;
-      animation: viewIn 0.36s var(--ease-out) forwards;
+      animation: viewIn 0.34s var(--ease-out) forwards;
     }
-
     @keyframes viewIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ============================================================
-       BUTTONS & SHIMMER
+       5. OFFICIAL-STYLE GOOGLE PLAY & GLASS CTA BUTTONS
        ============================================================ */
-    .btn-primary {
+    .btn-play-store {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 26px;
-      border-radius: 999px;
+      gap: 12px;
+      padding: 11px 22px 11px 18px;
+      border-radius: 14px;
       background: #ffffff;
       color: #000000;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s var(--ease-out), box-shadow 0.25s ease, background-color 0.2s ease;
+      box-shadow: 0 10px 32px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.25s ease, background-color 0.2s ease;
     }
-
-    .btn-primary::after {
+    .btn-play-store::after {
       content: "";
       position: absolute;
       top: 0;
-      left: -120%;
+      left: -125%;
       width: 65%;
       height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
-      transform: skewX(-20deg);
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+      transform: skewX(-22deg);
       transition: left 0.65s var(--ease-out);
       pointer-events: none;
     }
-
-    .btn-primary:hover::after { left: 160%; }
-    .btn-primary:hover {
-      background: #f4f4f5;
-      box-shadow: 0 12px 34px rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
+    .btn-play-store:hover::after { left: 165%; }
+    .btn-play-store:hover {
+      background: #f5f5f7;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(255, 255, 255, 0.24), 0 0 28px rgba(255, 107, 0, 0.18);
     }
-    .btn-primary:active { transform: scale(0.97); }
+    .btn-play-store:active { transform: scale(0.98); }
 
-    .btn-secondary {
+    .play-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.05;
+      text-align: left;
+    }
+    .play-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3f3f46;
+      margin-bottom: 2px;
+    }
+    .play-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #000000;
+    }
+
+    .btn-apk-glass {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 14px 22px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
+      gap: 9px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(18, 18, 24, 0.68);
       border: 1px solid var(--border-strong);
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      backdrop-filter: blur(10px);
-      cursor: default;
-      user-select: none;
+      box-shadow: var(--specular-top);
+      color: #e4e4e7;
+      font-size: 0.88rem;
+      font-weight: 600;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-out);
     }
+    .btn-apk-glass:hover {
+      background: rgba(28, 28, 36, 0.85);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .btn-apk-glass:active { transform: scale(0.98); }
 
     /* ============================================================
-       HERO SECTION
+       6. HERO SECTION & TRUST STRIP
        ============================================================ */
     .hero {
-      padding: 52px 0 88px;
+      padding: 46px 0 64px;
       display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 44px;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 40px;
       align-items: center;
     }
 
-    .status-badge {
+    .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 9px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 107, 0, 0.06);
-      border: 1px solid rgba(255, 107, 0, 0.22);
+      background: rgba(74, 222, 128, 0.07);
+      border: 1px solid rgba(74, 222, 128, 0.26);
       font-size: 0.78rem;
       font-weight: 600;
-      color: #ff9a52;
-      margin-bottom: 26px;
+      color: #bbf7d0;
+      margin-bottom: 24px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
     }
+    .live-badge:hover {
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 0 22px rgba(74, 222, 128, 0.18);
+      transform: translateY(-1px);
+    }
+    .live-badge-arrow {
+      font-size: 0.82rem;
+      color: var(--green);
+      transition: transform 0.2s ease;
+    }
+    .live-badge:hover .live-badge-arrow { transform: translate(2px, -2px); }
 
     .pulse-dot {
       position: relative;
@@ -390,9 +408,8 @@
       height: 7px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      box-shadow: 0 0 9px var(--green);
     }
-
     .pulse-dot::after {
       content: "";
       position: absolute;
@@ -401,24 +418,23 @@
       border: 1.5px solid var(--green);
       animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
-
     @keyframes ping {
-      75%, 100% { transform: scale(2); opacity: 0; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 5.8vw, 4.75rem);
+      font-size: clamp(3rem, 6vw, 4.75rem);
       font-weight: 800;
       letter-spacing: -0.045em;
       line-height: 1.02;
       margin-bottom: 22px;
-      background: linear-gradient(180deg, #ffffff 12%, #9a9aa6 100%);
+      background: linear-gradient(180deg, #ffffff 10%, #9ca3af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-sub {
-      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
       color: var(--muted);
       max-width: 470px;
       line-height: 1.7;
@@ -437,32 +453,42 @@
       margin-top: 14px;
       font-size: 0.84rem;
       color: var(--green);
-      line-height: 1.5;
+      line-height: 1.55;
       max-width: 460px;
     }
-
     .dl-note.visible { display: block; }
 
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-      margin-top: 30px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--muted-dim);
+    /* Trust / Highlights Strip */
+    .trust-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 10, 14, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 20px;
     }
-
-    .trust-sep {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 20px 0;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: #d4d4d8;
+    }
+    .trust-item svg {
+      color: var(--muted);
+      flex-shrink: 0;
     }
 
     /* ============================================================
-       CENTERPIECE 3D PHONE STAGE & CANVAS
+       7. CENTERPIECE 3D PHONE STAGE & TITANIUM MOCKUP
        ============================================================ */
     .phone-col {
       display: flex;
@@ -474,12 +500,12 @@
     .phone-stage-wrap {
       position: relative;
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       height: 680px;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1400px;
+      perspective: 1200px;
     }
 
     #phone-stage-canvas {
@@ -487,14 +513,14 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 580px;
+      width: 560px;
       height: 680px;
       max-width: 100vw;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Floating Z-Depth Glass Pills */
+    /* Floating Z-Depth Frosted Pills */
     .float-pill {
       position: absolute;
       z-index: 12;
@@ -503,29 +529,20 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(12, 12, 16, 0.74);
+      background: rgba(12, 12, 16, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), var(--specular-top);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 500;
       color: #e4e4e7;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       pointer-events: none;
       white-space: nowrap;
       will-change: transform;
     }
-
-    .float-pill.top-left { top: 132px; left: 16px; }
-    .float-pill.bottom-right { bottom: 148px; right: 16px; }
-
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-    .pill-dot.emerald { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .pill-dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .float-pill.top-left { top: 130px; left: 8px; }
+    .float-pill.bottom-right { bottom: 146px; right: 8px; }
 
     /* Extruded Titanium 3D Phone */
     .phone-3d {
@@ -543,21 +560,13 @@
       height: 100%;
       border-radius: 44px;
       padding: 8px;
-      background: linear-gradient(
-        145deg,
-        #3d3d47 0%,
-        #191920 26%,
-        #0f0f13 55%,
-        #282830 82%,
-        #444450 100%
-      );
+      background: linear-gradient(145deg, #42424d 0%, #1a1a22 28%, #0f0f14 55%, #2a2a33 82%, #474754 100%);
       transform-style: preserve-3d;
       box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-        inset 0 1px 3px rgba(255, 255, 255, 0.34),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+        inset 0 1px 3px rgba(255, 255, 255, 0.36),
         0 40px 90px -24px rgba(0, 0, 0, 0.95);
     }
-
     .phone-chassis::before {
       content: "";
       position: absolute;
@@ -568,7 +577,6 @@
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       pointer-events: none;
     }
-
     .phone-chassis::after {
       content: "";
       position: absolute;
@@ -579,20 +587,32 @@
       pointer-events: none;
     }
 
-    /* Hardware tactile buttons */
+    /* Hardware buttons: power on right, volume rocker on left */
     .hw-btn {
       position: absolute;
-      right: -3.5px;
       width: 3.5px;
-      border-radius: 0 2px 2px 0;
-      background: linear-gradient(180deg, #4f4f5c, #23232b, #3a3a45);
+      background: linear-gradient(180deg, #555563, #23232c, #3d3d48);
       transform: translateZ(-4px);
     }
-    .hw-vol-up { top: 122px; height: 42px; }
-    .hw-vol-down { top: 174px; height: 42px; }
-    .hw-power { top: 244px; height: 56px; background: linear-gradient(180deg, #5e5e6c, #282832, #464652); }
+    .hw-power {
+      right: -3.5px;
+      top: 196px;
+      height: 58px;
+      border-radius: 0 2px 2px 0;
+    }
+    .hw-vol-up {
+      left: -3.5px;
+      top: 132px;
+      height: 44px;
+      border-radius: 2px 0 0 2px;
+    }
+    .hw-vol-down {
+      left: -3.5px;
+      top: 186px;
+      height: 44px;
+      border-radius: 2px 0 0 2px;
+    }
 
-    /* Inner OLED Screen Frame */
     .phone-screen-frame {
       position: relative;
       width: 100%;
@@ -612,7 +632,7 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #2a2a38 0%, #050507 65%);
+      background: radial-gradient(circle at 35% 35%, #2b2b3a 0%, #050507 65%);
       border: 1px solid rgba(255, 255, 255, 0.1);
       z-index: 40;
     }
@@ -625,7 +645,6 @@
       overflow: hidden;
       border-radius: 36px;
     }
-
     .studio-sheen::before {
       content: "";
       position: absolute;
@@ -633,18 +652,10 @@
       left: -130%;
       width: 55%;
       height: 150%;
-      background: linear-gradient(
-        105deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.02) 35%,
-        rgba(255, 255, 255, 0.095) 50%,
-        rgba(255, 255, 255, 0.02) 65%,
-        transparent 100%
-      );
+      background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.02) 35%, rgba(255,255,255,0.095) 50%, rgba(255,255,255,0.02) 65%, transparent 100%);
       transform: rotate(12deg);
-      animation: keyLightSweep 6.5s var(--ease-out) infinite;
+      animation: keyLightSweep 6.8s var(--ease-out) infinite;
     }
-
     @keyframes keyLightSweep {
       0%, 58% { left: -130%; opacity: 0; }
       65% { opacity: 1; }
@@ -658,15 +669,9 @@
       z-index: 35;
       pointer-events: none;
       mix-blend-mode: screen;
-      background: radial-gradient(
-        circle at var(--gx, 30%) var(--gy, 18%),
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.03) 30%,
-        transparent 62%
-      );
+      background: radial-gradient(circle at var(--gx, 30%) var(--gy, 18%), rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 30%, transparent 62%);
     }
 
-    /* Screen Transitions */
     .app-screen {
       position: absolute;
       inset: 0;
@@ -688,125 +693,31 @@
       pointer-events: auto;
     }
 
-    .oled-top-glow {
-      position: absolute;
-      top: -30px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 240px;
-      height: 120px;
-      background: radial-gradient(ellipse at center, rgba(255, 107, 0, 0.12) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 72%);
-      pointer-events: none;
-      animation: oledBreathe 5.5s ease-in-out infinite;
-    }
-
-    @keyframes oledBreathe {
-      0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
-      50% { opacity: 0.95; transform: translateX(-50%) scale(1.08); }
-    }
-
-    /* ---- Phone Home Screen UI ---- */
+    /* ---- Phone Home UI ---- */
     .ph-top-bar {
       display: flex;
       justify-content: flex-end;
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 12px;
-      position: relative;
-      z-index: 2;
     }
-
-    .ph-batt {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .ph-batt-ring {
-      position: relative;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ph-batt-core {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
+    .ph-batt { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .ph-batt-ring { position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+    .ph-batt-core { width: 14px; height: 14px; border-radius: 50%; background: #ffffff; }
     .ph-batt span { font-size: 9px; font-weight: 700; color: #ffffff; }
-
-    .ph-gear {
-      color: rgba(255, 255, 255, 0.9);
-      padding-top: 2px;
-      transition: transform 0.3s ease;
-    }
+    .ph-gear { color: rgba(255,255,255,0.9); padding-top: 2px; transition: transform 0.3s ease; }
     .ph-gear:hover { transform: rotate(45deg); }
 
-    .ph-clock-wrap {
-      text-align: center;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
-    }
+    .ph-clock-wrap { text-align: center; margin-bottom: 18px; }
+    .ph-clock { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #ffffff; }
+    .ph-date { font-size: 11px; font-weight: 600; color: #d4d4d8; margin-top: 6px; }
 
-    .ph-clock {
-      font-size: 2.15rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: #ffffff;
-    }
+    .ph-bars { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .ph-bar-head { display: flex; justify-content: space-between; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: #e4e4e7; margin-bottom: 5px; }
+    .ph-bar-track { height: 5px; background: #1a1a1f; border-radius: 999px; overflow: hidden; }
+    .ph-bar-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.5s ease; }
 
-    .ph-date {
-      font-size: 11px;
-      font-weight: 600;
-      color: #d4d4d8;
-      margin-top: 6px;
-    }
-
-    .ph-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .ph-bar-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #e4e4e7;
-      margin-bottom: 5px;
-    }
-
-    .ph-bar-track {
-      height: 5px;
-      background: #1a1a1f;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .ph-bar-fill {
-      height: 100%;
-      background: #ffffff;
-      border-radius: 999px;
-    }
-
-    .ph-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
+    .ph-stats { display: grid; grid-template-columns: 1fr 1fr; text-align: center; margin-bottom: 18px; }
     .ph-stat-val { font-size: 1.08rem; font-weight: 800; color: #ffffff; line-height: 1.1; }
     .ph-stat-lbl { font-size: 8px; font-weight: 700; letter-spacing: 0.06em; color: #a1a1aa; margin-top: 3px; }
 
@@ -820,68 +731,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: opacity 0.2s ease;
     }
-    .ph-affirm:active { opacity: 0.7; }
     .ph-affirm-tag { font-size: 9px; color: #a1a1aa; font-weight: 500; }
-    .ph-affirm-text {
-      font-size: 11px;
-      font-weight: 600;
-      font-style: italic;
-      color: #ffffff;
-      margin-top: 2px;
-      line-height: 1.35;
-      transition: opacity 0.22s ease;
-    }
+    .ph-affirm-text { font-size: 11px; font-weight: 600; font-style: italic; color: #ffffff; margin-top: 2px; line-height: 1.35; transition: opacity 0.2s ease; }
 
-    .ph-widgets-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .ph-mini-widget {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-align: left;
-      padding: 4px 2px;
-      border-radius: 8px;
-      transition: background 0.2s ease;
-    }
-    .ph-mini-widget:hover { background: rgba(255, 255, 255, 0.05); }
+    .ph-widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+    .ph-mini-widget { display: flex; align-items: center; gap: 8px; text-align: left; padding: 4px 2px; border-radius: 8px; transition: background 0.2s ease; }
+    .ph-mini-widget:hover { background: rgba(255,255,255,0.05); }
     .ph-mw-title { font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; color: #ffffff; }
     .ph-mw-sub { font-size: 8.5px; color: #71717a; margin-top: 1px; }
 
-    .ph-apps {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      margin-bottom: auto;
-    }
+    .ph-apps { display: flex; flex-direction: column; gap: 13px; margin-bottom: auto; }
+    .ph-app-item { display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 600; color: #ffffff; }
 
-    .ph-app-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .ph-bottom {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 10px;
-    }
-
+    .ph-bottom { display: flex; align-items: center; gap: 8px; padding-top: 10px; }
     .ph-phone-pill {
       flex: 1;
       height: 36px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255,255,255,0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -890,12 +758,11 @@
       letter-spacing: 0.14em;
       color: #ffffff;
     }
-
     .ph-g-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255,255,255,0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -904,545 +771,141 @@
       color: #ffffff;
     }
 
-    /* ---- Phone Tasks Screen UI ---- */
-    .ph-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .ph-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    /* ---- Phone Tasks UI ---- */
+    .ph-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .ph-header-left { display: flex; align-items: center; gap: 10px; }
     .ph-circle-btn {
       width: 28px;
       height: 28px;
       border-radius: 50%;
       background: #121215;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255,255,255,0.1);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #d4d4d8;
       font-size: 12px;
     }
+    .ph-header-title { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #ffffff; }
 
-    .ph-header-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #ffffff;
-    }
-
-    .date-strip {
-      display: grid;
-      grid-template-columns: 0.8fr 1.5fr 0.8fr;
-      gap: 6px;
-      margin-bottom: 10px;
-      align-items: center;
-    }
-
-    .date-pill {
-      padding: 6px 4px;
-      border-radius: 14px;
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
-    }
-
-    .date-pill.active {
-      background: #ffffff;
-      color: #000000;
-      padding: 8px 4px;
-      border-color: #ffffff;
-    }
-
+    .date-strip { display: grid; grid-template-columns: 0.8fr 1.5fr 0.8fr; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .date-pill { padding: 6px 4px; border-radius: 14px; background: #111114; border: 1px solid rgba(255,255,255,0.08); text-align: center; }
+    .date-pill.active { background: #ffffff; color: #000000; padding: 8px 4px; border-color: #ffffff; }
     .date-pill-top { font-size: 8px; color: #71717a; font-weight: 600; }
     .date-pill.active .date-pill-top { font-size: 11px; color: #000; font-weight: 800; }
     .date-pill-bot { font-size: 11px; font-weight: 700; color: #fff; }
     .date-pill.active .date-pill-bot { font-size: 8px; color: #3f3f46; font-weight: 600; }
 
-    .task-summary-row {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .task-summary-row { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 6px; margin-bottom: 10px; }
+    .task-ring-card { padding: 7px 8px; border-radius: 14px; background: #111114; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 8px; }
+    .task-ring-wrap { position: relative; width: 30px; height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .task-ring-pct { position: absolute; font-size: 7.5px; font-weight: 800; color: #fff; }
+    .task-preset-pill { padding: 7px 9px; border-radius: 14px; background: #ffffff; color: #000000; display: flex; align-items: center; justify-content: space-between; font-size: 7.5px; font-weight: 800; }
 
-    .task-ring-card {
-      padding: 7px 8px;
-      border-radius: 14px;
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .task-ring-wrap {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .task-ring-pct {
-      position: absolute;
-      font-size: 7.5px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .task-preset-pill {
-      padding: 7px 9px;
-      border-radius: 14px;
-      background: #ffffff;
-      color: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 7.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-bottom: 48px;
-    }
-
-    .task-card {
-      padding: 9px 10px;
-      border-radius: 14px;
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      transition: border-color 0.2s ease;
-    }
-    .task-card:hover { border-color: rgba(255, 255, 255, 0.16); }
-
-    .task-check {
-      width: 17px;
-      height: 17px;
-      border-radius: 5px;
-      border: 1.5px solid #52525b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .task-check.done {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: #000000;
-    }
-
+    .task-list { display: flex; flex-direction: column; gap: 6px; padding-bottom: 48px; }
+    .task-card { padding: 9px 10px; border-radius: 14px; background: #111114; border: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 9px; }
+    .task-check { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid #52525b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background-color 0.2s, border-color 0.2s; }
+    .task-check.done { background: #ffffff; border-color: #ffffff; color: #000000; }
     .task-info { flex: 1; min-width: 0; text-align: left; }
-    .task-title {
-      font-size: 10px;
-      font-weight: 600;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .task-title { font-size: 10px; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-title.done { color: #71717a; text-decoration: line-through; }
     .task-time { font-size: 8px; color: #71717a; margin-top: 1px; }
-
-    .task-del {
-      color: rgba(239, 68, 68, 0.7);
-      padding: 2px;
-      transition: color 0.15s ease;
-    }
+    .task-del { color: rgba(239,68,68,0.7); padding: 2px; }
     .task-del:hover { color: #ef4444; }
 
-    .add-task-float {
-      position: sticky;
-      bottom: 0;
-      margin-top: auto;
-      padding: 10px 0 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(to top, #000000 58%, transparent 100%);
-    }
-
-    .add-task-pill {
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #000000;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
-    }
-
+    .add-task-float { position: sticky; bottom: 0; margin-top: auto; padding: 10px 0 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: linear-gradient(to top, #000 58%, transparent 100%); }
+    .add-task-pill { padding: 8px 18px; border-radius: 999px; background: #ffffff; color: #000000; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 8px 20px rgba(0,0,0,0.85); }
     .inline-add-box { display: none; width: 100%; gap: 5px; }
     .inline-add-box.open { display: flex; }
-
-    .inline-add-input {
-      flex: 1;
-      background: #141418;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 6px 11px;
-      color: #fff;
-      font-size: 10px;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .inline-add-save {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #000;
-      font-size: 9px;
-      font-weight: 800;
-    }
+    .inline-add-input { flex: 1; background: #141418; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 6px 11px; color: #fff; font-size: 10px; font-family: inherit; outline: none; }
+    .inline-add-save { padding: 6px 12px; border-radius: 999px; background: #ffffff; color: #000; font-size: 9px; font-weight: 800; }
 
     /* ---- Phone Settings UI ---- */
-    .shield-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      font-size: 8px;
-      font-weight: 700;
-      color: #4ade80;
-    }
-
+    .shield-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.3); font-size: 8px; font-weight: 700; color: #4ade80; }
     .toggle-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .toggle-card {
-      padding: 11px 12px;
-      border-radius: 15px;
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .toggle-card { padding: 11px 12px; border-radius: 15px; background: #111114; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .toggle-title { font-size: 10.5px; font-weight: 700; color: #ffffff; }
     .toggle-desc { font-size: 8.5px; color: #71717a; margin-top: 1px; }
-
-    .switch {
-      width: 36px;
-      height: 20px;
-      border-radius: 999px;
-      background: #27272a;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      position: relative;
-      flex-shrink: 0;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-
+    .switch { width: 36px; height: 20px; border-radius: 999px; background: #27272a; border: 1px solid rgba(255,255,255,0.1); position: relative; flex-shrink: 0; transition: background-color 0.25s, border-color 0.25s; }
     .switch[data-on="true"] { background: #4ade80; border-color: #4ade80; }
-
-    .switch-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #a1a1aa;
-      transition: transform 0.28s var(--ease-spring), background-color 0.2s ease;
-    }
-
-    .switch[data-on="true"] .switch-thumb {
-      transform: translateX(16px);
-      background: #000000;
-    }
+    .switch-thumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #a1a1aa; transition: transform 0.28s var(--ease-spring), background-color 0.2s; }
+    .switch[data-on="true"] .switch-thumb { transform: translateX(16px); background: #000000; }
 
     /* ---- Phone Widgets UI ---- */
-    .widget-card {
-      padding: 14px;
-      border-radius: 18px;
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .jaap-card {
-      width: 100%;
-      text-align: center;
-      padding: 16px 14px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.12s ease;
-    }
-    .jaap-card:hover { border-color: rgba(255, 255, 255, 0.2); }
+    .widget-card { padding: 14px; border-radius: 18px; background: #111114; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px; position: relative; overflow: hidden; }
+    .jaap-card { width: 100%; text-align: center; padding: 16px 14px; cursor: pointer; transition: border-color 0.2s, transform 0.12s; }
+    .jaap-card:hover { border-color: rgba(255,255,255,0.2); }
     .jaap-card:active { transform: scale(0.985); }
-
-    .jaap-ring-wrap {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      margin: 6px auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .jaap-ring-wrap { position: relative; width: 112px; height: 112px; margin: 6px auto 10px; display: flex; align-items: center; justify-content: center; }
     .jaap-num { font-size: 2rem; font-weight: 800; color: #ffffff; line-height: 1; }
-
-    .jaap-ripple {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.6);
-      transform: translate(-50%, -50%) scale(0.4);
-      pointer-events: none;
-      animation: tapRipple 0.6s var(--ease-out) forwards;
-    }
-
-    @keyframes tapRipple {
-      to { transform: translate(-50%, -50%) scale(6.5); opacity: 0; }
-    }
-
+    .jaap-ripple { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.65); transform: translate(-50%,-50%) scale(0.4); pointer-events: none; animation: tapRipple 0.6s var(--ease-out) forwards; }
+    @keyframes tapRipple { to { transform: translate(-50%,-50%) scale(6.5); opacity: 0; } }
     .streak-dots { display: flex; gap: 6px; margin-top: 10px; }
     .streak-dot { flex: 1; height: 5px; border-radius: 999px; background: #ffffff; }
     .streak-dot.emerald { background: var(--green); }
-
     .timer-actions { display: flex; gap: 6px; align-items: center; }
-    .timer-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #000000;
-      font-size: 9px;
-      font-weight: 800;
-    }
-    .timer-pill.ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e4e7;
-    }
+    .timer-pill { padding: 6px 12px; border-radius: 999px; background: #ffffff; color: #000000; font-size: 9px; font-weight: 800; }
+    .timer-pill.ghost { background: rgba(255,255,255,0.08); color: #e4e4e7; }
 
-    /* ---- Sliding Pill Tab Bar & Auto-Cycle Progress ---- */
-    .tab-bar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-      position: relative;
-      z-index: 15;
-    }
-
-    .tab-bar {
-      position: relative;
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(14, 14, 18, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    .tab-indicator {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 4px;
-      border-radius: 999px;
-      background: #ffffff;
-      transition: transform 0.34s var(--ease-out), width 0.34s var(--ease-out);
-      z-index: 1;
-      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
-    }
-
-    .tab-btn {
-      position: relative;
-      z-index: 2;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      transition: color 0.25s ease;
-      white-space: nowrap;
-    }
+    /* ---- Sliding Pill Tab Bar ---- */
+    .tab-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 2px; position: relative; z-index: 15; }
+    .tab-bar { position: relative; display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(14,14,18,0.82); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .tab-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: #ffffff; transition: transform 0.34s var(--ease-out), width 0.34s var(--ease-out); z-index: 1; box-shadow: 0 2px 10px rgba(255,255,255,0.2); }
+    .tab-btn { position: relative; z-index: 2; padding: 7px 15px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--muted); transition: color 0.25s ease; white-space: nowrap; }
     .tab-btn.active { color: #000000; }
-
-    .cycle-track {
-      width: 120px;
-      height: 2px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      overflow: hidden;
-    }
-
-    .cycle-fill {
-      height: 100%;
-      width: 0%;
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 999px;
-    }
+    .cycle-track { width: 120px; height: 2px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
+    .cycle-fill { height: 100%; width: 0%; background: rgba(255,255,255,0.65); border-radius: 999px; }
 
     /* ============================================================
-       SECTIONS, SPOTLIGHT CARDS & SCROLL REVEAL
+       8. SECTIONS, SPOTLIGHT CARDS & SCROLL REVEAL
        ============================================================ */
-    .section {
-      padding: 88px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 540px;
-      margin: 0 auto 56px;
-    }
-
-    .eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--amber);
-      margin-bottom: 12px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(2rem, 3.8vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      margin-bottom: 12px;
-    }
-
+    .section { padding: 84px 0; }
+    .section-head { text-align: center; max-width: 540px; margin: 0 auto 54px; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--amber); margin-bottom: 12px; }
+    .section-head h2 { font-size: clamp(2rem, 3.8vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 12px; }
     .section-head p { color: var(--muted); font-size: 0.98rem; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.68s var(--ease-out), transform 0.68s var(--ease-out); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .spotlight-card {
       position: relative;
       background: var(--surface-glass);
       border: 1px solid var(--border);
+      box-shadow: var(--specular-top);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       transition: border-color 0.3s ease, transform 0.25s var(--ease-out);
     }
-
     .spotlight-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        400px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 107, 0, 0.11),
-        rgba(255, 255, 255, 0.03) 38%,
-        transparent 70%
-      );
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255,107,0,0.11), rgba(255,255,255,0.03) 38%, transparent 70%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
-
     .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card:hover { border-color: rgba(255, 255, 255, 0.16); }
+    .spotlight-card:hover { border-color: rgba(255,255,255,0.16); }
     .spotlight-card > * { position: relative; z-index: 2; }
 
-    /* 6-Card Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .feature-card { padding: 30px; }
-    .feature-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--amber);
-      margin-bottom: 20px;
-    }
-    .feature-card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
+    .feature-num { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; color: var(--amber); margin-bottom: 18px; }
+    .feature-card h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
     .feature-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
 
     /* Alternating Showcase Blocks */
-    .showcase-block {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-      padding: 72px 0;
-      border-top: 1px solid var(--border);
-    }
-
+    .showcase-block { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0; border-top: 1px solid var(--border); }
     .showcase-block.reverse .sc-visual { order: -1; }
-
-    .sc-copy h3 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.12;
-      margin-bottom: 16px;
-    }
-
-    .sc-copy p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.7;
-      margin-bottom: 24px;
-      max-width: 460px;
-    }
-
+    .sc-copy h3 { font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; margin-bottom: 16px; }
+    .sc-copy p { color: var(--muted); font-size: 0.98rem; line-height: 1.7; margin-bottom: 24px; max-width: 460px; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .sc-visual {
-      padding: 38px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1000px;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 107, 0, 0.08) 0%, transparent 65%), var(--surface-glass);
-    }
+    .tag { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .sc-visual { padding: 38px 24px; display: flex; align-items: center; justify-content: center; perspective: 1000px; }
 
     .mini-phone {
       width: 246px;
@@ -1450,105 +913,47 @@
       border-radius: 38px;
       padding: 7px;
       background: linear-gradient(145deg, #2d2d35, #111115);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 28px 60px rgba(0, 0, 0, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16), 0 28px 60px rgba(0,0,0,0.9);
       transition: transform 0.25s var(--ease-out);
       transform-style: preserve-3d;
     }
+    .mini-phone-inner { position: relative; width: 100%; height: 100%; border-radius: 31px; background: #000; padding: 26px 14px 14px; overflow: hidden; display: flex; flex-direction: column; }
 
-    .mini-phone-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 31px;
-      background: #000000;
-      padding: 26px 14px 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Install CTA Box */
+    /* Install / Download Box */
     .install-box {
       padding: 58px 36px;
       text-align: center;
       margin: 24px 0 92px;
       background:
-        radial-gradient(circle at 88% 100%, rgba(255, 107, 0, 0.14) 0%, transparent 52%),
-        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 86% 100%, rgba(255,107,0,0.14) 0%, transparent 52%),
+        radial-gradient(circle at 14% 0%, rgba(74,222,128,0.06) 0%, transparent 45%),
         var(--surface-glass);
     }
-
-    .install-box h2 {
-      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      margin-bottom: 12px;
-    }
-
-    .install-box > p {
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 30px;
-    }
-
-    .steps-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      max-width: 720px;
-      margin: 0 auto 34px;
-      text-align: left;
-    }
-
-    .step-item {
-      padding: 16px 18px;
-      border-radius: var(--radius-md);
-      background: rgba(0, 0, 0, 0.52);
-      border: 1px solid var(--border);
-    }
-
-    .step-num { font-size: 0.72rem; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
-    .step-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .install-box h2 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 12px; }
+    .install-box > p { color: var(--muted); max-width: 520px; margin: 0 auto 32px; }
+    .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 820px; margin: 0 auto 34px; text-align: left; }
+    .step-card { padding: 20px; border-radius: var(--radius-md); background: rgba(0,0,0,0.52); }
+    .step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
+    .step-title { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .apk-fallback-link { display: inline-block; margin-top: 16px; font-size: 0.84rem; color: var(--muted); }
+    .apk-fallback-link a { color: #e4e4e7; text-decoration: underline; text-underline-offset: 3px; }
+    .apk-fallback-link a:hover { color: #ffffff; }
 
     /* ============================================================
-       FAQ, DELETE ACCOUNT & LEGAL VIEWS
+       9. FAQ, DELETE ACCOUNT & LEGAL VIEWS
        ============================================================ */
-    .subpage {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 56px 24px 96px;
-    }
-
-    .subpage h1 {
-      font-size: clamp(2rem, 4.2vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      margin-bottom: 10px;
-    }
-
-    .subpage-lead {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 32px;
-      line-height: 1.7;
-    }
+    .subpage { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+    .subpage h1 { font-size: clamp(2rem, 4.2vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 10px; }
+    .subpage-lead { color: var(--muted); font-size: 1rem; margin-bottom: 32px; line-height: 1.7; }
 
     .search-wrap { position: relative; margin-bottom: 24px; }
-    .search-wrap svg {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted-dim);
-      pointer-events: none;
-    }
-
+    .search-wrap svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted-dim); pointer-events: none; }
     .input-field {
       width: 100%;
       padding: 13px 16px;
       border-radius: 12px;
-      background: rgba(10, 10, 12, 0.88);
+      background: rgba(10,10,13,0.9);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-family: inherit;
@@ -1557,267 +962,72 @@
       transition: border-color 0.2s ease;
     }
     .input-field.with-icon { padding-left: 44px; }
-    .input-field:focus { border-color: rgba(255, 107, 0, 0.55); }
+    .input-field:focus { border-color: rgba(255,107,0,0.55); }
 
-    /* FAQ Accordion (<details>/<summary>) */
     .faq-list { display: flex; flex-direction: column; gap: 12px; }
-
-    .faq-list details {
-      background: var(--surface-glass);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .faq-list details:hover {
-      background: rgba(20, 20, 25, 0.85);
-      border-color: var(--border-strong);
-    }
-
-    .faq-list summary {
-      font-weight: 600;
-      font-size: 0.97rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      color: var(--text);
-    }
-
+    .faq-list details { background: var(--surface-glass); border: 1px solid var(--border); box-shadow: var(--specular-top); border-radius: 14px; padding: 18px 22px; transition: background-color 0.2s, border-color 0.2s; }
+    .faq-list details:hover { background: rgba(20,20,26,0.88); border-color: var(--border-strong); }
+    .faq-list summary { font-weight: 600; font-size: 0.97rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--text); }
     .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; font-size: 1.3rem; font-weight: 400; color: var(--muted); flex-shrink: 0; }
+    .faq-list details[open] summary::after { content: "\2212"; color: var(--accent); }
+    .faq-list details p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.93rem; line-height: 1.7; }
+    .faq-list details a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-empty { display: none; text-align: center; padding: 36px; color: var(--muted); font-size: 0.94rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-glass); }
+    .qa-box { background: var(--surface-glass); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-top: 16px; }
+    .section-subtitle { font-size: 1.2rem; font-weight: 700; margin: 40px 0 14px; letter-spacing: -0.02em; }
 
-    .faq-list summary::after {
-      content: "+";
-      font-size: 1.3rem;
-      font-weight: 400;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .faq-list details[open] summary::after {
-      content: "\2212";
-      color: var(--accent);
-    }
-
-    .faq-list details p {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.93rem;
-      line-height: 1.7;
-    }
-
-    .faq-list details a {
-      color: #ffffff;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .faq-empty {
-      display: none;
-      text-align: center;
-      padding: 36px;
-      color: var(--muted);
-      font-size: 0.94rem;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface-glass);
-    }
-
-    .qa-box {
-      background: var(--surface-glass);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      margin-top: 16px;
-    }
-
-    .section-subtitle {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 40px 0 14px;
-      letter-spacing: -0.02em;
-    }
-
-    /* Delete Account Form */
     .form-card { padding: 30px; margin-bottom: 36px; }
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; }
-
-    .action-panel {
-      display: none;
-      margin-top: 20px;
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(255, 107, 0, 0.08);
-      border: 1px solid rgba(255, 107, 0, 0.28);
-    }
+    .btn-submit { width: 100%; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #000000; font-size: 0.94rem; font-weight: 700; transition: opacity 0.2s, transform 0.15s; }
+    .btn-submit:hover { opacity: 0.92; }
+    .btn-submit:active { transform: scale(0.99); }
+    .action-panel { display: none; margin-top: 20px; padding: 18px; border-radius: 14px; background: rgba(255,107,0,0.08); border: 1px solid rgba(255,107,0,0.28); }
     .action-panel.visible { display: block; }
-
     .action-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-amber { flex: 1 1 180px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px; border-radius: 10px; background: var(--amber); color: #000; font-weight: 600; font-size: 0.88rem; }
+    .btn-ghost { flex: 1 1 180px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-strong); color: var(--text); font-weight: 600; font-size: 0.88rem; }
 
-    .btn-amber {
-      flex: 1 1 180px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--amber);
-      color: #000000;
-      font-weight: 600;
-      font-size: 0.88rem;
-      text-align: center;
-    }
-
-    .btn-ghost {
-      flex: 1 1 180px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.88rem;
-      text-align: center;
-    }
-
-    .prose h2 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      margin: 28px 0 10px;
-      letter-spacing: -0.02em;
-    }
-    .prose p, .prose li {
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.75;
-      margin-bottom: 10px;
-    }
+    .prose h2 { font-size: 1.18rem; font-weight: 700; margin: 28px 0 10px; letter-spacing: -0.02em; }
+    .prose p, .prose li { color: var(--muted); font-size: 0.94rem; line-height: 1.75; margin-bottom: 10px; }
     .prose ol, .prose ul { padding-left: 20px; }
     .prose strong { color: var(--text); }
     .prose a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Legal Views (Privacy Policy & Terms of Service) */
-    .legal-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      transition: color 0.2s ease;
-    }
+    .legal-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; transition: color 0.2s; }
     .legal-back:hover { color: var(--text); }
-
-    .legal-doc .updated {
-      font-size: 0.9rem;
-      color: #a1a1aa;
-      margin-bottom: 32px;
-    }
-
-    .legal-doc h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 36px;
-      margin-bottom: 12px;
-      letter-spacing: -0.3px;
-    }
-
-    .legal-doc h3 {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-top: 20px;
-      margin-bottom: 6px;
-    }
-
-    .legal-doc p, .legal-doc li {
-      color: #a1a1aa;
-      font-size: 0.97rem;
-      line-height: 1.75;
-      margin-bottom: 16px;
-    }
-
+    .legal-doc .updated { font-size: 0.9rem; color: #a1a1aa; margin-bottom: 32px; }
+    .legal-doc h2 { font-size: 1.25rem; font-weight: 600; color: var(--accent); margin-top: 36px; margin-bottom: 12px; letter-spacing: -0.3px; }
+    .legal-doc h3 { font-size: 1.02rem; font-weight: 600; color: var(--text); margin-top: 20px; margin-bottom: 6px; }
+    .legal-doc p, .legal-doc li { color: #a1a1aa; font-size: 0.97rem; line-height: 1.75; margin-bottom: 16px; }
     .legal-doc ul { margin: 0 0 18px 20px; }
     .legal-doc li { margin-bottom: 10px; }
     .legal-doc li strong, .legal-doc p strong { color: var(--text); }
-    .legal-doc a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .legal-doc code {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
-      font-size: 0.86em;
-      color: var(--text);
-    }
-
-    .highlight-box, .notice-box {
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin: 24px 0;
-    }
-
+    .legal-doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .legal-doc code { display: inline-block; padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,0.07); border: 1px solid var(--border); font-size: 0.86em; color: var(--text); }
+    .highlight-box, .notice-box { background: #111114; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 20px 24px; margin: 24px 0; }
     .highlight-box h3 { margin-top: 0; color: var(--accent); }
     .highlight-box p:last-child, .notice-box p:last-child { margin-bottom: 0; }
 
     /* ============================================================
-       FOOTER
+       10. FOOTER
        ============================================================ */
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: auto;
-    }
-
-    .footer-inner {
-      padding: 36px 0 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links button, .footer-links a {
-      font-size: 0.84rem;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
+    footer { border-top: 1px solid var(--border); margin-top: auto; }
+    .footer-inner { padding: 36px 0 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .footer-links button, .footer-links a { font-size: 0.84rem; color: var(--muted); transition: color 0.2s; display: inline-flex; align-items: center; gap: 6px; }
     .footer-links button:hover, .footer-links a:hover { color: var(--text); }
 
     /* ============================================================
-       RESPONSIVE
+       11. RESPONSIVE
        ============================================================ */
     @media (max-width: 960px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 32px 0 64px;
-        gap: 32px;
-      }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 30px 0 48px; gap: 28px; }
       .hero-sub { margin: 0 auto 30px; }
       .cta-row { justify-content: center; }
-      .trust-strip { justify-content: center; }
       .dl-note { margin-left: auto; margin-right: auto; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .showcase-block { grid-template-columns: 1fr; gap: 36px; text-align: center; }
       .showcase-block.reverse .sc-visual { order: 0; }
@@ -1837,22 +1047,23 @@
       .install-box { padding: 40px 22px; }
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: 480px) {
       .container { padding: 0 16px; }
-      .phone-stage-wrap { height: 530px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .phone-stage-wrap { height: 525px; }
       .tab-btn { padding: 6px 11px; font-size: 0.74rem; }
-      .cta-row .btn-primary, .cta-row .btn-secondary { width: 100%; }
+      .cta-row .btn-play-store, .cta-row .btn-apk-glass { width: 100%; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .studio-sheen::before, .pulse-dot::after, .oled-top-glow { animation: none !important; }
+      .studio-sheen::before, .pulse-dot::after { animation: none !important; }
       .mini-phone { transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- 2px Amber-to-White Scroll Progress Hairline -->
+  <!-- Scroll Progress Hairline -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Global Volumetric Ambient Backdrop -->
@@ -1865,15 +1076,16 @@
     <header id="navbar" class="navbar">
       <div class="container nav-inner">
         <button type="button" class="brand-btn" onclick="showView('home')" aria-label="Bracl Home">
-          <span class="brand-mark">
-            <!-- Bracl Logo: double-line open circular ring sweeping upward into two outlined leaves -->
-            <svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#f4f4f6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M29 29 C16 29 12 40 16 49 C20 57 32 58 40 52 C47 46 46 35 40 31" />
-              <path d="M29 34 C22 34 19 41 22 46 C25 51 32 52 36 48 C40 44 39 37 36 33" />
-              <path d="M34 33 C33 25 31 19 24 14" />
-              <path d="M36 33 C39 23 44 16 52 12" />
-              <path d="M24 14 C22 21 26 27 33 26 C33 19 30 15 24 14 Z" />
-              <path d="M52 12 C53 22 47 28 38 27 C39 19 44 13 52 12 Z" />
+          <span class="brand-svg-wrap">
+            <!-- Bracl Logo matching logo.jpg -->
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="62" height="62" rx="14" fill="#141416" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              <path d="M29 29 C16 29 12 40 16 49 C20 57 32 58 40 52 C47 46 46 35 40 31" stroke="#f4f4f6" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M29 34 C22 34 19 41 22 46 C25 51 32 52 36 48 C40 44 39 37 36 33" stroke="#e4e4e7" stroke-width="3.0" stroke-linecap="round" />
+              <path d="M34 33 C33 25 31 19 24 14" stroke="#f4f4f6" stroke-width="3.0" stroke-linecap="round" />
+              <path d="M36 33 C39 23 44 16 52 12" stroke="#f4f4f6" stroke-width="3.0" stroke-linecap="round" />
+              <path d="M24 14 C22 21 26 27 33 26 C33 19 30 15 24 14 Z" stroke="#f4f4f6" stroke-width="2.9" stroke-linejoin="round" />
+              <path d="M52 12 C53 22 47 28 38 27 C39 19 44 13 52 12 Z" stroke="#f4f4f6" stroke-width="2.9" stroke-linejoin="round" />
             </svg>
           </span>
           <span>Bracl</span>
@@ -1881,10 +1093,18 @@
 
         <nav class="nav-desktop" aria-label="Primary Navigation">
           <button type="button" class="nav-link" data-nav="faq" onclick="showView('faq')">FAQ</button>
-          <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html" class="nav-link" data-nav="privacy">Privacy Policy</a>
-          <a href="/terms" data-legal="terms" data-legal-file="terms.html" class="nav-link" data-nav="terms">Terms</a>
-          <button type="button" class="nav-link" data-nav="delete" onclick="showView('delete')">Delete Account</button>
-          <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener" class="nav-dl-btn">Download</a>
+          <a href="/privacy" data-legal-file="privacy.html" class="nav-link" data-nav="privacy">Privacy Policy</a>
+          <a href="/terms" data-legal-file="terms.html" class="nav-link" data-nav="terms">Terms</a>
+          <button type="button" class="nav-link" data-nav="delete-account" onclick="showView('delete-account')">Delete Account</button>
+          <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer" class="nav-play-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.242-.932.61-1.2z"/>
+              <path fill="#34A853" d="M17.204 8.589L13.793 12l3.411 3.411 3.854-2.202c.775-.443.775-1.975 0-2.418l-3.854-2.202z"/>
+              <path fill="#FBBC04" d="M17.204 15.411L13.793 12 3.61 22.186c.384.279.898.334 1.381.058l12.213-6.833z"/>
+              <path fill="#EA4335" d="M13.793 12l3.411-3.411L4.991 1.756c-.483-.276-.997-.221-1.381.058L13.793 12z"/>
+            </svg>
+            <span>Get on Play Store</span>
+          </a>
         </nav>
 
         <button type="button" class="hamburger" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false">
@@ -1897,10 +1117,18 @@
       <div class="mobile-menu" id="mobile-menu">
         <button type="button" class="nav-link" onclick="showView('home')">Home</button>
         <button type="button" class="nav-link" onclick="showView('faq')">FAQ</button>
-        <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html" class="nav-link">Privacy Policy</a>
-        <a href="/terms" data-legal="terms" data-legal-file="terms.html" class="nav-link">Terms of Service</a>
-        <button type="button" class="nav-link" onclick="showView('delete')">Delete Account</button>
-        <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener" class="btn-primary" style="margin-top:8px;">Download APK (v1.0.0)</a>
+        <a href="/privacy" data-legal-file="privacy.html" class="nav-link">Privacy Policy</a>
+        <a href="/terms" data-legal-file="terms.html" class="nav-link">Terms of Service</a>
+        <button type="button" class="nav-link" onclick="showView('delete-account')">Delete Account</button>
+        <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer" class="nav-play-btn" style="margin-top:10px;justify-content:center;padding:12px 16px;">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.242-.932.61-1.2z"/>
+            <path fill="#34A853" d="M17.204 8.589L13.793 12l3.411 3.411 3.854-2.202c.775-.443.775-1.975 0-2.418l-3.854-2.202z"/>
+            <path fill="#FBBC04" d="M17.204 15.411L13.793 12 3.61 22.186c.384.279.898.334 1.381.058l12.213-6.833z"/>
+            <path fill="#EA4335" d="M13.793 12l3.411-3.411L4.991 1.756c-.483-.276-.997-.221-1.381.058L13.793 12z"/>
+          </svg>
+          <span>Get on Play Store</span>
+        </a>
       </div>
     </header>
 
@@ -1910,38 +1138,49 @@
         <!-- Hero -->
         <section class="hero">
           <div>
-            <div class="status-badge">
+            <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer" class="live-badge">
               <span class="pulse-dot"></span>
-              <span>v1.0.0 Pre-release</span>
-            </div>
+              <span>Live on Google Play</span>
+              <span class="live-badge-arrow">&nearr;</span>
+            </a>
+
             <h1>Less noise.<br />More focus.</h1>
             <p class="hero-sub">
               Bracl replaces your cluttered Android home screen with a calm, text-first launcher built to reclaim your attention and lock in your focus.
             </p>
+
             <div class="cta-row">
+              <!-- Official-Style Google Play Primary CTA -->
+              <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer" class="btn-play-store">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.242-.932.61-1.2z"/>
+                  <path fill="#34A853" d="M17.204 8.589L13.793 12l3.411 3.411 3.854-2.202c.775-.443.775-1.975 0-2.418l-3.854-2.202z"/>
+                  <path fill="#FBBC04" d="M17.204 15.411L13.793 12 3.61 22.186c.384.279.898.334 1.381.058l12.213-6.833z"/>
+                  <path fill="#EA4335" d="M13.793 12l3.411-3.411L4.991 1.756c-.483-.276-.997-.221-1.381.058L13.793 12z"/>
+                </svg>
+                <span class="play-text-stack">
+                  <span class="play-sub">GET IT ON</span>
+                  <span class="play-title">Google Play</span>
+                </span>
+              </a>
+
+              <!-- Frosted Glass Secondary APK CTA -->
               <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk"
-                 target="_blank" rel="noopener"
-                 onclick="showDlNote('dl-status-hero')"
-                 class="btn-primary">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                 target="_blank" rel="noopener noreferrer"
+                 onclick="notifyDownload('dl-status-hero')"
+                 class="btn-apk-glass">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                Download APK (v1.0.0)
+                <span>Download APK (v1.0.0)</span>
               </a>
-              <span class="btn-secondary">Google Play &middot; Coming Soon</span>
             </div>
+
             <p id="dl-status-hero" class="dl-note">
               Downloading app-release.apk&hellip; Check your notification bar. (If opened inside WhatsApp/Instagram, tap &#8942; &rarr; Open in Chrome.)
             </p>
-            <div class="trust-strip">
-              <span>100% On-Device</span>
-              <span class="trust-sep"></span>
-              <span>Zero Ads</span>
-              <span class="trust-sep"></span>
-              <span>Android 8.0+</span>
-            </div>
           </div>
 
           <!-- Centerpiece 3D Phone Stage -->
@@ -1949,22 +1188,22 @@
             <div class="phone-stage-wrap" id="phone-stage">
               <canvas id="phone-stage-canvas" aria-hidden="true"></canvas>
 
-              <!-- Floating Z-Depth Glass Pills -->
+              <!-- Floating Z-Depth Frosted Pills -->
               <div class="float-pill top-left" id="pill-tl">
-                <span class="pill-dot emerald"></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 <span>100% On-Device</span>
               </div>
               <div class="float-pill bottom-right" id="pill-br">
-                <span class="pill-dot amber"></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>0 Ads &middot; 0 Feeds</span>
               </div>
 
               <!-- Interactive 3D Titanium Phone -->
               <div class="phone-3d" id="phone-3d">
                 <div class="phone-chassis">
+                  <div class="hw-btn hw-power"></div>
                   <div class="hw-btn hw-vol-up"></div>
                   <div class="hw-btn hw-vol-down"></div>
-                  <div class="hw-btn hw-power"></div>
 
                   <div class="phone-screen-frame" aria-label="Interactive Bracl App Preview">
                     <div class="punch-hole"></div>
@@ -1973,7 +1212,6 @@
 
                     <!-- TAB 1: HOME -->
                     <div class="app-screen active" id="screen-home">
-                      <div class="oled-top-glow"></div>
                       <div class="ph-top-bar">
                         <div class="ph-batt">
                           <div class="ph-batt-ring">
@@ -1994,18 +1232,18 @@
                       </div>
 
                       <div class="ph-clock-wrap">
-                        <div class="ph-clock tabular" id="live-clock">17:03:37</div>
-                        <div class="ph-date" id="live-date">Saturday, December 19</div>
+                        <div class="ph-clock tabular" id="live-clock">20:14:00</div>
+                        <div class="ph-date" id="live-date">Saturday, December 26</div>
                       </div>
 
                       <div class="ph-bars">
                         <div>
-                          <div class="ph-bar-head"><span>DAY PROGRESS</span><span class="tabular">71%</span></div>
-                          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:71%"></div></div>
+                          <div class="ph-bar-head"><span>DAY PROGRESS</span><span class="tabular" id="day-prog-pct">84%</span></div>
+                          <div class="ph-bar-track"><div class="ph-bar-fill" id="day-prog-bar" style="width:84%"></div></div>
                         </div>
                         <div>
-                          <div class="ph-bar-head"><span>MONTH PROGRESS</span><span class="tabular">3%</span></div>
-                          <div class="ph-bar-track"><div class="ph-bar-fill" style="width:3%"></div></div>
+                          <div class="ph-bar-head"><span>MONTH PROGRESS</span><span class="tabular" id="month-prog-pct">84%</span></div>
+                          <div class="ph-bar-track"><div class="ph-bar-fill" id="month-prog-bar" style="width:84%"></div></div>
                         </div>
                       </div>
 
@@ -2033,7 +1271,7 @@
                           <span style="font-size:11px;color:#fff;">&#10003;&#10003;</span>
                           <div>
                             <div class="ph-mw-title">TO DO</div>
-                            <div class="ph-mw-sub tabular" id="home-todo-sub">8/15 Done Today</div>
+                            <div class="ph-mw-sub tabular" id="home-todo-sub">5/7 Done Today</div>
                           </div>
                         </button>
                         <button type="button" class="ph-mini-widget" onclick="selectTab('widgets', true)">
@@ -2049,7 +1287,7 @@
 
                       <div class="ph-apps">
                         <div class="ph-app-item">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
                           <span>Gemini</span>
                         </div>
                         <div class="ph-app-item">
@@ -2076,10 +1314,10 @@
                         </div>
                       </div>
 
-                      <div class="date-strip">
-                        <div class="date-pill"><div class="date-pill-top">Mon</div><div class="date-pill-bot">30</div></div>
-                        <div class="date-pill active"><div class="date-pill-top">Today</div><div class="date-pill-bot">Tue, 1 Dec</div></div>
-                        <div class="date-pill"><div class="date-pill-top">Wed</div><div class="date-pill-bot">2</div></div>
+                      <div class="date-strip" id="date-strip">
+                        <div class="date-pill"><div class="date-pill-top" id="d-prev-day">Fri</div><div class="date-pill-bot" id="d-prev-num">25</div></div>
+                        <div class="date-pill active"><div class="date-pill-top">Today</div><div class="date-pill-bot" id="d-today-lbl">Sat, 26 Dec</div></div>
+                        <div class="date-pill"><div class="date-pill-top" id="d-next-day">Sun</div><div class="date-pill-bot" id="d-next-num">27</div></div>
                       </div>
 
                       <div class="task-summary-row">
@@ -2118,11 +1356,11 @@
                       <div class="ph-header">
                         <div class="ph-header-left">
                           <button type="button" class="ph-circle-btn" onclick="selectTab('home', true)" aria-label="Back">&larr;</button>
-                          <span class="ph-header-title">FOCUS ENGINE</span>
+                          <span class="ph-header-title">FOCUS SHIELDS</span>
                         </div>
                         <span class="shield-badge">
                           <span style="width:5px;height:5px;border-radius:50%;background:#4ade80;"></span>
-                          <span id="shield-badge-txt" class="tabular">5/6 Active</span>
+                          <span id="shield-badge-txt" class="tabular">5 Active</span>
                         </span>
                       </div>
                       <div class="toggle-list" id="toggle-list"></div>
@@ -2137,12 +1375,12 @@
                         </div>
                       </div>
 
-                      <!-- Interactive Naam Jaap Card -->
+                      <!-- Naam Jaap Counter -->
                       <button type="button" class="widget-card jaap-card" id="jaap-btn" onclick="tapJaap(event)">
                         <div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:#a1a1aa;text-transform:uppercase;">Naam Jaap</div>
                         <div class="jaap-ring-wrap">
                           <svg width="112" height="112" viewBox="0 0 120 120" style="transform:rotate(-90deg);position:absolute;">
-                            <circle cx="60" cy="60" r="50" fill="none" stroke="#27272a" stroke-width="5" stroke-dasharray="3 6" stroke-linecap="round" />
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#27272a" stroke-width="5" stroke-dasharray="2.5 6.5" stroke-linecap="round" />
                             <circle id="jaap-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="314.16" stroke-dashoffset="177.4" stroke-linecap="round" style="transition:stroke-dashoffset 0.25s ease;" />
                           </svg>
                           <div class="jaap-num tabular" id="jaap-num">47</div>
@@ -2159,7 +1397,7 @@
                           </div>
                           <span style="font-size:9px;color:#71717a;">Active</span>
                         </div>
-                        <div class="tabular" style="font-size:1.5rem;font-weight:800;color:#fff;margin-top:4px;">21 Days</div>
+                        <div class="tabular" style="font-size:1.5rem;font-weight:800;color:#fff;margin-top:4px;">14 Days</div>
                         <div class="streak-dots">
                           <span class="streak-dot"></span>
                           <span class="streak-dot"></span>
@@ -2175,7 +1413,7 @@
                       <div class="widget-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                         <div>
                           <div style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:#a1a1aa;text-transform:uppercase;">Deep Focus Timer</div>
-                          <div class="tabular" id="focus-timer-val" style="font-size:1.35rem;font-weight:800;color:#fff;margin-top:2px;">25:00</div>
+                          <div class="tabular mono" id="focus-timer-val" style="font-size:1.3rem;font-weight:700;color:#fff;margin-top:2px;">25:00</div>
                         </div>
                         <div class="timer-actions">
                           <button type="button" class="timer-pill" id="focus-timer-btn" onclick="toggleFocusTimer()">Start</button>
@@ -2188,7 +1426,7 @@
               </div>
             </div>
 
-            <!-- Sliding Pill Tab Bar & Auto-Cycle Progress -->
+            <!-- Sliding Pill Tab Bar -->
             <div class="tab-bar-wrap" id="tab-bar-wrap">
               <div class="tab-bar" id="tab-bar" role="tablist" aria-label="Phone Screen Tabs">
                 <div class="tab-indicator" id="tab-indicator"></div>
@@ -2203,7 +1441,31 @@
             </div>
           </div>
         </section>
+      </div>
 
+      <!-- Trust / Highlights Strip -->
+      <div class="trust-bar">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Live on Google Play</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>100% On-Device</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            <span>Zero Ads &middot; Zero Feeds</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Free Android Launcher</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
         <!-- 6-Card Core Capabilities Grid -->
         <section class="section">
           <div class="section-head reveal">
@@ -2215,33 +1477,33 @@
           <div class="features-grid">
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">01</div>
-              <h3>Minimal Launcher</h3>
-              <p>Replaces colorful icon grids and badges with a calm, text-first home screen showing only essentials, time progress, and daily intent.</p>
+              <h3>No Scroll Engine</h3>
+              <p>Detects Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight and exits the feed automatically, keeping messaging and search usable.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">02</div>
-              <h3>No Scroll Engine</h3>
-              <p>Automatically detects and exits Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight while keeping messaging accessible.</p>
+              <h3>Block Websites</h3>
+              <p>Stops explicit (18+) adult domains and custom distracting websites from loading inside supported Android browsers.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">03</div>
-              <h3>Website Blocker</h3>
-              <p>Stops explicit (18+) adult domains and custom distracting URLs before they load across supported Android browsers.</p>
+              <h3>Notification Filter</h3>
+              <p>Silences non-essential alerts so your lock screen stays quiet and only real-life messages and calls reach you.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">04</div>
-              <h3>Notification Filter</h3>
-              <p>Quiets noisy alerts from distracting apps so only important calls and real-life messages break through.</p>
+              <h3>Voice Reminders &amp; Limits</h3>
+              <p>Set daily limits on distracting apps and play your own recorded voice note when you reach your threshold.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">05</div>
-              <h3>Voice Reminders &amp; Limits</h3>
-              <p>Set daily time caps on distracting apps and play your own recorded voice prompt the moment you reach your limit.</p>
+              <h3>Daily Routine &amp; Sadhana</h3>
+              <p>Built-in To Do schedules, affirmations, Naam Jaap counter, and discipline streaks right from your calm home screen.</p>
             </div>
             <div class="spotlight-card feature-card reveal">
               <div class="feature-num">06</div>
-              <h3>Streaks &amp; Daily Routines</h3>
-              <p>Stay consistent with celibacy &amp; habit streak tracking, daily Sadhana schedules, Naam Jaap counting, and private check-ins.</p>
+              <h3>100% On-Device Privacy</h3>
+              <p>Streaks, check-ins, voice clips, and Accessibility checks run strictly locally on your phone. Never uploaded or sold.</p>
             </div>
           </div>
         </section>
@@ -2252,30 +1514,30 @@
           <div class="showcase-block reveal">
             <div class="sc-copy">
               <div class="eyebrow">Minimal Launcher</div>
-              <h3>Designed for stillness, built for speed.</h3>
+              <h3>A home screen that respects your attention.</h3>
               <p>Track day and month progress, monitor phone unlocks, read a grounding daily affirmation, and launch only your essential text-first apps without visual clutter or endless icon grids.</p>
               <div class="tag-row">
-                <span class="tag">Day &amp; Month Progress</span>
-                <span class="tag">Unlock Counter</span>
-                <span class="tag">Affirmations</span>
-                <span class="tag">Pinned Apps</span>
+                <span class="tag">Text-First UI</span>
+                <span class="tag">Live Day Progress</span>
+                <span class="tag">Daily Affirmations</span>
+                <span class="tag">AMOLED Black</span>
               </div>
             </div>
-            <div class="spotlight-card sc-visual">
+            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(255,107,0,0.08) 0%, transparent 65%), var(--surface-glass);">
               <div class="mini-phone tilt-phone">
                 <div class="mini-phone-inner">
                   <div class="punch-hole"></div>
                   <div style="text-align:center;margin:22px 0 18px;">
                     <div class="tabular" style="font-size:1.75rem;font-weight:800;">17:03:37</div>
-                    <div style="font-size:9.5px;color:#a1a1aa;margin-top:4px;">Tuesday, December 1</div>
+                    <div style="font-size:9.5px;color:#a1a1aa;margin-top:4px;">Saturday, December 26</div>
                   </div>
                   <div style="margin-bottom:14px;">
                     <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;margin-bottom:4px;"><span>DAY PROGRESS</span><span>71%</span></div>
                     <div style="height:4px;background:#1a1a1f;border-radius:99px;"><div style="height:100%;width:71%;background:#fff;border-radius:99px;"></div></div>
                   </div>
                   <div style="margin-bottom:18px;">
-                    <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;margin-bottom:4px;"><span>MONTH PROGRESS</span><span>3%</span></div>
-                    <div style="height:4px;background:#1a1a1f;border-radius:99px;"><div style="height:100%;width:3%;background:#fff;border-radius:99px;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;margin-bottom:4px;"><span>MONTH PROGRESS</span><span>84%</span></div>
+                    <div style="height:4px;background:#1a1a1f;border-radius:99px;"><div style="height:100%;width:84%;background:#fff;border-radius:99px;"></div></div>
                   </div>
                   <div style="border-left:2px solid #fff;padding-left:10px;margin-bottom:20px;">
                     <div style="font-size:7.5px;color:#a1a1aa;">&#10022; Affirmation</div>
@@ -2294,61 +1556,17 @@
           <!-- Block 2 -->
           <div class="showcase-block reverse reveal">
             <div class="sc-copy">
-              <div class="eyebrow">Focus Shield</div>
-              <h3>Block the feed, keep the utility.</h3>
-              <p>No Scroll, Website Blocker, and Notification Filter run 100% locally via Android Accessibility and Notification services—stopping infinite feeds and distractions while keeping your device private.</p>
+              <div class="eyebrow">Daily Routine</div>
+              <h3>Structure your day with intention.</h3>
+              <p>Stay aligned with a To-Do checklist, Sadhana preset schedules, a tactile Naam Jaap mala counter, and discipline streak tracking built directly into your daily flow.</p>
               <div class="tag-row">
-                <span class="tag">No Scroll</span>
-                <span class="tag">18+ Blocker</span>
-                <span class="tag">Notification Filter</span>
-                <span class="tag">100% Local</span>
+                <span class="tag">Sadhana Presets</span>
+                <span class="tag">Completion Ring</span>
+                <span class="tag">Naam Jaap Counter</span>
+                <span class="tag">Streak Tracking</span>
               </div>
             </div>
-            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(74,222,128,0.09) 0%, transparent 65%), var(--surface-glass);">
-              <div class="mini-phone tilt-phone">
-                <div class="mini-phone-inner">
-                  <div class="punch-hole"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;">
-                    <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;">FOCUS ENGINE</span>
-                    <span class="shield-badge">5/6 Active</span>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:8px;">
-                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">No Scroll</div><div style="font-size:7.5px;color:#71717a;">Reels, Shorts &amp; TikTok</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">Block Websites</div><div style="font-size:7.5px;color:#71717a;">18+ &amp; custom domains</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">Filter Notification</div><div style="font-size:7.5px;color:#71717a;">Silence non-essential</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-                      <div><div style="font-size:9.5px;font-weight:700;">Strict Lock</div><div style="font-size:7.5px;color:#71717a;">Prevent impulsive toggles</div></div>
-                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Block 3 -->
-          <div class="showcase-block reveal">
-            <div class="sc-copy">
-              <div class="eyebrow">Daily Routines</div>
-              <h3>Structure your day from Brahma Muhurta.</h3>
-              <p>Stay aligned with a To-Do checklist, preset schedules, a tactile Naam Jaap mala counter, a built-in Deep Focus timer, and custom voice reminders that keep you grounded.</p>
-              <div class="tag-row">
-                <span class="tag">Daily Routines</span>
-                <span class="tag">Naam Jaap</span>
-                <span class="tag">Focus Timer</span>
-                <span class="tag">Voice Prompts</span>
-              </div>
-            </div>
-            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(245,158,11,0.08) 0%, transparent 65%), var(--surface-glass);">
+            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(251,191,36,0.08) 0%, transparent 65%), var(--surface-glass);">
               <div class="mini-phone tilt-phone">
                 <div class="mini-phone-inner">
                   <div class="punch-hole"></div>
@@ -2372,41 +1590,95 @@
               </div>
             </div>
           </div>
+
+          <!-- Block 3 -->
+          <div class="showcase-block reveal">
+            <div class="sc-copy">
+              <div class="eyebrow">Focus Shields</div>
+              <h3>Active shields against impulsive habits.</h3>
+              <p>No Scroll, Website Blocker, Notification Filter, and Voice Reminders run 100% locally on your Android device—stopping infinite feeds and distractions while keeping your data private.</p>
+              <div class="tag-row">
+                <span class="tag">No Scroll</span>
+                <span class="tag">18+ &amp; Custom Blocker</span>
+                <span class="tag">Voice Interventions</span>
+                <span class="tag">Local Processing</span>
+              </div>
+            </div>
+            <div class="spotlight-card sc-visual" style="background:radial-gradient(circle at 50% 50%, rgba(74,222,128,0.09) 0%, transparent 65%), var(--surface-glass);">
+              <div class="mini-phone tilt-phone">
+                <div class="mini-phone-inner">
+                  <div class="punch-hole"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;">
+                    <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;">FOCUS SHIELDS</span>
+                    <span class="shield-badge">5 Active</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">No Scroll</div><div style="font-size:7.5px;color:#71717a;">Reels, Shorts &amp; TikTok</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">Block Websites</div><div style="font-size:7.5px;color:#71717a;">18+ &amp; custom domains</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">Filter Notifications</div><div style="font-size:7.5px;color:#71717a;">Silence non-essential</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                    <div style="padding:10px;border-radius:12px;background:#111114;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                      <div><div style="font-size:9.5px;font-weight:700;">Voice Reminder</div><div style="font-size:7.5px;color:#71717a;">Play note at app limit</div></div>
+                      <div style="width:28px;height:15px;border-radius:99px;background:#4ade80;padding:2px;display:flex;justify-content:flex-end;"><div style="width:11px;height:11px;border-radius:50%;background:#000;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <!-- 3-Step Install & Download Box -->
+        <!-- Install / Download Box -->
         <div class="spotlight-card install-box reveal">
-          <h2>Ready to reclaim your attention?</h2>
-          <p>Install the pre-release Android APK in under a minute. You can switch back to your previous launcher anytime.</p>
+          <h2>Ready to reclaim your focus?</h2>
+          <p>Download Bracl free from the Google Play Store and turn your Android phone into a calm, distraction-free tool in under a minute.</p>
 
           <div class="steps-row">
-            <div class="step-item">
+            <div class="spotlight-card step-card">
               <div class="step-num">01</div>
-              <div class="step-title">Download APK</div>
+              <div class="step-title">Install from Google Play</div>
+              <div class="step-desc">Get the official release with automatic updates straight from the Play Store.</div>
             </div>
-            <div class="step-item">
+            <div class="spotlight-card step-card">
               <div class="step-num">02</div>
-              <div class="step-title">Allow &amp; Install</div>
+              <div class="step-title">Set as Default Launcher</div>
+              <div class="step-desc">Open Bracl, press your Home button, and choose Bracl as your Home app.</div>
             </div>
-            <div class="step-item">
+            <div class="spotlight-card step-card">
               <div class="step-num">03</div>
-              <div class="step-title">Set as Home App</div>
+              <div class="step-title">Activate Focus Shields</div>
+              <div class="step-desc">Turn on No Scroll, Website Blocker, and App Limits — processed locally on your device.</div>
             </div>
           </div>
 
           <div class="cta-row" style="justify-content:center;">
-            <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk"
-               target="_blank" rel="noopener"
-               onclick="showDlNote('dl-status-bottom')"
-               class="btn-primary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
+            <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer" class="btn-play-store">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.242-.932.61-1.2z"/>
+                <path fill="#34A853" d="M17.204 8.589L13.793 12l3.411 3.411 3.854-2.202c.775-.443.775-1.975 0-2.418l-3.854-2.202z"/>
+                <path fill="#FBBC04" d="M17.204 15.411L13.793 12 3.61 22.186c.384.279.898.334 1.381.058l12.213-6.833z"/>
+                <path fill="#EA4335" d="M13.793 12l3.411-3.411L4.991 1.756c-.483-.276-.997-.221-1.381.058L13.793 12z"/>
               </svg>
-              Download APK (v1.0.0)
+              <span class="play-text-stack">
+                <span class="play-sub">GET IT ON</span>
+                <span class="play-title">Google Play</span>
+              </span>
             </a>
-            <span class="btn-secondary">Google Play &middot; Coming Soon</span>
+          </div>
+
+          <div class="apk-fallback-link">
+            Prefer manual install?
+            <a href="https://github.com/nirvaanaivora-commits/Bracl-Website/releases/download/v1.0.0/app-release.apk"
+               target="_blank" rel="noopener noreferrer"
+               onclick="notifyDownload('dl-status-bottom')">Download Direct APK (v1.0.0)</a>
           </div>
           <p id="dl-status-bottom" class="dl-note" style="margin-left:auto;margin-right:auto;">
             Downloading app-release.apk&hellip; Check your notification bar. (If opened inside WhatsApp/Instagram, tap &#8942; &rarr; Open in Chrome.)
@@ -2462,49 +1734,34 @@
 
           <details>
             <summary>Why does Bracl ask for Accessibility, Notification, and Usage permissions—is my data safe?</summary>
-            <p>Android requires Accessibility permission for No Scroll and Website Blocking, Notification Access for filtering alerts, and Usage Access for App Limits. All screen, URL, notification, and voice data is processed 100% locally on your phone and is never uploaded or sold. Read full details in our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>.</p>
+            <p>Android requires Accessibility permission for No Scroll and Website Blocking, Notification Access for filtering alerts, and Usage Access for App Limits. All screen, URL, notification, and voice data is processed 100% locally on your phone and is never uploaded or sold. Read full details in our <a href="/privacy" data-legal-file="privacy.html">Privacy Policy</a>.</p>
           </details>
 
           <details>
-            <summary>How do I install the APK and set Bracl as my default launcher?</summary>
-            <p>Download the APK from the <a href="#home" onclick="event.preventDefault();showView('home');">Home page</a>, tap the downloaded file, and allow "Install unknown apps" if prompted. After opening Bracl, press your phone's Home button (or go to <em>Android Settings → Apps → Default apps → Home app</em>) and select <strong>Bracl</strong>.</p>
+            <summary>How do I install Bracl and set it as my default launcher?</summary>
+            <p>Download Bracl directly from the <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer">Google Play Store</a>, or grab the direct APK from the <a href="#home" onclick="event.preventDefault();showView('home');">Home page</a>. After opening Bracl, press your phone's Home button (or go to <em>Android Settings &rarr; Apps &rarr; Default apps &rarr; Home app</em>) and select <strong>Bracl</strong>.</p>
           </details>
 
           <details>
-            <summary>When will Bracl be available on the Google Play Store?</summary>
-            <p>Bracl is currently in pre-release testing. Once testing is complete, the official Google Play Store link will go live on <a href="#home" onclick="event.preventDefault();showView('home');">bracl.in</a>.</p>
+            <summary>Is Bracl available on the Google Play Store?</summary>
+            <p>Yes! Bracl is officially live on the Google Play Store. You can install it directly from <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer">Google Play</a> for quick setup and automatic updates.</p>
           </details>
         </div>
 
         <div class="faq-empty" id="faq-empty">No matching questions found.</div>
 
-        <h2 class="section-subtitle">Community Q&amp;A — Ask or Answer a Question</h2>
+        <h2 class="section-subtitle">Community Q&amp;A &mdash; Ask or Answer a Question</h2>
         <div class="qa-box">
           <p style="font-size:0.9rem;color:var(--muted);margin-bottom:20px;">
             Have a question not listed above, or want to help another user? Sign in with GitHub below to ask a question or reply to any answer.
           </p>
-          <div class="giscus"></div>
-          <script src="https://giscus.app/client.js"
-                  data-repo="nirvaanaivora-commits/Bracl-Website"
-                  data-repo-id="R_kgDOWBOsNw"
-                  data-category="Q&A"
-                  data-category-id="DIC_kwDOWBOsN84DMU9F"
-                  data-mapping="pathname"
-                  data-strict="0"
-                  data-reactions-enabled="1"
-                  data-emit-metadata="0"
-                  data-input-position="bottom"
-                  data-theme="noborder_dark"
-                  data-lang="en"
-                  crossorigin="anonymous"
-                  async>
-          </script>
+          <div id="giscus-container"></div>
         </div>
       </div>
     </main>
 
     <!-- ==================== DELETE ACCOUNT VIEW ==================== -->
-    <main id="view-delete" class="page-view">
+    <main id="view-delete-account" class="page-view">
       <div class="subpage">
         <div class="eyebrow">Data Control</div>
         <h1>Account &amp; Data Deletion</h1>
@@ -2530,7 +1787,7 @@
               <textarea id="notes" class="input-field" rows="3" placeholder="Include any optional notes or feedback..."></textarea>
             </div>
 
-            <button type="submit" class="btn-primary" style="width:100%;border-radius:12px;">Submit Deletion Request</button>
+            <button type="submit" class="btn-submit">Submit Deletion Request</button>
 
             <div id="actionPanel" class="action-panel">
               <p style="font-size:0.9rem;color:#f4f4f6;line-height:1.55;">
@@ -2549,7 +1806,7 @@
           <p>If you prefer not to use the form above, you can request deletion directly by following these steps:</p>
           <ol>
             <li>Open your email client and compose a new message to <a href="mailto:support@bracl.in">support@bracl.in</a>.</li>
-            <li>Use the subject line: <strong>Account Deletion Request — Bracl</strong>.</li>
+            <li>Use the subject line: <strong>Account Deletion Request &mdash; Bracl</strong>.</li>
             <li>Send the email from the <strong>same email address</strong> registered with your Bracl account so we can verify ownership.</li>
           </ol>
 
@@ -2566,7 +1823,7 @@
             </li>
           </ul>
           <p style="margin-top:20px;">
-            Review our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a> and <a href="/terms" data-legal="terms" data-legal-file="terms.html">Terms of Service</a> for additional details.
+            Review our <a href="/privacy" data-legal-file="privacy.html">Privacy Policy</a> and <a href="/terms" data-legal-file="terms.html">Terms of Service</a> for additional details.
           </p>
         </div>
       </div>
@@ -2575,7 +1832,7 @@
     <!-- ==================== PRIVACY POLICY VIEW ==================== -->
     <main id="view-privacy" class="page-view">
       <div class="subpage legal-doc">
-        <button type="button" class="legal-back" onclick="showView('home')">&larr; Back to Home</button>
+        <a href="#home" class="legal-back" onclick="event.preventDefault();showView('home');">&larr; Back to Home</a>
 
         <h1>Privacy Policy</h1>
         <p class="updated">Effective Date: November 30, 2026</p>
@@ -2684,7 +1941,7 @@
     <!-- ==================== TERMS OF SERVICE VIEW ==================== -->
     <main id="view-terms" class="page-view">
       <div class="subpage legal-doc">
-        <button type="button" class="legal-back" onclick="showView('home')">&larr; Back to Home</button>
+        <a href="#home" class="legal-back" onclick="event.preventDefault();showView('home');">&larr; Back to Home</a>
 
         <h1>Terms of Service</h1>
         <p class="updated">Effective Date: December 1, 2026</p>
@@ -2693,7 +1950,7 @@
           Welcome to <strong>Bracl</strong>. These Terms of Service ("Terms") govern your access to and use of the Bracl Android mobile application ("App") and our official website at <strong>https://bracl.in</strong> ("Site"), operated by Bracl ("we," "our," or "us").
         </p>
         <p>
-          By downloading, installing, or using Bracl, you agree to be bound by these Terms and our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, please discontinue use of the App and Site.
+          By downloading, installing, or using Bracl, you agree to be bound by these Terms and our <a href="/privacy" data-legal-file="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, please discontinue use of the App and Site.
         </p>
 
         <h2>1. Eligibility &amp; Teen Users (13+)</h2>
@@ -2758,7 +2015,7 @@
 
         <h2>8. Termination &amp; Account Deletion</h2>
         <p>
-          You may terminate your use of Bracl at any time by uninstalling the App from your device. If you created an account and wish to have your account data deleted, send a request to <a href="mailto:support@bracl.in">support@bracl.in</a> with the subject line <em>"Account Deletion Request"</em>, and we will process it in accordance with our <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>. We reserve the right to suspend or terminate access if these Terms are violated.
+          You may terminate your use of Bracl at any time by uninstalling the App from your device. If you created an account and wish to have your account data deleted, send a request to <a href="mailto:support@bracl.in">support@bracl.in</a> with the subject line <em>"Account Deletion Request"</em>, and we will process it in accordance with our <a href="/privacy" data-legal-file="privacy.html">Privacy Policy</a>. We reserve the right to suspend or terminate access if these Terms are violated.
         </p>
 
         <h2>9. Disclaimer of Warranties</h2>
@@ -2794,22 +2051,30 @@
     <footer>
       <div class="container footer-inner">
         <div style="display:flex;align-items:center;gap:10px;">
-          <span class="brand-mark" style="width:24px;height:24px;border-radius:7px;">
-            <svg viewBox="0 0 64 64" width="14" height="14" fill="none" stroke="#f4f4f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M29 29 C16 29 12 40 16 49 C20 57 32 58 40 52 C47 46 46 35 40 31" />
-              <path d="M24 14 C22 21 26 27 33 26 C33 19 30 15 24 14 Z" />
-              <path d="M52 12 C53 22 47 28 38 27 C39 19 44 13 52 12 Z" />
-            </svg>
-          </span>
+          <svg viewBox="0 0 64 64" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="62" height="62" rx="14" fill="#141416" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+            <path d="M29 29 C16 29 12 40 16 49 C20 57 32 58 40 52 C47 46 46 35 40 31" stroke="#f4f4f6" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M24 14 C22 21 26 27 33 26 C33 19 30 15 24 14 Z" stroke="#f4f4f6" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M52 12 C53 22 47 28 38 27 C39 19 44 13 52 12 Z" stroke="#f4f4f6" stroke-width="3.4" stroke-linejoin="round" />
+          </svg>
           <span>&copy; 2026 Bracl. All rights reserved.</span>
         </div>
         <div class="footer-links">
           <button type="button" onclick="showView('home')">Home</button>
           <button type="button" onclick="showView('faq')">FAQ</button>
-          <a href="/privacy" data-legal="privacy" data-legal-file="privacy.html">Privacy Policy</a>
-          <a href="/terms" data-legal="terms" data-legal-file="terms.html">Terms of Service</a>
-          <button type="button" onclick="showView('delete')">Delete Account</button>
+          <a href="/privacy" data-legal-file="privacy.html">Privacy Policy</a>
+          <a href="/terms" data-legal-file="terms.html">Terms of Service</a>
+          <button type="button" onclick="showView('delete-account')">Delete Account</button>
           <a href="mailto:support@bracl.in">support@bracl.in</a>
+          <a href="https://play.google.com/store/apps/details?id=in.bracl" target="_blank" rel="noopener noreferrer" style="color:#e4e4e7;font-weight:500;">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+              <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.242-.932.61-1.2z"/>
+              <path fill="#34A853" d="M17.204 8.589L13.793 12l3.411 3.411 3.854-2.202c.775-.443.775-1.975 0-2.418l-3.854-2.202z"/>
+              <path fill="#FBBC04" d="M17.204 15.411L13.793 12 3.61 22.186c.384.279.898.334 1.381.058l12.213-6.833z"/>
+              <path fill="#EA4335" d="M13.793 12l3.411-3.411L4.991 1.756c-.483-.276-.997-.221-1.381.058L13.793 12z"/>
+            </svg>
+            <span>Google Play</span>
+          </a>
         </div>
       </div>
     </footer>
@@ -2817,11 +2082,12 @@
 
   <script>
     /* ============================================================
-       1. SPA ROUTING & SMART LEGAL REDIRECTS
+       1. SPA ROUTING, LAZY GISCUS & SMART LEGAL REDIRECTS
        ============================================================ */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = () => window.innerWidth < 768;
-    const validViews = ['home', 'faq', 'delete', 'privacy', 'terms'];
+    const validViews = ['home', 'faq', 'delete-account', 'privacy', 'terms'];
+    let giscusLoaded = false;
 
     function toggleMobileMenu(force) {
       const menu = document.getElementById('mobile-menu');
@@ -2830,6 +2096,29 @@
       const open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
       menu.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
+    }
+
+    function loadGiscusIfNeeded() {
+      if (giscusLoaded) return;
+      const container = document.getElementById('giscus-container');
+      if (!container) return;
+      giscusLoaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.setAttribute('data-repo', 'nirvaanaivora-commits/Bracl-Website');
+      s.setAttribute('data-repo-id', 'R_kgDOWBOsNw');
+      s.setAttribute('data-category', 'Q&A');
+      s.setAttribute('data-category-id', 'DIC_kwDOWBOsN84DMU9F');
+      s.setAttribute('data-mapping', 'pathname');
+      s.setAttribute('data-strict', '0');
+      s.setAttribute('data-reactions-enabled', '1');
+      s.setAttribute('data-emit-metadata', '0');
+      s.setAttribute('data-input-position', 'bottom');
+      s.setAttribute('data-theme', 'noborder_dark');
+      s.setAttribute('data-lang', 'en');
+      s.crossOrigin = 'anonymous';
+      s.async = true;
+      container.appendChild(s);
     }
 
     function showView(view, skipHistory) {
@@ -2847,23 +2136,18 @@
 
       if (!skipHistory) {
         try {
-          const hash = view === 'home' ? '#home' : '#' + view;
-          history.pushState({ view }, '', hash);
+          history.pushState({ view }, '', view === 'home' ? '#home' : '#' + view);
         } catch (e) {}
       }
 
-      if (view === 'home') {
-        requestAnimationFrame(updateTabIndicator);
-      }
+      if (view === 'home') requestAnimationFrame(updateTabIndicator);
+      if (view === 'faq') loadGiscusIfNeeded();
     }
 
     function syncViewFromHash() {
       const raw = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (validViews.includes(raw)) {
-        showView(raw, true);
-      } else {
-        showView('home', true);
-      }
+      if (validViews.includes(raw)) showView(raw, true);
+      else showView('home', true);
     }
 
     window.addEventListener('hashchange', syncViewFromHash);
@@ -2872,55 +2156,59 @@
       else syncViewFromHash();
     });
 
-    function showDlNote(id) {
+    function notifyDownload(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('visible');
     }
 
-    // Smart Legal Link Handler
+    // Smart Direct Legal Routing
     document.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const link = e.target.closest('a[data-legal]');
+      const link = e.target.closest('a[data-legal-file]');
       if (!link) return;
 
       const host = window.location.hostname;
       const proto = window.location.protocol;
-      const legalView = link.dataset.legal;
-      const legalFile = link.dataset.legalFile;
+      const href = link.getAttribute('href');
+      const file = link.dataset.legalFile;
+      const viewName = file === 'privacy.html' ? 'privacy' : 'terms';
 
-      // 1. Live production / GitHub Pages -> native navigation
-      if (host === 'bracl.in' || host.endsWith('.bracl.in') || host.endsWith('.github.io')) {
+      // Production / GitHub Pages -> native navigation
+      if (host === 'bracl.in' || host === 'www.bracl.in' || host.endsWith('.github.io')) {
         return;
       }
 
-      // 2. Local file:// -> direct HTML file
+      // Local file:// -> redirect directly to file
       if (proto === 'file:') {
         e.preventDefault();
-        window.location.href = legalFile;
+        window.location.href = file;
         return;
       }
 
-      // 3. Localhost -> check if file exists, else open inline view
+      // Localhost -> HEAD check href, then file, else inline view
       if (host === 'localhost' || host === '127.0.0.1') {
         e.preventDefault();
-        fetch(legalFile, { method: 'HEAD' })
+        fetch(href, { method: 'HEAD' })
           .then(res => {
-            if (res.ok) window.location.href = legalFile;
-            else showView(legalView);
+            if (res.ok) { window.location.href = href; return; }
+            return fetch(file, { method: 'HEAD' }).then(r2 => {
+              if (r2.ok) window.location.href = file;
+              else showView(viewName);
+            });
           })
-          .catch(() => showView(legalView));
+          .catch(() => showView(viewName));
         return;
       }
 
-      // 4. Preview sandboxes / null origin -> immediate inline view
+      // Preview sandboxes -> inline view
       e.preventDefault();
-      showView(legalView);
+      showView(viewName);
     });
 
     /* ============================================================
-       2. PHONE LIVE CLOCK, AFFIRMATIONS, TASKS, SETTINGS, WIDGETS
+       2. LIVE CLOCK, PROGRESS BARS, TASKS, SETTINGS & WIDGETS
        ============================================================ */
-    function updateClock() {
+    function updateClockAndProgress() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
@@ -2929,24 +2217,50 @@
       const dateEl = document.getElementById('live-date');
       if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
       if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('en-US', {
-          weekday: 'long',
-          month: 'long',
-          day: 'numeric'
-        });
+        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
       }
+
+      // Live Day Progress
+      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dayPct = Math.round(((now - startOfDay) / 86400000) * 100);
+      const dpEl = document.getElementById('day-prog-pct');
+      const dbEl = document.getElementById('day-prog-bar');
+      if (dpEl) dpEl.textContent = dayPct + '%';
+      if (dbEl) dbEl.style.width = dayPct + '%';
+
+      // Live Month Progress
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const monthPct = Math.round(((now - startOfMonth) / (startOfNextMonth - startOfMonth)) * 100);
+      const mpEl = document.getElementById('month-prog-pct');
+      const mbEl = document.getElementById('month-prog-bar');
+      if (mpEl) mpEl.textContent = monthPct + '%';
+      if (mbEl) mbEl.style.width = monthPct + '%';
+
+      // Dynamic 3-day date strip in Tasks
+      const prev = new Date(now); prev.setDate(now.getDate() - 1);
+      const next = new Date(now); next.setDate(now.getDate() + 1);
+      const pd = document.getElementById('d-prev-day');
+      const pn = document.getElementById('d-prev-num');
+      const tl = document.getElementById('d-today-lbl');
+      const nd = document.getElementById('d-next-day');
+      const nn = document.getElementById('d-next-num');
+      if (pd) pd.textContent = prev.toLocaleDateString('en-US', { weekday: 'short' });
+      if (pn) pn.textContent = prev.getDate();
+      if (tl) tl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+      if (nd) nd.textContent = next.toLocaleDateString('en-US', { weekday: 'short' });
+      if (nn) nn.textContent = next.getDate();
     }
-    updateClock();
-    setInterval(updateClock, 1000);
+    updateClockAndProgress();
+    setInterval(updateClockAndProgress, 1000);
 
     const affirmations = [
       '\u201CI am safe, loved, and valued.\u201D',
-      '\u201CMy attention belongs to what matters most.\u201D',
-      '\u201CStillness sharpens my mind and discipline.\u201D',
-      '\u201CEach intentional choice builds quiet strength.\u201D'
+      '\u201CDiscipline creates quiet freedom.\u201D',
+      '\u201CMy attention is my greatest asset.\u201D',
+      '\u201COne calm step at a time.\u201D'
     ];
     let affirmIdx = 0;
-
     function cycleAffirmation() {
       pauseAutoCycle();
       const el = document.getElementById('affirm-text');
@@ -2956,7 +2270,7 @@
         affirmIdx = (affirmIdx + 1) % affirmations.length;
         el.textContent = affirmations[affirmIdx];
         el.style.opacity = '1';
-      }, 180);
+      }, 170);
     }
 
     // Tasks
@@ -2996,16 +2310,8 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
           </button>
         `;
-        card.querySelector('.task-check').onclick = () => {
-          pauseAutoCycle();
-          tasks[i].done = !tasks[i].done;
-          renderTasks();
-        };
-        card.querySelector('.task-del').onclick = () => {
-          pauseAutoCycle();
-          tasks.splice(i, 1);
-          renderTasks();
-        };
+        card.querySelector('.task-check').onclick = () => { pauseAutoCycle(); tasks[i].done = !tasks[i].done; renderTasks(); };
+        card.querySelector('.task-del').onclick = () => { pauseAutoCycle(); tasks.splice(i, 1); renderTasks(); };
         list.appendChild(card);
       });
 
@@ -3017,6 +2323,8 @@
       if (pctLbl) pctLbl.textContent = pct + '%';
       const cntLbl = document.getElementById('task-count-lbl');
       if (cntLbl) cntLbl.textContent = `${done}/${total} completed`;
+      const homeTodo = document.getElementById('home-todo-sub');
+      if (homeTodo) homeTodo.textContent = `${done}/${total} Done Today`;
     }
 
     function toggleAddTask() {
@@ -3043,14 +2351,14 @@
     });
     renderTasks();
 
-    // Settings (6 toggles, 5/6 active by default)
+    // Settings (6 Focus Shields, 5 Active)
     const shields = [
-      { title: 'No Scroll', desc: 'Block Reels, Shorts & TikTok', on: true },
-      { title: 'Block Websites', desc: '18+ & custom domains', on: true },
-      { title: 'Filter Notification', desc: 'Silence non-essential alerts', on: true },
-      { title: 'Voice Reminders', desc: 'Play note at app limit', on: false },
-      { title: 'Strict Lock', desc: 'Prevent impulsive toggles', on: true },
-      { title: 'Greyscale Mode', desc: 'Remove colorful triggers', on: true }
+      { title: 'No Scroll (Reels & Shorts)', desc: 'Auto-exit short-form video feeds', on: true },
+      { title: 'Block Websites (18+ & Custom)', desc: 'Stop restricted domains in browser', on: true },
+      { title: 'Filter Notifications', desc: 'Silence non-essential alerts', on: true },
+      { title: 'App Usage Limits', desc: 'Daily caps on distracting apps', on: true },
+      { title: 'Voice Reminder Prompt', desc: 'Play your recorded note at limit', on: true },
+      { title: 'Strict Focus Mode', desc: 'Prevent impulsive shield toggles', on: false }
     ];
 
     function renderShields() {
@@ -3071,15 +2379,11 @@
             <span class="switch-thumb"></span>
           </button>
         `;
-        card.querySelector('button').onclick = () => {
-          pauseAutoCycle();
-          shields[i].on = !shields[i].on;
-          renderShields();
-        };
+        card.querySelector('button').onclick = () => { pauseAutoCycle(); shields[i].on = !shields[i].on; renderShields(); };
         list.appendChild(card);
       });
       const badge = document.getElementById('shield-badge-txt');
-      if (badge) badge.textContent = `${activeCount}/${shields.length} Active`;
+      if (badge) badge.textContent = `${activeCount} Active`;
     }
     renderShields();
 
@@ -3115,7 +2419,6 @@
       const el = document.getElementById('focus-timer-val');
       if (el) el.textContent = `${m}:${s}`;
     }
-
     function toggleFocusTimer() {
       pauseAutoCycle();
       const btn = document.getElementById('focus-timer-btn');
@@ -3131,38 +2434,30 @@
         }, 1000);
       }
     }
-
     function resetFocusTimer() {
       pauseAutoCycle();
-      if (focusInterval) {
-        clearInterval(focusInterval);
-        focusInterval = null;
-      }
+      if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
       focusSecs = 25 * 60;
       document.getElementById('focus-timer-btn').textContent = 'Start';
       updateFocusTimerDisplay();
     }
 
     /* ============================================================
-       3. TAB SWITCHER, SLIDING PILL & AUTO-CYCLE
+       3. TAB SWITCHER & 8-SECOND AUTO-CYCLE
        ============================================================ */
     const tabOrder = ['home', 'tasks', 'settings', 'widgets'];
     const tabThemes = {
-      home:     { primary: [255, 107, 0],   secondary: [255, 240, 224] },
-      tasks:    { primary: [245, 158, 11],  secondary: [255, 255, 255] },
-      settings: { primary: [74, 222, 128],  secondary: [232, 244, 255] },
-      widgets:  { primary: [129, 140, 248], secondary: [236, 242, 255] }
+      home:     { primary: [255, 107, 0],   secondary: [255, 226, 204] },
+      tasks:    { primary: [251, 191, 36],  secondary: [255, 250, 235] },
+      settings: { primary: [74, 222, 128],  secondary: [220, 252, 231] },
+      widgets:  { primary: [129, 140, 248], secondary: [238, 242, 255] }
     };
 
     let activeTab = 'home';
     let autoCyclePaused = prefersReducedMotion;
     let cycleElapsed = 0;
-    const CYCLE_DURATION = 7000;
+    const CYCLE_DURATION = 8000;
     const ripples = [];
-
-    function triggerStageRipple() {
-      ripples.push({ prog: 0, accent: true });
-    }
 
     function updateTabIndicator() {
       const activeBtn = document.querySelector(`.tab-btn[data-tab="${activeTab}"]`);
@@ -3179,8 +2474,7 @@
       if (userInitiated) pauseAutoCycle();
       activeTab = tab;
       cycleElapsed = 0;
-      triggerStageRipple();
-
+      ripples.push({ prog: 0 });
       document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
       const sc = document.getElementById('screen-' + tab);
       if (sc) sc.classList.add('active');
@@ -3198,24 +2492,20 @@
     window.addEventListener('resize', updateTabIndicator);
 
     /* ============================================================
-       4. FAQ LIVE SEARCH
+       4. FAQ LIVE SEARCH & DELETE ACCOUNT FORM
        ============================================================ */
     function filterFaq() {
       const q = (document.getElementById('faq-search').value || '').toLowerCase().trim();
       const items = document.querySelectorAll('#faq-list details');
       let shown = 0;
       items.forEach(d => {
-        const text = d.textContent.toLowerCase();
-        const match = !q || text.includes(q);
+        const match = !q || d.textContent.toLowerCase().includes(q);
         d.style.display = match ? '' : 'none';
         if (match) shown++;
       });
       document.getElementById('faq-empty').style.display = shown === 0 ? 'block' : 'none';
     }
 
-    /* ============================================================
-       5. DELETE ACCOUNT FORM & COPY
-       ============================================================ */
     function getRequestData() {
       const email = document.getElementById('userEmail').value.trim();
       const type = document.getElementById('deletionType').value;
@@ -3234,16 +2524,12 @@
     document.getElementById('deletionForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const { subject, body } = getRequestData();
-      const gmailUrl =
+      document.getElementById('gmailWebBtn').href =
         'https://mail.google.com/mail/?view=cm&fs=1&to=support@bracl.in' +
-        '&su=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-      document.getElementById('gmailWebBtn').href = gmailUrl;
+        '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       document.getElementById('actionPanel').classList.add('visible');
       try {
-        window.location.href =
-          'mailto:support@bracl.in?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(body);
+        window.location.href = 'mailto:support@bracl.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       } catch (err) {}
     });
 
@@ -3266,23 +2552,19 @@
     });
 
     /* ============================================================
-       6. SCROLL PROGRESS, REVEAL & SPOTLIGHT CARDS
+       5. SCROLL PROGRESS, REVEAL & SPOTLIGHT CARDS
        ============================================================ */
     let scrollY = 0;
     window.addEventListener('scroll', () => {
       scrollY = window.scrollY;
       document.getElementById('navbar').classList.toggle('scrolled', scrollY > 16);
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = pct + '%';
+      document.getElementById('scroll-progress').style.width = (maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0) + '%';
     }, { passive: true });
 
     const revealObs = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add('visible');
-          revealObs.unobserve(en.target);
-        }
+        if (en.isIntersecting) { en.target.classList.add('visible'); revealObs.unobserve(en.target); }
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
@@ -3303,22 +2585,18 @@
           const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
           p.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
         });
-        p.addEventListener('mouseleave', () => {
-          p.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
+        p.addEventListener('mouseleave', () => { p.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
       });
     }
 
     /* ============================================================
-       7. STUDIO-GRADE CANVAS ENGINE (AMBIENT BG + PHONE STAGE)
+       6. STUDIO-GRADE CANVAS ENGINE (AMBIENT BG + PHONE STAGE)
        ============================================================ */
     function rotate3D(x, y, z, rx, ry, rz) {
       const cy = Math.cos(ry), sy = Math.sin(ry);
-      const x1 = x * cy + z * sy;
-      const z1 = -x * sy + z * cy;
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
       const cx = Math.cos(rx), sx = Math.sin(rx);
-      const y2 = y * cx - z1 * sx;
-      const z2 = y * sx + z1 * cx;
+      const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
       const cz = Math.cos(rz), sz = Math.sin(rz);
       return { x: x1 * cz - y2 * sz, y: x1 * sz + y2 * cz, z: z2 };
     }
@@ -3338,15 +2616,8 @@
       let targetRotX = 0, targetRotY = 0;
       let curRotX = 0, curRotY = 0;
 
-      stageEl.addEventListener('mouseenter', () => {
-        stageHovered = true;
-        pauseAutoCycle();
-      });
-      stageEl.addEventListener('mouseleave', () => {
-        stageHovered = false;
-        targetRotX = 0;
-        targetRotY = 0;
-      });
+      stageEl.addEventListener('mouseenter', () => { stageHovered = true; pauseAutoCycle(); });
+      stageEl.addEventListener('mouseleave', () => { stageHovered = false; targetRotX = 0; targetRotY = 0; });
       stageEl.addEventListener('mousemove', e => {
         if (prefersReducedMotion || isMobile()) return;
         const r = stageEl.getBoundingClientRect();
@@ -3363,51 +2634,37 @@
         pointerY = (e.clientY / window.innerHeight) * 2 - 1;
       }, { passive: true });
 
-      // Global Ambient Canvas
       const ambCanvas = document.getElementById('ambient-bg');
       const ambCtx = ambCanvas.getContext('2d');
       let ambW = 0, ambH = 0, ambParticles = [];
 
       function resizeAmbient() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        ambW = window.innerWidth;
-        ambH = window.innerHeight;
-        ambCanvas.width = ambW * dpr;
-        ambCanvas.height = ambH * dpr;
+        ambW = window.innerWidth; ambH = window.innerHeight;
+        ambCanvas.width = ambW * dpr; ambCanvas.height = ambH * dpr;
         ambCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const count = isMobile() ? 22 : 56;
+        const count = isMobile() ? 20 : 54;
         ambParticles = Array.from({ length: count }, () => ({
-          x: Math.random() * ambW,
-          y: Math.random() * ambH,
+          x: Math.random() * ambW, y: Math.random() * ambH,
           z: 0.3 + Math.random() * 0.9,
-          vx: (Math.random() - 0.5) * 0.14,
-          vy: -0.05 - Math.random() * 0.14,
-          r: 0.7 + Math.random() * 1.3,
-          amber: Math.random() > 0.76,
+          vx: (Math.random() - 0.5) * 0.14, vy: -0.05 - Math.random() * 0.14,
+          r: 0.7 + Math.random() * 1.25, amber: Math.random() > 0.76,
           a: 0.12 + Math.random() * 0.28
         }));
       }
 
-      // Dedicated Phone Stage Canvas
       const stCanvas = document.getElementById('phone-stage-canvas');
       const stCtx = stCanvas.getContext('2d');
-      let stW = 580, stH = 680;
+      let stW = 560, stH = 680;
       let stageVisible = true;
-
-      const stageObs = new IntersectionObserver(entries => {
-        stageVisible = entries[0].isIntersecting;
-      }, { threshold: 0.01 });
-      stageObs.observe(stageEl);
+      new IntersectionObserver(en => { stageVisible = en[0].isIntersecting; }, { threshold: 0.01 }).observe(stageEl);
 
       function resizeStage() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        stW = Math.min(580, window.innerWidth);
-        stH = isMobile() ? 590 : 680;
-        stCanvas.style.width = stW + 'px';
-        stCanvas.style.height = stH + 'px';
-        stCanvas.width = stW * dpr;
-        stCanvas.height = stH * dpr;
+        stW = Math.min(560, window.innerWidth);
+        stH = window.innerWidth <= 480 ? 525 : (isMobile() ? 590 : 680);
+        stCanvas.style.width = stW + 'px'; stCanvas.style.height = stH + 'px';
+        stCanvas.width = stW * dpr; stCanvas.height = stH * dpr;
         stCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
@@ -3415,21 +2672,19 @@
       resizeStage();
       window.addEventListener('resize', () => { resizeAmbient(); resizeStage(); });
 
-      // 4 Precision 3D-Tilted Gyroscopic Orbital Rings
       const rings = [
-        { rad: 238, rx: 1.08, ry: -0.38, rz: -0.28, speed: 0.045, style: 'ticks',  alpha: 0.17, cometSpeed: 0.42,  cometLen: 0.65 },
-        { rad: 210, rx: 1.24, ry: 0.28,  rz: 0.42,  speed: -0.05, style: 'dashed', alpha: 0.13, cometSpeed: -0.34, cometLen: 0.78 },
-        { rad: 178, rx: 0.94, ry: -0.18, rz: -0.12, speed: -0.08, style: 'glow',   alpha: 0.22, cometSpeed: 0.58,  cometLen: 0.56 },
-        { rad: 268, rx: 1.34, ry: 0.15,  rz: 0.58,  speed: 0.025, style: 'faint',  alpha: 0.09, cometSpeed: -0.24, cometLen: 0.85 }
+        { rad: 256, rx: 1.08, ry: -0.36, rz: -0.26, speed: 0.04,  style: 'ticks',  alpha: 0.18, cometSpeed: 0.40,  cometLen: 0.65 },
+        { rad: 222, rx: 1.24, ry: 0.28,  rz: 0.42,  speed: -0.05, style: 'dashed', alpha: 0.14, cometSpeed: -0.34, cometLen: 0.78 },
+        { rad: 186, rx: 0.94, ry: -0.18, rz: -0.12, speed: -0.08, style: 'glow',   alpha: 0.22, cometSpeed: 0.56,  cometLen: 0.56 },
+        { rad: 282, rx: 1.34, ry: 0.15,  rz: 0.56,  speed: 0.025, style: 'faint',  alpha: 0.09, cometSpeed: -0.22, cometLen: 0.85 }
       ];
 
-      // Depth-layered micro-sparks
-      const sparks = Array.from({ length: isMobile() ? 16 : 34 }, () => ({
+      const sparks = Array.from({ length: isMobile() ? 14 : 32 }, () => ({
         angle: Math.random() * Math.PI * 2,
-        rad: 150 + Math.random() * 125,
-        yOff: (Math.random() - 0.5) * 350,
-        speed: (0.07 + Math.random() * 0.15) * (Math.random() > 0.5 ? 1 : -1),
-        size: 0.85 + Math.random() * 1.45,
+        rad: 148 + Math.random() * 125,
+        yOff: (Math.random() - 0.5) * 340,
+        speed: (0.07 + Math.random() * 0.14) * (Math.random() > 0.5 ? 1 : -1),
+        size: 0.85 + Math.random() * 1.4,
         phase: Math.random() * Math.PI * 2,
         accent: Math.random() > 0.55
       }));
@@ -3445,22 +2700,18 @@
       function drawAmbient(t) {
         ambCtx.clearRect(0, 0, ambW, ambH);
         const clouds = [
-          { x: ambW * (0.28 + Math.sin(t * 0.07) * 0.08) + pointerX * 18, y: ambH * (0.22 + Math.cos(t * 0.05) * 0.06), r: Math.max(ambW, ambH) * 0.46, col: 'rgba(255, 107, 0, 0.06)' },
-          { x: ambW * (0.76 + Math.cos(t * 0.06) * 0.09) - pointerX * 14, y: ambH * (0.36 + Math.sin(t * 0.08) * 0.08), r: Math.max(ambW, ambH) * 0.44, col: 'rgba(120, 130, 180, 0.035)' },
-          { x: ambW * (0.52 + Math.sin(t * 0.04) * 0.07), y: ambH * (0.8 + Math.cos(t * 0.06) * 0.06), r: Math.max(ambW, ambH) * 0.46, col: 'rgba(255, 107, 0, 0.028)' }
+          { x: ambW * (0.72 + Math.sin(t * 0.06) * 0.07) + pointerX * 18, y: ambH * (0.18 + Math.cos(t * 0.05) * 0.06), r: Math.max(ambW, ambH) * 0.46, col: 'rgba(255,107,0,0.06)' },
+          { x: ambW * (0.24 + Math.cos(t * 0.05) * 0.08) - pointerX * 14, y: ambH * (0.78 + Math.sin(t * 0.07) * 0.07), r: Math.max(ambW, ambH) * 0.44, col: 'rgba(130,145,190,0.036)' }
         ];
         for (const cl of clouds) {
           const g = ambCtx.createRadialGradient(cl.x, cl.y, 0, cl.x, cl.y, cl.r);
-          g.addColorStop(0, cl.col);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ambCtx.fillStyle = g;
-          ambCtx.fillRect(0, 0, ambW, ambH);
+          g.addColorStop(0, cl.col); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ambCtx.fillStyle = g; ambCtx.fillRect(0, 0, ambW, ambH);
         }
 
         for (const p of ambParticles) {
           if (!prefersReducedMotion) {
-            p.x += p.vx * p.z;
-            p.y += p.vy * p.z;
+            p.x += p.vx * p.z; p.y += p.vy * p.z;
             if (p.y < -10) p.y = ambH + 10;
             if (p.x < -10) p.x = ambW + 10;
             if (p.x > ambW + 10) p.x = -10;
@@ -3476,8 +2727,7 @@
 
       function drawPhoneStage(t, dt, floatNorm) {
         stCtx.clearRect(0, 0, stW, stH);
-        const cx = stW / 2;
-        const cy = stH / 2 - 10;
+        const cx = stW / 2, cy = stH / 2 - 10;
         const scale = Math.min(1, stW / 540);
         const fov = 720;
 
@@ -3489,32 +2739,27 @@
 
         const breathe = 0.93 + Math.sin(t * 1.15) * 0.07;
 
-        // 1. Breathing Eclipse Halo
+        // Breathing Eclipse Halo
         stCtx.save();
         stCtx.translate(cx + curRotY * 1.6, cy - curRotX * 1.6);
         stCtx.scale(0.88 * scale, 1.18 * scale);
-
         const outerHalo = stCtx.createRadialGradient(0, 0, 38, 0, 0, 295 * breathe);
-        outerHalo.addColorStop(0, rgba(curPri, 0.24));
-        outerHalo.addColorStop(0.38, rgba(curPri, 0.09));
+        outerHalo.addColorStop(0, rgba(curPri, 0.25));
+        outerHalo.addColorStop(0.38, rgba(curPri, 0.095));
         outerHalo.addColorStop(0.7, rgba(curSec, 0.025));
         outerHalo.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = outerHalo;
-        stCtx.beginPath();
-        stCtx.arc(0, 0, 295 * breathe, 0, Math.PI * 2);
-        stCtx.fill();
+        stCtx.beginPath(); stCtx.arc(0, 0, 295 * breathe, 0, Math.PI * 2); stCtx.fill();
 
         const rimHalo = stCtx.createRadialGradient(0, -18, 76, 0, -18, 210);
-        rimHalo.addColorStop(0, rgba(curSec, 0.15));
+        rimHalo.addColorStop(0, rgba(curSec, 0.16));
         rimHalo.addColorStop(0.55, rgba(curPri, 0.08));
         rimHalo.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = rimHalo;
-        stCtx.beginPath();
-        stCtx.arc(0, -18, 210, 0, Math.PI * 2);
-        stCtx.fill();
+        stCtx.beginPath(); stCtx.arc(0, -18, 210, 0, Math.PI * 2); stCtx.fill();
         stCtx.restore();
 
-        // 2. Rotating Dual-Lobe Volumetric Light Sweep
+        // Dual-Lobe Volumetric Light Sweep
         stCtx.save();
         stCtx.translate(cx, cy);
         stCtx.rotate(t * 0.16);
@@ -3524,41 +2769,32 @@
           sweep.addColorStop(0, rgba(k === 0 ? curSec : curPri, 0.095));
           sweep.addColorStop(1, 'rgba(0,0,0,0)');
           stCtx.fillStyle = sweep;
-          stCtx.beginPath();
-          stCtx.ellipse(138 * scale, 0, 200 * scale, 78 * scale, 0, 0, Math.PI * 2);
-          stCtx.fill();
+          stCtx.beginPath(); stCtx.ellipse(138 * scale, 0, 200 * scale, 78 * scale, 0, 0, Math.PI * 2); stCtx.fill();
         }
         stCtx.restore();
 
-        // 3. Concentric Pulse Ripples (periodic + tab switch)
+        // Periodic (~5s) & Tab-Switch Pulse Ripples
         for (let rIdx = 0; rIdx < 2; rIdx++) {
-          const prog = (t * 0.19 + rIdx * 0.5) % 1;
+          const prog = (t * 0.2 + rIdx * 0.5) % 1;
           const rad = (112 + prog * 200) * scale;
           const alpha = Math.sin(prog * Math.PI) * 0.1;
           stCtx.beginPath();
           stCtx.ellipse(cx, cy, rad * 0.92, rad * 1.12, 0, 0, Math.PI * 2);
           stCtx.strokeStyle = rgba(rIdx === 0 ? curSec : curPri, alpha);
-          stCtx.lineWidth = 1;
-          stCtx.stroke();
+          stCtx.lineWidth = 1; stCtx.stroke();
         }
-
         for (let i = ripples.length - 1; i >= 0; i--) {
           ripples[i].prog += dt * 0.0011;
-          if (ripples[i].prog >= 1) {
-            ripples.splice(i, 1);
-            continue;
-          }
+          if (ripples[i].prog >= 1) { ripples.splice(i, 1); continue; }
           const p = ripples[i].prog;
           const rad = (118 + p * 230) * scale;
-          const alpha = (1 - p) * 0.34;
           stCtx.beginPath();
           stCtx.ellipse(cx, cy, rad * 0.92, rad * 1.12, 0, 0, Math.PI * 2);
-          stCtx.strokeStyle = rgba(curPri, alpha);
-          stCtx.lineWidth = 1.6 * (1 - p * 0.6);
-          stCtx.stroke();
+          stCtx.strokeStyle = rgba(curPri, (1 - p) * 0.34);
+          stCtx.lineWidth = 1.6 * (1 - p * 0.6); stCtx.stroke();
         }
 
-        // 4. 4 Precision 3D-Tilted Gyroscopic Orbital Rings + Comet Arcs
+        // 4 Gyroscopic Orbital Rings with depth attenuation + Comet Arcs
         const steps = 112;
         rings.forEach((ring, idx) => {
           const rx = ring.rx + Math.sin(t * 0.24 + idx) * 0.07 + curRotX * 0.012;
@@ -3567,124 +2803,90 @@
           const rad = ring.rad * scale;
 
           stCtx.save();
-          // Draw depth-attenuated segments for ultra-faint wide ring & glowing inner ring
-          if (ring.style === 'faint' || ring.style === 'glow') {
-            for (let i = 0; i < steps; i++) {
-              const a1 = (i / steps) * Math.PI * 2;
-              const a2 = ((i + 1) / steps) * Math.PI * 2;
-              const p1 = rotate3D(Math.cos(a1) * rad, Math.sin(a1) * rad, 0, rx, ry, rz);
-              const p2 = rotate3D(Math.cos(a2) * rad, Math.sin(a2) * rad, 0, rx, ry, rz);
-              const s1 = fov / (fov + p1.z);
-              const s2 = fov / (fov + p2.z);
-              const depthFactor = Math.max(0.25, Math.min(1.2, (s1 - 0.65) * 1.8));
-              stCtx.beginPath();
-              stCtx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
-              stCtx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
-              stCtx.strokeStyle = ring.style === 'glow'
-                ? rgba(curPri, ring.alpha * depthFactor)
-                : `rgba(255,255,255,${ring.alpha * depthFactor})`;
-              stCtx.lineWidth = ring.style === 'glow' ? 1.25 : 0.8;
-              stCtx.stroke();
-            }
-          } else {
+          for (let i = 0; i < steps; i++) {
+            if (ring.style === 'dashed' && i % 2 === 1) continue;
+            const a1 = (i / steps) * Math.PI * 2;
+            const a2 = ((i + 1) / steps) * Math.PI * 2;
+            const p1 = rotate3D(Math.cos(a1) * rad, Math.sin(a1) * rad, 0, rx, ry, rz);
+            const p2 = rotate3D(Math.cos(a2) * rad, Math.sin(a2) * rad, 0, rx, ry, rz);
+            const s1 = fov / (fov + p1.z), s2 = fov / (fov + p2.z);
+            const depth = Math.max(0.22, Math.min(1.3, (s1 - 0.65) * 1.9));
             stCtx.beginPath();
-            for (let i = 0; i <= steps; i++) {
-              const a = (i / steps) * Math.PI * 2;
-              const p = rotate3D(Math.cos(a) * rad, Math.sin(a) * rad, 0, rx, ry, rz);
-              const proj = fov / (fov + p.z);
-              const sx = cx + p.x * proj;
-              const sy = cy + p.y * proj;
-              if (i === 0) stCtx.moveTo(sx, sy);
-              else stCtx.lineTo(sx, sy);
-            }
-            if (ring.style === 'dashed') stCtx.setLineDash([4, 8]);
-            stCtx.strokeStyle = `rgba(255,255,255,${ring.alpha})`;
-            stCtx.lineWidth = ring.style === 'ticks' ? 1.05 : 0.85;
+            stCtx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
+            stCtx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
+            stCtx.strokeStyle = ring.style === 'glow'
+              ? rgba(curPri, ring.alpha * depth)
+              : `rgba(255,255,255,${ring.alpha * depth})`;
+            stCtx.lineWidth = (ring.style === 'glow' ? 1.2 : 0.9) * depth;
             stCtx.stroke();
-            stCtx.setLineDash([]);
           }
 
-          // Watch-bezel degree ticks
           if (ring.style === 'ticks') {
             const tickCount = 60;
             stCtx.beginPath();
             for (let i = 0; i < tickCount; i++) {
               const a = (i / tickCount) * Math.PI * 2;
-              const isMajor = i % 5 === 0;
-              const len = isMajor ? 8 * scale : 4 * scale;
+              const len = (i % 5 === 0 ? 8 : 4) * scale;
               const p1 = rotate3D(Math.cos(a) * (rad - len / 2), Math.sin(a) * (rad - len / 2), 0, rx, ry, rz);
               const p2 = rotate3D(Math.cos(a) * (rad + len / 2), Math.sin(a) * (rad + len / 2), 0, rx, ry, rz);
-              const s1 = fov / (fov + p1.z);
-              const s2 = fov / (fov + p2.z);
+              const s1 = fov / (fov + p1.z), s2 = fov / (fov + p2.z);
               stCtx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
               stCtx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
             }
             stCtx.strokeStyle = 'rgba(255,255,255,0.16)';
-            stCtx.lineWidth = 0.85;
-            stCtx.stroke();
+            stCtx.lineWidth = 0.85; stCtx.stroke();
           }
 
-          // Luminous Orbiting Comet Arc
+          // Orbiting Comet Arc
           const headA = t * ring.cometSpeed + idx * 1.7;
           const tailSegs = 22;
           const col = idx % 2 === 0 ? curPri : curSec;
           for (let s = 0; s < tailSegs; s++) {
-            const f1 = s / tailSegs;
-            const f2 = (s + 1) / tailSegs;
+            const f1 = s / tailSegs, f2 = (s + 1) / tailSegs;
             const dir = ring.cometSpeed > 0 ? -1 : 1;
             const a1 = headA + dir * f1 * ring.cometLen;
             const a2 = headA + dir * f2 * ring.cometLen;
             const p1 = rotate3D(Math.cos(a1) * rad, Math.sin(a1) * rad, 0, rx, ry, rz);
             const p2 = rotate3D(Math.cos(a2) * rad, Math.sin(a2) * rad, 0, rx, ry, rz);
-            const s1 = fov / (fov + p1.z);
-            const s2 = fov / (fov + p2.z);
-            const fade = Math.pow(1 - f1, 2.2);
+            const s1 = fov / (fov + p1.z), s2 = fov / (fov + p2.z);
             stCtx.beginPath();
             stCtx.moveTo(cx + p1.x * s1, cy + p1.y * s1);
             stCtx.lineTo(cx + p2.x * s2, cy + p2.y * s2);
-            stCtx.strokeStyle = rgba(col, fade * 0.8);
-            stCtx.lineWidth = (1 - f1) * 2.1 + 0.4;
-            stCtx.stroke();
+            stCtx.strokeStyle = rgba(col, Math.pow(1 - f1, 2.2) * 0.82);
+            stCtx.lineWidth = (1 - f1) * 2.1 + 0.4; stCtx.stroke();
           }
 
-          // Glowing Leading Node
           const hp = rotate3D(Math.cos(headA) * rad, Math.sin(headA) * rad, 0, rx, ry, rz);
           const hs = fov / (fov + hp.z);
-          const hx = cx + hp.x * hs;
-          const hy = cy + hp.y * hs;
+          const hx = cx + hp.x * hs, hy = cy + hp.y * hs;
           const ng = stCtx.createRadialGradient(hx, hy, 0, hx, hy, 9.5 * hs);
           ng.addColorStop(0, 'rgba(255,255,255,0.96)');
           ng.addColorStop(0.35, rgba(col, 0.58));
           ng.addColorStop(1, 'rgba(0,0,0,0)');
           stCtx.fillStyle = ng;
-          stCtx.beginPath();
-          stCtx.arc(hx, hy, 9.5 * hs, 0, Math.PI * 2);
-          stCtx.fill();
+          stCtx.beginPath(); stCtx.arc(hx, hy, 9.5 * hs, 0, Math.PI * 2); stCtx.fill();
           stCtx.restore();
         });
 
-        // 5. Depth-Layered Micro-Sparks
+        // Micro-Sparks
         for (const sp of sparks) {
           const a = sp.angle + t * sp.speed;
           const x = Math.cos(a) * sp.rad * scale + curRotY * 1.4;
           const z = Math.sin(a) * sp.rad * scale;
           const y = (sp.yOff + Math.sin(t * 0.9 + sp.phase) * 14) * scale - curRotX * 1.4;
           const proj = fov / (fov + z + 80);
-          const sx = cx + x * proj;
-          const sy = cy + y * proj;
           const depthAlpha = Math.max(0.08, Math.min(0.68, (proj - 0.65) * 1.6));
           const twinkle = 0.7 + Math.sin(t * 2.4 + sp.phase) * 0.3;
           stCtx.beginPath();
-          stCtx.arc(sx, sy, sp.size * proj, 0, Math.PI * 2);
+          stCtx.arc(cx + x * proj, cy + y * proj, sp.size * proj, 0, Math.PI * 2);
           stCtx.fillStyle = rgba(sp.accent ? curPri : curSec, depthAlpha * twinkle);
           stCtx.fill();
         }
 
-        // 6. Grounded Contact Shadow & Floor Reflection Arc
+        // Grounded Contact Shadow & Floor Reflection Arc
         const floorY = cy + 302 * scale;
         const shadowScale = 1 - floatNorm * 0.08;
         const shadowAlpha = 0.68 - floatNorm * 0.14;
-
         stCtx.save();
         stCtx.translate(cx, floorY);
         stCtx.scale(1, 0.18);
@@ -3693,18 +2895,14 @@
         sg.addColorStop(0.55, `rgba(0,0,0,${shadowAlpha * 0.45})`);
         sg.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = sg;
-        stCtx.beginPath();
-        stCtx.arc(0, 0, 155 * scale * shadowScale, 0, Math.PI * 2);
-        stCtx.fill();
+        stCtx.beginPath(); stCtx.arc(0, 0, 155 * scale * shadowScale, 0, Math.PI * 2); stCtx.fill();
 
         const fg = stCtx.createRadialGradient(0, 4, 10, 0, 4, 142 * scale);
         fg.addColorStop(0, rgba(curPri, 0.18 * (1 - floatNorm * 0.25)));
         fg.addColorStop(0.6, rgba(curSec, 0.05));
         fg.addColorStop(1, 'rgba(0,0,0,0)');
         stCtx.fillStyle = fg;
-        stCtx.beginPath();
-        stCtx.arc(0, 4, 142 * scale, 0, Math.PI * 2);
-        stCtx.fill();
+        stCtx.beginPath(); stCtx.arc(0, 4, 142 * scale, 0, Math.PI * 2); stCtx.fill();
         stCtx.restore();
       }
 
@@ -3726,22 +2924,18 @@
           const fill = document.getElementById('cycle-fill');
           if (fill) fill.style.width = Math.min(100, (cycleElapsed / CYCLE_DURATION) * 100) + '%';
           if (cycleElapsed >= CYCLE_DURATION) {
-            const next = tabOrder[(tabOrder.indexOf(activeTab) + 1) % tabOrder.length];
-            selectTab(next, false);
+            selectTab(tabOrder[(tabOrder.indexOf(activeTab) + 1) % tabOrder.length], false);
           }
         }
 
         drawAmbient(t);
 
         if (stageVisible) {
-          const idleX = Math.sin(t * 0.72) * 2.0;
-          const idleY = Math.cos(t * 0.52) * 2.8;
-          curRotX = lerp(curRotX, stageHovered ? targetRotX : idleX, 0.075);
-          curRotY = lerp(curRotY, stageHovered ? targetRotY : idleY, 0.075);
-
+          curRotX = lerp(curRotX, stageHovered ? targetRotX : Math.sin(t * 0.72) * 2.0, 0.075);
+          curRotY = lerp(curRotY, stageHovered ? targetRotY : Math.cos(t * 0.52) * 2.8, 0.075);
           const floatNorm = Math.sin(t * 1.25) * 0.5 + 0.5;
           const floatY = (floatNorm - 0.5) * 12;
-          const mobScale = window.innerWidth <= 400 ? 0.8 : (isMobile() ? 0.88 : 1);
+          const mobScale = window.innerWidth <= 480 ? 0.79 : (isMobile() ? 0.88 : 1);
 
           phoneEl.style.transform = `scale(${mobScale}) translateY(${floatY.toFixed(2)}px) rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg)`;
 
